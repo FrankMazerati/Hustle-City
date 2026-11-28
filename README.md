@@ -39,6 +39,8 @@ Hustle City is a cinematic, realistic 3D social-world/city-life game built prima
 - [QA and glitch prevention](quality/QUALITY_SYSTEM.md)
 - [AI runtime and workflow plan](automation/AI_RUNTIME_PLAN.md)
 - [Roadmap](planning/ROADMAP.md)
+- [HC-P00 shared-core implementation slice](docs/implementation/HC-P00_SHARED_CORE_FOUNDATION.md)
+- [Shared-core validation tool](tools/shared_core/validate.py)
 
 ## Operating principles
 1. Preserve creator-approved decisions; label ideas as proposed until approved.
