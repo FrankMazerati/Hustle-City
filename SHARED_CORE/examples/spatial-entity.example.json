@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "record_type": "spatial_entity",
+  "id": "district.downtown",
+  "entity_type": "district",
+  "coordinate_space": "world",
+  "units": { "distance": "meters", "angle": "degrees" },
+  "transform": {
+    "location_m": { "x": 0, "y": 0, "z": 0 },
+    "rotation_deg": { "pitch": 0, "yaw": 0, "roll": 0 },
+    "scale": { "x": 1, "y": 1, "z": 1 }
+  },
+  "tags": ["central", "urban"]
+}
