@@ -185,5 +185,199 @@
     "secrets": "GitHub Actions secrets only; never commit, print, expose or copy API keys into artifacts",
     "engine": "Unreal Engine 5 primary; Unity 6 secondary; Godot retired",
     "backend": "No backend project is assumed provisioned; do not reuse Command Center Supabase"
-  }
+  },
+  "pipeline_cursor": {
+    "next_a_package_index": 0,
+    "next_b_package_index": 0,
+    "last_integrated_package_index": -1
+  },
+  "package_ledger": [
+    {
+      "package_id": "HC-P00",
+      "title": "Shared production foundation",
+      "a_status": "queued",
+      "b_status": "blocked_waiting_for_a_handoff",
+      "qa_status": "pending",
+      "integration_status": "pending",
+      "a_handoff_ref": null,
+      "b_handoff_ref": null,
+      "last_updated": null
+    },
+    {
+      "package_id": "HC-P01",
+      "title": "World geography and environment foundation",
+      "a_status": "queued",
+      "b_status": "blocked_waiting_for_a_handoff",
+      "qa_status": "pending",
+      "integration_status": "pending",
+      "a_handoff_ref": null,
+      "b_handoff_ref": null,
+      "last_updated": null
+    },
+    {
+      "package_id": "HC-P02",
+      "title": "City masterplan and district connections",
+      "a_status": "queued",
+      "b_status": "blocked_waiting_for_a_handoff",
+      "qa_status": "pending",
+      "integration_status": "pending",
+      "a_handoff_ref": null,
+      "b_handoff_ref": null,
+      "last_updated": null
+    },
+    {
+      "package_id": "HC-P03",
+      "title": "Districts, neighborhoods and street network",
+      "a_status": "queued",
+      "b_status": "blocked_waiting_for_a_handoff",
+      "qa_status": "pending",
+      "integration_status": "pending",
+      "a_handoff_ref": null,
+      "b_handoff_ref": null,
+      "last_updated": null
+    },
+    {
+      "package_id": "HC-P04",
+      "title": "Transportation and mobility",
+      "a_status": "queued",
+      "b_status": "blocked_waiting_for_a_handoff",
+      "qa_status": "pending",
+      "integration_status": "pending",
+      "a_handoff_ref": null,
+      "b_handoff_ref": null,
+      "last_updated": null
+    },
+    {
+      "package_id": "HC-P05",
+      "title": "Architecture and exterior construction",
+      "a_status": "queued",
+      "b_status": "blocked_waiting_for_a_handoff",
+      "qa_status": "pending",
+      "integration_status": "pending",
+      "a_handoff_ref": null,
+      "b_handoff_ref": null,
+      "last_updated": null
+    },
+    {
+      "package_id": "HC-P06",
+      "title": "Interiors, businesses and venues",
+      "a_status": "queued",
+      "b_status": "blocked_waiting_for_a_handoff",
+      "qa_status": "pending",
+      "integration_status": "pending",
+      "a_handoff_ref": null,
+      "b_handoff_ref": null,
+      "last_updated": null
+    },
+    {
+      "package_id": "HC-P07",
+      "title": "Persistent player shell and character creator",
+      "a_status": "queued",
+      "b_status": "blocked_waiting_for_a_handoff",
+      "qa_status": "pending",
+      "integration_status": "pending",
+      "a_handoff_ref": null,
+      "b_handoff_ref": null,
+      "last_updated": null
+    },
+    {
+      "package_id": "HC-P08",
+      "title": "NPCs and living-city simulation",
+      "a_status": "queued",
+      "b_status": "blocked_waiting_for_a_handoff",
+      "qa_status": "pending",
+      "integration_status": "pending",
+      "a_handoff_ref": null,
+      "b_handoff_ref": null,
+      "last_updated": null
+    },
+    {
+      "package_id": "HC-P09",
+      "title": "Gameplay interactions and social activities",
+      "a_status": "queued",
+      "b_status": "blocked_waiting_for_a_handoff",
+      "qa_status": "pending",
+      "integration_status": "pending",
+      "a_handoff_ref": null,
+      "b_handoff_ref": null,
+      "last_updated": null
+    },
+    {
+      "package_id": "HC-P10",
+      "title": "Story, missions and onboarding",
+      "a_status": "queued",
+      "b_status": "blocked_waiting_for_a_handoff",
+      "qa_status": "pending",
+      "integration_status": "pending",
+      "a_handoff_ref": null,
+      "b_handoff_ref": null,
+      "last_updated": null
+    },
+    {
+      "package_id": "HC-P11",
+      "title": "Economy, currencies, businesses and property",
+      "a_status": "queued",
+      "b_status": "blocked_waiting_for_a_handoff",
+      "qa_status": "pending",
+      "integration_status": "pending",
+      "a_handoff_ref": null,
+      "b_handoff_ref": null,
+      "last_updated": null
+    },
+    {
+      "package_id": "HC-P12",
+      "title": "Persistent memory and world state",
+      "a_status": "queued",
+      "b_status": "blocked_waiting_for_a_handoff",
+      "qa_status": "pending",
+      "integration_status": "pending",
+      "a_handoff_ref": null,
+      "b_handoff_ref": null,
+      "last_updated": null
+    },
+    {
+      "package_id": "HC-P13",
+      "title": "Multiplayer, crews and online services",
+      "a_status": "queued",
+      "b_status": "blocked_waiting_for_a_handoff",
+      "qa_status": "pending",
+      "integration_status": "pending",
+      "a_handoff_ref": null,
+      "b_handoff_ref": null,
+      "last_updated": null
+    },
+    {
+      "package_id": "HC-P14",
+      "title": "UI, accessibility and player services",
+      "a_status": "queued",
+      "b_status": "blocked_waiting_for_a_handoff",
+      "qa_status": "pending",
+      "integration_status": "pending",
+      "a_handoff_ref": null,
+      "b_handoff_ref": null,
+      "last_updated": null
+    },
+    {
+      "package_id": "HC-P15",
+      "title": "Content pipeline, admin and live operations",
+      "a_status": "queued",
+      "b_status": "blocked_waiting_for_a_handoff",
+      "qa_status": "pending",
+      "integration_status": "pending",
+      "a_handoff_ref": null,
+      "b_handoff_ref": null,
+      "last_updated": null
+    },
+    {
+      "package_id": "HC-P16",
+      "title": "Integration, optimization and release",
+      "a_status": "queued",
+      "b_status": "blocked_waiting_for_a_handoff",
+      "qa_status": "pending",
+      "integration_status": "pending",
+      "a_handoff_ref": null,
+      "b_handoff_ref": null,
+      "last_updated": null
+    }
+  ]
 }
