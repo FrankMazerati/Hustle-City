@@ -53,6 +53,21 @@ else:
 print(f"Preflight passed: Worker {role}, {package_id}")
 PY
 
+
+python3 - "$ROLE" "$PACKAGE_ID" "$QUEUE" <<'PY'
+import json, sys
+from datetime import datetime, timezone
+role, package_id, path = sys.argv[1:]
+with open(path, encoding="utf-8") as f:
+    q = json.load(f)
+entry = next(x for x in q["package_ledger"] if x["package_id"] == package_id)
+entry["a_status" if role == "A" else "b_status"] = "a_in_progress" if role == "A" else "b_in_progress"
+entry["last_updated"] = datetime.now(timezone.utc).isoformat()
+with open(path, "w", encoding="utf-8") as f:
+    json.dump(q, f, indent=2)
+    f.write("\\n")
+PY
+
 PACKAGE_PROMPT="Execute package $PACKAGE_ID only. Read docs/PROJECT_SCOPE_MASTER.md, automation/HUSTLE_CITY_PACKAGE_PIPELINE.json, the role instructions, the project master context, decision log and all relevant subsystem specs. Follow the package contract, update only your package ledger status and handoff manifest, and never claim unverified engine/build results."
 
 if [[ "$ROLE" == "A" ]]; then
