@@ -1,4 +1,4 @@
-# Hustle City dedicated runtime pilot
+# Hustle City agent runtime and production pipelines
 
 This is the separate Hustle City execution team. It reuses the relay pattern from the Command Center repository, but has its own prompts, task queue, log and manual-only workflow.
 
@@ -9,11 +9,15 @@ This is the separate Hustle City execution team. It reuses the relay pattern fro
 | Game Orchestrator | SAM | Assign, coordinate and audit |
 | Systems Architect | ATLAS | Define shared interfaces and dependencies |
 | Game Backend | NEXUS | Backend/multiplayer blueprint |
-| Game Developer | VECTOR | Godot gameplay vertical slice |
+| Game Developer | VECTOR | Unreal Engine 5 gameplay/client foundations |
 | World Designer | URBAN | City/world blockout |
 | Independent QA | SENTINEL | Review and reject incomplete work |
 
 The broader ten-person named cohort remains defined in agents/cohorts/hustle-city-core/. This six-role pilot activates the minimum leadership, architecture, backend, gameplay, world and QA functions. Other specialists remain available for later expansion.
+
+## Current production direction
+
+The creator-directed production model is one Hustle City Super Agent coordinating two dedicated cloud worker lanes: Worker A uses Gemini for upstream package preparation; Worker B uses OpenRouter for downstream implementation. The complete scope and 17-package relay are documented in [the package pipeline guide](PACKAGE_PIPELINE_README.md), [the master project scope](../../../docs/PROJECT_SCOPE_MASTER.md), and [the machine-readable queue](../../../automation/HUSTLE_CITY_PACKAGE_PIPELINE.json). This package relay is configured in documentation but is not yet a live, verified workflow. The old six-role pilot below is a separate earlier prototype and must not be mistaken for the new A/B pipeline.
 
 ## Relay
 
@@ -28,6 +32,7 @@ The 14-slot free-first relay is adapted from FrankMazerati/Maximus-Optimus-Globa
 - No provider key is committed to Git.
 - Initial tasks are documentation/specification only; no database deployment or production code is authorized.
 - A successful relay means a provider call returned successfully, not that a deliverable passed QA.
+- Do not dispatch the earlier fallback workflow as though it were the dedicated Worker A / Worker B package pipeline.
 
 ## Required repository secrets
 
