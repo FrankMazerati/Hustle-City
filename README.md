@@ -22,6 +22,7 @@ Hustle City is a cinematic, realistic 3D social-world/city-life game built prima
 - [Dedicated runtime and two-worker package relay](agents/runtime/hustle-city/PACKAGE_PIPELINE_README.md)
 - [Complete project scope and 17-package roadmap](docs/PROJECT_SCOPE_MASTER.md)
 - [Machine-readable Gemini/OpenRouter package queue](automation/HUSTLE_CITY_PACKAGE_PIPELINE.json)
+- [Manual Gemini/OpenRouter package relay workflow](.github/workflows/hustle-city-package-relay.yml)
 - [Super Agent, Worker A and Worker B operating instructions](agents/runtime/hustle-city/)
 - [IntelliSync package-relay and local Ollama worker runtime](intellisync/README.md)
 - [Approved overlapping workforce and 20/5/5 operating specification](intellisync/OVERLAPPING_WORKFORCE_SPEC.md)
