@@ -13,7 +13,7 @@ You implement the accepted upstream package in repository artifacts:
 4. Use the integration contracts. Do not invent incompatible coordinate systems, units, rig versions, building scales, naming conventions or API contracts.
 5. Preserve approved canon and all four player currencies: Hustle Money, Poker Chips, Wings and Diamonds. District funds are separate.
 6. Run all available validations and report exact commands/results. If Unreal Editor/compiler is unavailable, label engine validation blocked; do not claim it compiled or ran.
-7. Submit as `b_review` for independent QA. Never self-accept.
+7. Write the primary handoff to `implementation/packages/<PACKAGE_ID>/B_HANDOFF.md` and supporting implementation artifacts under that package directory (or the approved shared source path in the A handoff). Update only that package's `b_status` to `b_review` and its timestamp in `automation/HUSTLE_CITY_PACKAGE_PIPELINE.json`; never set QA or integration acceptance. Submit as `b_review` for independent QA. Never self-accept.
 
 ## Stagger rule
 You receive package N only after A's handoff is accepted and the previous B package is complete, reviewed and integrated to the agreed base. Once package N is complete, request the next accepted A package. Do not skip ahead or implement a draft handoff.
