@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "hustle-city://schemas/spatial-entity.schema.json",
+  "title": "Hustle City Spatial Entity",
+  "description": "Engine-neutral spatial metadata. Distances are meters and angles are degrees. Axis/handedness conversion belongs to engine adapters until the shared world convention is formally locked.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "record_type", "id", "entity_type", "coordinate_space", "units", "transform"],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "record_type": { "const": "spatial_entity" },
+    "id": { "$ref": "#/$defs/stable_id" },
+    "entity_type": { "enum": ["district", "neighborhood", "building", "station", "landmark", "road_segment", "water_body", "public_space"] },
+    "coordinate_space": { "const": "world" },
+    "units": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["distance", "angle"],
+      "properties": { "distance": { "const": "meters" }, "angle": { "const": "degrees" } }
+    },
+    "transform": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["location_m", "rotation_deg", "scale"],
+      "properties": {
+        "location_m": { "$ref": "#/$defs/vector3" },
+        "rotation_deg": {
+          "type": "object", "additionalProperties": false,
+          "required": ["pitch", "yaw", "roll"],
+          "properties": { "pitch": { "type": "number" }, "yaw": { "type": "number" }, "roll": { "type": "number" } }
+        },
+        "scale": {
+          "type": "object", "additionalProperties": false,
+          "required": ["x", "y", "z"],
+          "properties": { "x": { "type": "number", "exclusiveMinimum": 0 }, "y": { "type": "number", "exclusiveMinimum": 0 }, "z": { "type": "number", "exclusiveMinimum": 0 } }
+        }
+      }
+    },
+    "tags": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+    "notes": { "type": "string" }
+  },
+  "$defs": {
+    "stable_id": { "type": "string", "pattern": "^[a-z0-9]+([._-][a-z0-9]+)*$" },
+    "vector3": {
+      "type": "object", "additionalProperties": false,
+      "required": ["x", "y", "z"],
+      "properties": { "x": { "type": "number" }, "y": { "type": "number" }, "z": { "type": "number" } }
+    }
+  }
+}
