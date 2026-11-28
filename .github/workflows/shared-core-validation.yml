@@ -1,0 +1,33 @@
+name: Hustle City Shared Core Validation
+
+on:
+  push:
+    paths:
+      - "SHARED_CORE/**"
+      - "tools/shared_core/**"
+      - "tests/test_shared_core_validator.py"
+      - ".github/workflows/shared-core-validation.yml"
+  pull_request:
+    paths:
+      - "SHARED_CORE/**"
+      - "tools/shared_core/**"
+      - "tests/test_shared_core_validator.py"
+      - ".github/workflows/shared-core-validation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-shared-core:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Validate example records
+        run: python tools/shared_core/validate.py SHARED_CORE/examples
+      - name: Run validator tests
+        run: python -m unittest discover -s tests -p 'test_shared_core_validator.py' -v
