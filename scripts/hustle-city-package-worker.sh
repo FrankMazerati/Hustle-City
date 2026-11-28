@@ -65,7 +65,7 @@ entry["a_status" if role == "A" else "b_status"] = "a_in_progress" if role == "A
 entry["last_updated"] = datetime.now(timezone.utc).isoformat()
 with open(path, "w", encoding="utf-8") as f:
     json.dump(q, f, indent=2)
-    f.write("\\n")
+    f.write("\n")
 PY
 
 PACKAGE_PROMPT="Execute package $PACKAGE_ID only. Read docs/PROJECT_SCOPE_MASTER.md, automation/HUSTLE_CITY_PACKAGE_PIPELINE.json, the role instructions, the project master context, decision log and all relevant subsystem specs. Follow the package contract, update only your package ledger status and handoff manifest, and never claim unverified engine/build results."
