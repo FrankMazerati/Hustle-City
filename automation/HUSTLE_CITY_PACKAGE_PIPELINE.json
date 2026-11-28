@@ -379,5 +379,12 @@
       "b_handoff_ref": null,
       "last_updated": null
     }
-  ]
+  ],
+  "package_output_contract": {
+    "worker_a_directory": "planning/packages/<PACKAGE_ID>/",
+    "worker_a_handoff": "planning/packages/<PACKAGE_ID>/A_HANDOFF.md",
+    "worker_b_directory": "implementation/packages/<PACKAGE_ID>/",
+    "worker_b_handoff": "implementation/packages/<PACKAGE_ID>/B_HANDOFF.md",
+    "ledger_rule": "Worker A sets only its package a_status to a_review; Worker B sets only its package b_status to b_review. Super Agent/independent QA updates accepted/integrated states and cursors after reviewing evidence."
+  }
 }
