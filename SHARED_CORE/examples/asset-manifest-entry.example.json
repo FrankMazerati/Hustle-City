@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "record_type": "asset_manifest_entry",
+  "asset_id": "environment.street_tree.variant_a",
+  "asset_type": "environment",
+  "owner": "Hustle City",
+  "version": "1.0.0",
+  "intended_use": "Flagship city streetscape prototype",
+  "source": { "source_type": "original", "source_reference": "Created for Hustle City" },
+  "license": { "license_id": "creator_owned_pending_record", "attribution_required": false },
+  "validation_status": "unverified"
+}
