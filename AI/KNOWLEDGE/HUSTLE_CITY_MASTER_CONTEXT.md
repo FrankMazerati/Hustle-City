@@ -171,3 +171,65 @@ These commands report installed models, currently loaded Ollama models, the conf
 8. Provide concrete deliverables, changed paths, commit IDs and test evidence.
 9. Distinguish configured roles from instantiated, running and healthy agents.
 10. Never claim unverified work is complete.
+
+
+## 12. Narrative architecture and creator approval boundary (authoritative update)
+
+The creator has clarified that ordinary character and story details are delegated to the creative team. Agents may create character names, ages, nicknames, biographies, personalities, alignments (helpful, harmful, compromised, mistaken, deceptive), supporting cast, dialogue, rumors, ordinary businesses, mission details and consequences without asking for individual approval.
+
+Creator approval is required for major organization names, district names, building names/major landmarks, and changes to the overall game strategy or central product direction. If one of these is unresolved, use a descriptive placeholder and continue unrelated work. Never overwrite an established name.
+
+### Two separate narrative channels
+The playable mission/business layer and the ambient underworld-discovery layer are connected but distinct.
+
+- Missions concern practical business/district problems, investigation of operational facts, business decisions, district-specific funds, execution, recovery/loss, financial outcomes, relationships and district standing.
+- The deeper Ghost Freight / Inner Circle / Ghost Network story is discovered through NPCs: overheard conversations, phone calls, rumors, people approaching the player, repeat encounters, invitations, private meetings, social events, news and fragments of evidence. The Twelve is not active canon.
+- Completing a mission does not reveal who stole the Ghost Freight and does not automatically reveal the global conspiracy. Mission outcomes can change which NPCs talk, what they say, trust and access, but the hidden story is not a mission-completion reward.
+- NPCs have bounded knowledge. Rumors, first-hand accounts, evidence, misinformation, player theories and canonical truth must remain distinct.
+- Preserve the Afterplay Library as the player's record of discovered information, sources, confidence, contradictions and unresolved theories.
+
+### Canon anchors
+The Inner Circle and Ghost Network are the two active global organizations. The Twelve is removed from active canon; cities still have twelve districts, but there is no third organization named The Twelve. Every city has one City Elite / City Boss affiliated with either organization, with district bosses and local operators beneath the citywide structure. The current planning model is 30 major cities, potentially split 15/15 between the organizations; this is a planning target, not a locked roster. By arrival in Chicago, the Hustle City train robbery mystery is resolved and its organizational affiliation/main contact are revealed; by arrival in Texas, Chicago's mystery and affiliation/contact are revealed, while the current city mystery begins. This backwards city-to-city revelation continues. Frank Maserati is the creator-designated global leader behind the overall structure, but this remains author-level truth hidden from the player until the long-term reveal. Information records are separate from collectible cards; information-record trading mechanics remain unresolved and must not be implemented or schema-locked.
+
+### Canonical district correction
+The approved spelling is **Trappa District** (T-R-A-P-P-A), not “Trapper District.” The approved twelve districts are Entertainment, Downtown, Hustle, Trappa, Transportation, Swagger, Diamond, Medical, After Hours, Financial, Industrial and Police. Police District is District 12, not a thirteenth district. This creator clarification supersedes older inconsistent wording elsewhere in the repository; update dependent references when safely editing them.
+
+### Six-card story progression versus five-card collections
+The six-card sequence is a character handoff story arc: discover, investigate, choose an approach, execute with district funds, resolve the business outcome, resolve the district outcome. It is separate from the existing five-card building/venue collections that grant configured ownership/access rewards. Do not merge or replace these systems.
+
+See docs/story/HUSTLE_CITY_STORY_BIBLE.md, docs/story/NARRATIVE_DISCOVERY_AND_AMBIENT_INTELLIGENCE.md and docs/story/DISTRICT_STORYLINE_FRAMEWORK.md.
+
+## 13. Administration dashboard
+
+The Administration Dashboard is a first-class operational system. Its specification is docs/admin/ADMINISTRATION_DASHBOARD_SPEC.md. Required capabilities include global online-player counts and breakdowns, player directory/detail, live sessions, rewards and economy ledger, mission/story progression, city/district/business operations, live events, NPC/world operations, support/moderation, analytics, role-based permissions and audit logs.
+
+Keep the four player currencies (Hustle Money, Poker Chips, Wings, Diamonds) distinct from district mission funds and business accounts. Reward grants must be server-authoritative, permissioned, idempotent and auditable. Online counts must come from presence/session heartbeats and show freshness. A written specification is not proof of a live dashboard or connected data source.
+
+## 14. Multi-city story requirement
+Every playable city receives its own complete local story package with twelve city-specific district storylines. Hustle City's story bible is the flagship reference, not a substitute for other cities' local stories. Vary local power structures, district leaders, businesses, cast, relationships, rumors, mission decisions and consequences. Use docs/story/CITY_STORY_PACK_TEMPLATE.md. Global organizations connect city stories gradually; not every district mission is a conspiracy mission.
+
+
+## 13. Persistent world memory and continuous Story Architect
+
+The canonical specification is `docs/story/PERSISTENT_WORLD_MEMORY_AND_AUTONOMOUS_STORY_ARCHITECT.md`. Every narrative agent and coordinator responsible for story production must consult it.
+
+The Story Architect requires distinct, linked memory scopes for world, city, district, every individual building/business/location, every significant character, relationships, events/timelines, missions/arcs, player discoveries and production history. Building-level memory is mandatory: do not store a building's full identity and evolving history only as a subsection of generic district memory. Character memory and character knowledge boundaries are mandatory.
+
+Keep canonical truth, each NPC's knowledge/beliefs, player-discovered knowledge and production hypotheses separate. Every clue, rumor and knowledge transfer needs source/provenance. An NPC must never speak with knowledge they have not acquired.
+
+Story production continues beyond the initial onboarding and launch content. The agent should observe state, retrieve relevant scopes, plan and generate bounded batches of new missions, follow-on stories, ambient scenes and evolving relationships, validate continuity, simulate branches, save versioned work and maintain an unresolved-thread/backlog register.
+
+The two deep competing long-term paths are the Inner Circle and the Ghost Network. Their identities and conflict are gradually discovered through the living world and ambient NPC intelligence, not revealed by mission completion or an early binary-choice prompt. Both paths require distinct people, methods, interests, internal conflicts, recruitment and consequences. Ultimate Ghost Network controllers remain hidden through the main storyline.
+
+This is an architecture requirement, not proof of an active independent agent. Do not claim cross-session persistence, autonomous execution or continuous content generation until the memory service, orchestration runtime, worker loop, QA/release gates and monitoring are implemented and tested.
+
+
+## 12. Current global story and intelligence update (2026-11-29)
+
+The active global organizations are the Inner Circle and the Ghost Network. The Twelve is removed from active canon; twelve districts remain part of each city's structure. Every city has one City Elite / City Boss affiliated with one of the two organizations. The 30-city / 15-and-15 split is a planning example, not a final roster.
+
+Use the rolling city mystery handoff: Hustle City’s train robbery mystery is resolved by arrival in Chicago, when Hustle City’s organizational affiliation and main contact are revealed. Chicago’s mystery is resolved by arrival in Texas, when Chicago’s affiliation and main contact are revealed. Each new city introduces its own distinct mystery and partial intelligence. City completion does not complete every intelligence record or the global conspiracy.
+
+Frank Maserati is the creator-designated global leader behind the overall structure. Keep this as author-level truth and do not reveal it in early player-facing content.
+
+Information records are distinct from collectible cards and permanent character identities. The exact intelligence fields remain under design; current candidates are Identity, Power & Status, Secret Locations, Meeting Locations and Contact & Access. Vehicle is not a required default field. Information-record trading is explicitly unresolved. Do not implement trading or create Supabase tables/migrations for it before creator approval. See `docs/story/GLOBAL_ORGANIZATIONS_CITY_ELITES_AND_PROGRESSIVE_INTELLIGENCE.md`.

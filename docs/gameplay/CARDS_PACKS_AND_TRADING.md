@@ -172,3 +172,47 @@ Test pack purchase retries, server timeout, duplicate grants, manipulated client
 ## 12. Expandable catalogue and live progression
 
 The master asset/entitlement catalogue and future expansion rules live in [Ownership Card Catalogue and Live Progression](OWNERSHIP_CARD_CATALOGUE_AND_LIVE_PROGRESSION.md). Treat that document as the source of truth for asset targets, host-building boundaries, future card-pack releases and progression tracks. New collections use stable IDs and versioned definitions; adding content must not require hard-coded schema changes or invalidate existing cards, trades, completed sets or entitlements. Five cards remain the standard ownership collection unless the creator approves another format. Player level, XP, stats, reputation, stars and achievements are separate expandable progression tracks, not synonyms for card collection completion.
+
+
+## 13. Separate system: tradable intelligence records (not collectible cards)
+
+Hustle City also has an information-record system connected to NPC encounters, the Underground and the global city mystery. It is separate from the collectible-card catalogue, building ownership sets, card packs and collectible-card player trades described above.
+
+### Permanent character identity vs. transferable information
+- A character's identity/profile is a permanent character record and is not transferred when information is traded.
+- **Character identity cards are permanent and non-transferable.** Each person has one canonical identity/card; repeat encounters do not create new numbered identity cards.
+- An information record represents one specific discovery about a person, organization, city affiliation, power/status, secret location, meeting location, contact/access, evidence or relationship.
+- A player-to-player information transfer, if approved, transfers only that specific record. It does not transfer the seller's personal encounter history, relationship, introduction, mission access, complete dossier or private connection.
+- Track personally discovered information separately from information acquired through trade. Trading away an eligible record does not erase the seller's personal discovery history.
+- A single canonical record may appear in several relevant Underground menu views. Multiple navigation views must not create duplicate records.
+
+### NPC discovery and record quality
+NPCs provide information according to their role, access, personal observations, relationships and willingness to speak. They may reveal information about themselves or other people. No NPC should be omniscient. The same encounter may expose different information to different players; the exact number of records per encounter and distribution rules remain unresolved.
+
+Creator-approved global information-quality target: 60% reliable, 20% incomplete and 20% misleading. Incomplete information lacks context and is not automatically false. Misleading information may result from mistaken observation, unreliable sources or deliberate deception. Players must be able to distinguish source/provenance and verify important claims.
+
+### Candidate intelligence fields — not finalized
+Potential fields include Identity; Power & Status; Secret Locations; Meeting Locations; and Contact & Access. Vehicle information is not a required default field under the latest direction. The creator has not finalized the exact field list or schema; do not hard-code it.
+
+### City and organization progression
+The active global organizations are the Inner Circle and Ghost Network. The Twelve is removed from active canon; twelve districts remain a city structure, not a third organization. Each city has one City Elite / City Boss affiliated with one of the two organizations. The working 30-city planning model may start with 15 cities aligned to each organization, but the split and roster remain expandable planning targets.
+
+City mystery progression is a rolling handoff: when the player reaches Chicago, Hustle City's train robbery mystery is resolved and Hustle City's organizational affiliation and main contact are revealed while Chicago's own mystery begins. When the player reaches Texas, Chicago's mystery and affiliation/contact are revealed while Texas's mystery is underway. Continue this pattern across later cities. Local mysteries can be completed while global intelligence and deeper character records remain incomplete.
+
+### Information exchange status: unresolved
+The creator has not finalized how information records are traded or exchanged. Barter, Hustle Money sales, mixed trades, global exchange listings, direct player offers and in-person trading are proposals only. Do not treat any of them as approved implementation requirements. Do not reuse the collectible-card trade contract as the information-record trade contract.
+
+Working constraints to preserve while designing the eventual system:
+- Cross-city information exchange is a direction under consideration/working model; a record retains its city of origin.
+- Trading information does not unlock a city, its missions, travel, personal introductions or character-specific access.
+- A transfer should concern a specific record, not a permanent character identity or complete dossier.
+- Exact trade channels, pricing, currency use, copying/transfer limits, fees, privacy, anti-fraud controls and trade eligibility all remain open.
+- Do not add database tables, migrations or live trading logic until the creator approves the record model and exchange rules.
+
+The current narrative-intelligence JSON schema supports source/provenance and discovery status, but it is not yet a complete ownership-transfer or information-trading schema.
+
+
+Character identity-card collections use the ten broad categories: Street Legends; Investigation; Business Connections; Street Intelligence; Political & Government; Law Enforcement; Automotive & Transportation; Entertainment & Nightlife; Community & Social Connections; and Inner Circle & Organizations. These classify permanent character identities. They do not change the separate rules for trading specific information records.
+
+
+See `docs/story/INFORMATION_RECORDS_AND_TRADING_OPTIONS.md` for the separate conceptual record architecture and unresolved information-trading options. That proposal does not change collectible-card transfer rules or authorize database work.
