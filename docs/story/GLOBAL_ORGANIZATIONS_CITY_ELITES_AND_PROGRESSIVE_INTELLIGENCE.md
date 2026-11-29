@@ -161,3 +161,10 @@ Each branch may have nested views. The same canonical information record can app
 The initial global character roster size (including the earlier 100-character concept), number of encounters per character (including the earlier five-encounter idea), and exact number of information records generated per encounter remain planning questions. Different players may receive different information topics from the same source/encounter. A one-record-per-encounter model is a candidate, not a locked rule.
 
 Contact & Access is expected to be among the hardest information fields to discover. Obtaining a contact does not guarantee cooperation; the character may refuse, require a favor, test the player or offer a different path. Frank Maserati is exceptional: he can always contact the player, but the player never discovers his direct contact information and cannot initiate direct contact with him.
+
+
+## 11. Production companion documents
+
+- `FIRST_THREE_CITIES_PROGRESSIVE_MYSTERY_MAP.md` — city-by-city mystery and affiliation reveal schedule; unresolved city affiliations remain deliberately unassigned.
+- `NPC_TO_INTELLIGENCE_DISCOVERY_MATRIX.md` — NPC knowledge boundaries and examples of information sources.
+- `INFORMATION_RECORDS_AND_TRADING_OPTIONS.md` — conceptual information-record structure and trade-model comparison; no trade model is approved.
