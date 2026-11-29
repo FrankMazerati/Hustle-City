@@ -128,3 +128,36 @@ The existing collectible-card trade rules in `CARDS_PACKS_AND_TRADING.md` apply 
 The existing narrative-intelligence schema is an evidence/discovery data contract. It is not yet a complete information-record ownership or trading schema. Do not extend the live database or apply migrations for information trading until the categories, transfer model, visibility rules and anti-abuse model are approved.
 
 The Supabase project currently has no public tables and one existing migration. Keep this design work in repository documentation for now; do not create database tables or migrations from unresolved concepts.
+
+
+## 10. Character-card collections and Underground navigation
+
+The character-card/identity layer remains distinct from transferable information records. Each person has one permanent character identity/card; repeat encounters do not create a new numbered identity card. A character identity card is not transferred when a player trades a specific information record.
+
+The ten approved broad character-card collection categories are:
+1. Street Legends
+2. Investigation
+3. Business Connections
+4. Street Intelligence
+5. Political & Government
+6. Law Enforcement
+7. Automotive & Transportation
+8. Entertainment & Nightlife
+9. Community & Social Connections
+10. Inner Circle & Organizations
+
+A character may fit more than one category, but the person still has one canonical identity. These collection categories classify people; they are not the same thing as the candidate intelligence fields in Section 6.
+
+The proposed Underground main navigation has six branches:
+1. Hidden Organizations
+2. City Corruption
+3. Street Underground
+4. Street Intelligence & People
+5. Social Power & Connections
+6. City Intelligence
+
+Each branch may have nested views. The same canonical information record can appear in every relevant branch without becoming a duplicate record. The two active global-organization views are Inner Circle and Ghost Network; do not include The Twelve as an active organization.
+
+The initial global character roster size (including the earlier 100-character concept), number of encounters per character (including the earlier five-encounter idea), and exact number of information records generated per encounter remain planning questions. Different players may receive different information topics from the same source/encounter. A one-record-per-encounter model is a candidate, not a locked rule.
+
+Contact & Access is expected to be among the hardest information fields to discover. Obtaining a contact does not guarantee cooperation; the character may refuse, require a favor, test the player or offer a different path. Frank Maserati is exceptional: he can always contact the player, but the player never discovers his direct contact information and cannot initiate direct contact with him.
