@@ -23,11 +23,11 @@ Every playable city receives its own complete local story package. The Hustle Ci
 
 ## Local story versus global story
 
-Each city must feel like it has its own life and conflicts. Not every business problem is caused by the Ghost Freight, The Twelve, the Inner Circle or the Ghost Network. Some stories are local, personal, economic, political, social or entirely independent.
+Each city must feel like it has its own life and conflicts. Not every business problem is caused by the Ghost Freight, the Inner Circle or the Ghost Network. Some stories are local, personal, economic, political, social or entirely independent.
 
 Global organizations can create connective tissue across cities, but their presence must be discovered gradually through NPC relationships, ambient information, evidence and recurring patterns. Do not make every district mission a conspiracy mission.
 
-The Ghost Network's own city and its twelve district leaders form a mirrored power structure. This mirror is a story device and should not be revealed prematurely. Other playable cities can have their own local power arrangements and unique histories.
+Every city has one City Elite / City Boss affiliated with either the Inner Circle or Ghost Network, plus its own twelve-district structure and district bosses. There is no separate Ghost Network city with a special twelve-leader mirror structure. The affiliation and main organizational contact for a completed city are revealed during the player's progression into the next city. The City Elite and main contact may be the same person or different people; do not assume either arrangement.
 
 ## Per-city variation requirements
 
