@@ -58,6 +58,8 @@ Status labels: **Approved** = explicit creator direction. **Working direction** 
 
 ## Creator clarification — story architecture and administration (2026-11-28)
 
+> **Historical baseline — partially superseded on 2026-11-29.** The statements below that describe The Twelve as a group of district leaders, say it works for Frank, or give the Ghost Network its own mirrored city/twelve-leader structure are retained as historical notes only. The current canon is the 2026-11-29 decision below: two global organizations only (Inner Circle and Ghost Network), with one City Elite / City Boss in each city affiliated with one of them. The twelve districts remain a city structure; The Twelve is not an active organization.
+
 ### Approved narrative structure
 - Hustle City has two connected but separate narrative channels: (1) playable business/district missions and (2) ambient underworld discovery through NPCs and the living city.
 - Completing missions does not reveal who stole the Ghost Freight and does not automatically explain the Inner Circle or Ghost Network. Missions resolve operational problems, business choices, district fund use, asset recovery/loss, business/district finances, relationships and standing.
