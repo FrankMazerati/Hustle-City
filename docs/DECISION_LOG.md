@@ -75,3 +75,22 @@ Status labels: **Approved** = explicit creator direction. **Working direction** 
 The repository must include a first-class Administration Dashboard covering global players online, player directory/detail, sessions, reward grants and economy ledger, mission/story progression, city/district/business operations, live events, NPC/world operations, support/moderation, analytics, admin roles/permissions and audit logs. Player currencies (Hustle Money, Poker Chips, Wings, Diamonds) remain distinct from district mission funds and business accounts. The dashboard specification is a product baseline, not evidence of implementation or live data connectivity.
 
 See docs/story/ and docs/admin/ for the working specifications.
+
+
+## 2026-11-29 — Global organizations, city elites and information records
+
+### Creator-directed canon
+- Remove The Twelve as an active organization. The twelve districts remain a city structure; there is no third global group called The Twelve.
+- Keep the Inner Circle and Ghost Network as the two active global organizations.
+- Every city has one City Elite / City Boss affiliated with either organization, with district bosses and local characters in the city's power structure.
+- The current planning example is 30 major cities, possibly 15 aligned to each organization; this is not a locked roster.
+- Frank Maserati is the creator-designated global leader behind the overall structure. This remains hidden author-level truth until the long-term reveal.
+- Use a backwards city revelation: by arrival in Chicago, resolve the Hustle City train robbery mystery and reveal Hustle City's organization affiliation and main contact; by arrival in Texas, resolve Chicago's mystery and reveal Chicago's affiliation/contact, while beginning Texas's mystery.
+- Information records are separate from collectible cards and permanent character identities.
+
+### Explicitly unresolved
+- Exact intelligence fields. Current candidates: Identity, Power & Status, Secret Locations, Meeting Locations, Contact & Access. Vehicle is not a required default field.
+- Whether City Elite and main organizational contact are always the same person.
+- Exact 30-city roster and organizational split.
+- Exact information-record trading structure, channels, currency/barter terms, copying/transfer rules, pricing, privacy and anti-abuse controls.
+- No information-trading database schema or live exchange implementation is approved yet.
