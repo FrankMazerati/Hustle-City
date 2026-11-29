@@ -1,0 +1,104 @@
+name: Hustle City — two-worker package relay
+
+on:
+  workflow_dispatch:
+    inputs:
+      worker:
+        description: "A = Gemini upstream producer; B = OpenRouter downstream builder"
+        required: true
+        type: choice
+        options:
+          - A
+          - B
+      package_id:
+        description: "Package ID from automation/HUSTLE_CITY_PACKAGE_PIPELINE.json"
+        required: true
+        default: HC-P00
+        type: string
+      base_ref:
+        description: "Existing branch/ref to build from (usually the latest accepted package branch)"
+        required: true
+        default: main
+        type: string
+      target_base:
+        description: "Branch the review PR should target"
+        required: true
+        default: main
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: hustle-city-package-${{ inputs.package_id }}-${{ inputs.worker }}
+  cancel-in-progress: false
+
+jobs:
+  package-worker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - name: Checkout selected integration base
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.base_ref }}
+          fetch-depth: 0
+
+      - name: Create isolated worker branch
+        env:
+          WORKER: ${{ inputs.worker }}
+          PACKAGE_ID: ${{ inputs.package_id }}
+        run: |
+          set -euo pipefail
+          git switch -c "agents/package-relay/${WORKER,,}/${PACKAGE_ID}-${GITHUB_RUN_ID}"
+
+      - name: Install assigned provider runtime
+        env:
+          WORKER: ${{ inputs.worker }}
+        run: |
+          set -euo pipefail
+          if [[ "$WORKER" == "A" ]]; then
+            npm install -g @google/gemini-cli
+          else
+            python -m pip install --upgrade pip
+            pip install aider-chat
+          fi
+          chmod +x scripts/hustle-city-package-worker.sh
+          bash -n scripts/hustle-city-package-worker.sh
+          python -m json.tool automation/HUSTLE_CITY_PACKAGE_PIPELINE.json >/dev/null
+
+      - name: Run exactly the assigned provider lane
+        env:
+          WORKER: ${{ inputs.worker }}
+          PACKAGE_ID: ${{ inputs.package_id }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          OPENROUTER_MODEL: ${{ vars.OPENROUTER_MODEL }}
+        run: ./scripts/hustle-city-package-worker.sh "$WORKER" "$PACKAGE_ID"
+
+      - name: Validate queue and inspect outputs
+        run: |
+          set -euo pipefail
+          python -m json.tool automation/HUSTLE_CITY_PACKAGE_PIPELINE.json >/dev/null
+          git status --short
+
+      - name: Commit worker output and open review PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TARGET_BASE: ${{ inputs.target_base }}
+          WORKER: ${{ inputs.worker }}
+          PACKAGE_ID: ${{ inputs.package_id }}
+        run: |
+          set -euo pipefail
+          git config user.name "Hustle City Package Worker"
+          git config user.email "hustle-city-package-worker@users.noreply.github.com"
+          git add --all
+          if git diff --cached --quiet; then
+            echo "Worker returned without repository changes; no PR created."
+            exit 1
+          fi
+          git commit -m "build(hustle-city): ${PACKAGE_ID} worker ${WORKER}"
+          git push --set-upstream origin HEAD
+          gh pr create --draft --base "$TARGET_BASE" --title "Hustle City ${PACKAGE_ID} — Worker ${WORKER}" --body "Automated provider worker output for ${PACKAGE_ID}. Review all files, tests and handoff evidence. This PR is draft and requires independent QA and creator approval. A provider response is not acceptance."

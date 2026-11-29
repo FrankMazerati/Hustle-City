@@ -1,0 +1,390 @@
+{
+  "schema_version": "1.0.0",
+  "project": "Hustle City",
+  "mode": "two_worker_staggered_package_relay",
+  "status": "configured_not_activated",
+  "coordinator": {
+    "id": "hustle-city-super-agent",
+    "responsibility": "master project memory, scope, task decomposition, package routing, integration, QA coordination and creator reporting",
+    "authority": "creator retains final product/canon/scope/release authority"
+  },
+  "workers": [
+    {
+      "id": "worker-a",
+      "provider": "Gemini",
+      "lane": "upstream_package_producer",
+      "max_ahead": 1,
+      "outputs": [
+        "specification",
+        "data_contracts",
+        "asset_manifest",
+        "implementation_requirements",
+        "test_plan",
+        "handoff_manifest"
+      ]
+    },
+    {
+      "id": "worker-b",
+      "provider": "OpenRouter",
+      "lane": "downstream_implementation_builder",
+      "max_ahead": 0,
+      "outputs": [
+        "UE5_source",
+        "configuration",
+        "text_data_assets",
+        "import_scripts",
+        "tests",
+        "build_instructions",
+        "implementation_handoff"
+      ]
+    }
+  ],
+  "relay_rules": {
+    "sequence": "A package N handoff accepted -> B implements N; A may then prepare N+1 while B implements N; B receives N+1 only after N is complete and N+1 A handoff is accepted.",
+    "max_pipeline_depth": 1,
+    "independent_qa_required": true,
+    "no_self_acceptance": true,
+    "no_provider_fallback_between_workers": true,
+    "branch_isolation_required": true,
+    "merge_to_main_requires_creator_approval": true
+  },
+  "states": [
+    "queued",
+    "a_in_progress",
+    "a_review",
+    "a_accepted",
+    "b_ready",
+    "b_in_progress",
+    "b_review",
+    "qa_review",
+    "accepted",
+    "integrated",
+    "blocked",
+    "rework_required"
+  ],
+  "package_order": [
+    [
+      "HC-P00",
+      "Shared production foundation",
+      "UE5 conventions, source layout, coordinate/scale and naming contracts, asset provenance, integration and test conventions",
+      "repository scaffolding, module skeletons, validators, CI checks and developer setup"
+    ],
+    [
+      "HC-P01",
+      "World geography and environment foundation",
+      "fictional geography, terrain/water/climate archetypes and approved-reference reconciliation",
+      "UE5 world-data structures, environment configuration, import/data validators and blockout-ready source"
+    ],
+    [
+      "HC-P02",
+      "City masterplan and district connections",
+      "city footprint, six central districts, outer neighborhoods, skyline, waterfront and access hierarchy",
+      "world/level planning, district registry, navigation graph scaffolding and map metadata"
+    ],
+    [
+      "HC-P03",
+      "Districts, neighborhoods and street network",
+      "district character, neighborhood placement, roads, blocks, intersections, public spaces and landmarks",
+      "road/route data, district streaming boundaries, navigation hooks and test maps"
+    ],
+    [
+      "HC-P04",
+      "Transportation and mobility",
+      "HCTA/HIM corridors, stations, road hierarchy, vehicle routes and safe group travel",
+      "transit/vehicle interfaces, route data, travel state machines and safe recovery tests"
+    ],
+    [
+      "HC-P05",
+      "Architecture and exterior construction",
+      "modular building families, footprints, floors, doors, entrances, landmarks and asset manifest",
+      "UE5 building/door/streaming foundations, placement data and collision/access tests"
+    ],
+    [
+      "HC-P06",
+      "Interiors, businesses and venues",
+      "interior standards, business/venue categories, interaction anchors, furnishings and access flows",
+      "interior/venue data, interaction components, import helpers and venue service scaffolding"
+    ],
+    [
+      "HC-P07",
+      "Persistent player shell and character creator",
+      "player shell lifecycle, body/face/hair/clothing slots, slider constraints, wardrobe and save/preview flows",
+      "customization data model, UI/state interfaces, modular clothing code, persistence hooks and validation"
+    ],
+    [
+      "HC-P08",
+      "NPCs and living-city simulation",
+      "NPC archetypes, schedules, navigation, crowds, relationships, knowledge boundaries and street intelligence",
+      "NPC state architecture, schedule/event simulation, knowledge access controls and test scenarios"
+    ],
+    [
+      "HC-P09",
+      "Gameplay interactions and social activities",
+      "dialogue, emotes, venue activities, group travel, crew/social loops and accessibility",
+      "interaction framework, dialogue/activity state machines, social APIs and tests"
+    ],
+    [
+      "HC-P10",
+      "Story, missions and onboarding",
+      "approved opening, six-stage intro, Hustle Towers cards, district orientation, mission anchors and branching",
+      "mission/progression data, dialogue integration, objectives, save flags and narrative regression tests"
+    ],
+    [
+      "HC-P11",
+      "Economy, currencies, businesses and property",
+      "four player currencies, district funds, business/property lifecycle, jobs, bills, assets and transaction rules",
+      "server-authoritative economy interfaces, ledger/inventory contracts, business/property services and tests"
+    ],
+    [
+      "HC-P12",
+      "Persistent memory and world state",
+      "player/world/NPC memory, evidence/theories/beliefs, event history, relationships, contacts and privacy",
+      "persistence schemas/interfaces, event log, save/load contracts, migrations and retrieval tests"
+    ],
+    [
+      "HC-P13",
+      "Multiplayer, crews and online services",
+      "sessions, party/crew, presence, ownership, authority, matchmaking and failure modes",
+      "network/session interfaces, server-authority scaffolding, security controls and multiplayer tests"
+    ],
+    [
+      "HC-P14",
+      "UI, accessibility and player services",
+      "HUD, dashboard, world/district selectors, inventory, phone, map, settings and accessibility",
+      "UI architecture, screen/state contracts, input/accessibility hooks and UI tests"
+    ],
+    [
+      "HC-P15",
+      "Content pipeline, admin and live operations",
+      "asset licensing/provenance, content review, admin tools, event authoring, telemetry and moderation",
+      "import/validation pipeline, admin/API scaffolding, audit logs, telemetry schemas and tests"
+    ],
+    [
+      "HC-P16",
+      "Integration, optimization and release",
+      "end-to-end acceptance, hardware profiles, performance budgets, packaging matrix and release checklist",
+      "integrated UE5 build pipeline, automated checks, profiling reports, packaging instructions and release candidate evidence"
+    ]
+  ],
+  "active_package": {
+    "package_id": "HC-P00",
+    "worker_a_status": "queued",
+    "worker_b_status": "blocked_waiting_for_a_handoff",
+    "handoff_ref": null
+  },
+  "safety": {
+    "creator_approval": [
+      "canon_changes",
+      "major_scope_changes",
+      "paid_service_provisioning",
+      "live_database_changes",
+      "asset_publication",
+      "main_merge",
+      "release"
+    ],
+    "secrets": "GitHub Actions secrets only; never commit, print, expose or copy API keys into artifacts",
+    "engine": "Unreal Engine 5 primary; Unity 6 secondary; Godot retired",
+    "backend": "No backend project is assumed provisioned; do not reuse Command Center Supabase"
+  },
+  "pipeline_cursor": {
+    "next_a_package_index": 0,
+    "next_b_package_index": 0,
+    "last_integrated_package_index": -1
+  },
+  "package_ledger": [
+    {
+      "package_id": "HC-P00",
+      "title": "Shared production foundation",
+      "a_status": "queued",
+      "b_status": "blocked_waiting_for_a_handoff",
+      "qa_status": "pending",
+      "integration_status": "pending",
+      "a_handoff_ref": null,
+      "b_handoff_ref": null,
+      "last_updated": null
+    },
+    {
+      "package_id": "HC-P01",
+      "title": "World geography and environment foundation",
+      "a_status": "queued",
+      "b_status": "blocked_waiting_for_a_handoff",
+      "qa_status": "pending",
+      "integration_status": "pending",
+      "a_handoff_ref": null,
+      "b_handoff_ref": null,
+      "last_updated": null
+    },
+    {
+      "package_id": "HC-P02",
+      "title": "City masterplan and district connections",
+      "a_status": "queued",
+      "b_status": "blocked_waiting_for_a_handoff",
+      "qa_status": "pending",
+      "integration_status": "pending",
+      "a_handoff_ref": null,
+      "b_handoff_ref": null,
+      "last_updated": null
+    },
+    {
+      "package_id": "HC-P03",
+      "title": "Districts, neighborhoods and street network",
+      "a_status": "queued",
+      "b_status": "blocked_waiting_for_a_handoff",
+      "qa_status": "pending",
+      "integration_status": "pending",
+      "a_handoff_ref": null,
+      "b_handoff_ref": null,
+      "last_updated": null
+    },
+    {
+      "package_id": "HC-P04",
+      "title": "Transportation and mobility",
+      "a_status": "queued",
+      "b_status": "blocked_waiting_for_a_handoff",
+      "qa_status": "pending",
+      "integration_status": "pending",
+      "a_handoff_ref": null,
+      "b_handoff_ref": null,
+      "last_updated": null
+    },
+    {
+      "package_id": "HC-P05",
+      "title": "Architecture and exterior construction",
+      "a_status": "queued",
+      "b_status": "blocked_waiting_for_a_handoff",
+      "qa_status": "pending",
+      "integration_status": "pending",
+      "a_handoff_ref": null,
+      "b_handoff_ref": null,
+      "last_updated": null
+    },
+    {
+      "package_id": "HC-P06",
+      "title": "Interiors, businesses and venues",
+      "a_status": "queued",
+      "b_status": "blocked_waiting_for_a_handoff",
+      "qa_status": "pending",
+      "integration_status": "pending",
+      "a_handoff_ref": null,
+      "b_handoff_ref": null,
+      "last_updated": null
+    },
+    {
+      "package_id": "HC-P07",
+      "title": "Persistent player shell and character creator",
+      "a_status": "queued",
+      "b_status": "blocked_waiting_for_a_handoff",
+      "qa_status": "pending",
+      "integration_status": "pending",
+      "a_handoff_ref": null,
+      "b_handoff_ref": null,
+      "last_updated": null
+    },
+    {
+      "package_id": "HC-P08",
+      "title": "NPCs and living-city simulation",
+      "a_status": "queued",
+      "b_status": "blocked_waiting_for_a_handoff",
+      "qa_status": "pending",
+      "integration_status": "pending",
+      "a_handoff_ref": null,
+      "b_handoff_ref": null,
+      "last_updated": null
+    },
+    {
+      "package_id": "HC-P09",
+      "title": "Gameplay interactions and social activities",
+      "a_status": "queued",
+      "b_status": "blocked_waiting_for_a_handoff",
+      "qa_status": "pending",
+      "integration_status": "pending",
+      "a_handoff_ref": null,
+      "b_handoff_ref": null,
+      "last_updated": null
+    },
+    {
+      "package_id": "HC-P10",
+      "title": "Story, missions and onboarding",
+      "a_status": "queued",
+      "b_status": "blocked_waiting_for_a_handoff",
+      "qa_status": "pending",
+      "integration_status": "pending",
+      "a_handoff_ref": null,
+      "b_handoff_ref": null,
+      "last_updated": null
+    },
+    {
+      "package_id": "HC-P11",
+      "title": "Economy, currencies, businesses and property",
+      "a_status": "queued",
+      "b_status": "blocked_waiting_for_a_handoff",
+      "qa_status": "pending",
+      "integration_status": "pending",
+      "a_handoff_ref": null,
+      "b_handoff_ref": null,
+      "last_updated": null
+    },
+    {
+      "package_id": "HC-P12",
+      "title": "Persistent memory and world state",
+      "a_status": "queued",
+      "b_status": "blocked_waiting_for_a_handoff",
+      "qa_status": "pending",
+      "integration_status": "pending",
+      "a_handoff_ref": null,
+      "b_handoff_ref": null,
+      "last_updated": null
+    },
+    {
+      "package_id": "HC-P13",
+      "title": "Multiplayer, crews and online services",
+      "a_status": "queued",
+      "b_status": "blocked_waiting_for_a_handoff",
+      "qa_status": "pending",
+      "integration_status": "pending",
+      "a_handoff_ref": null,
+      "b_handoff_ref": null,
+      "last_updated": null
+    },
+    {
+      "package_id": "HC-P14",
+      "title": "UI, accessibility and player services",
+      "a_status": "queued",
+      "b_status": "blocked_waiting_for_a_handoff",
+      "qa_status": "pending",
+      "integration_status": "pending",
+      "a_handoff_ref": null,
+      "b_handoff_ref": null,
+      "last_updated": null
+    },
+    {
+      "package_id": "HC-P15",
+      "title": "Content pipeline, admin and live operations",
+      "a_status": "queued",
+      "b_status": "blocked_waiting_for_a_handoff",
+      "qa_status": "pending",
+      "integration_status": "pending",
+      "a_handoff_ref": null,
+      "b_handoff_ref": null,
+      "last_updated": null
+    },
+    {
+      "package_id": "HC-P16",
+      "title": "Integration, optimization and release",
+      "a_status": "queued",
+      "b_status": "blocked_waiting_for_a_handoff",
+      "qa_status": "pending",
+      "integration_status": "pending",
+      "a_handoff_ref": null,
+      "b_handoff_ref": null,
+      "last_updated": null
+    }
+  ],
+  "package_output_contract": {
+    "worker_a_directory": "planning/packages/<PACKAGE_ID>/",
+    "worker_a_handoff": "planning/packages/<PACKAGE_ID>/A_HANDOFF.md",
+    "worker_b_directory": "implementation/packages/<PACKAGE_ID>/",
+    "worker_b_handoff": "implementation/packages/<PACKAGE_ID>/B_HANDOFF.md",
+    "ledger_rule": "Worker A sets only its package a_status to a_review; Worker B sets only its package b_status to b_review. Super Agent/independent QA updates accepted/integrated states and cursors after reviewing evidence."
+  }
+}
