@@ -96,16 +96,19 @@ The journal must not reveal a secret merely because the backend knows it.
 
 ## 6. Story pacing
 
-1. Ordinary disruptions and missing appointments, deliveries or records.
-2. Conflicting explanations and local rumors.
-3. Repeated names, unusual access and patterns across businesses.
-4. The player discovers the Twelve are coordinated and connected to Frank.
-5. The player notices local events may be linked to a larger structure.
-6. Late discoveries establish the Inner Circle and the Ghost Network as opposing global organizations.
-7. The player encounters city-level counterparts and chooses whether to align with either side.
-8. Ultimate Ghost Network controllers remain unknown through the main storyline.
+The active global power structure contains two organizations: the Inner Circle and the Ghost Network. The Twelve is not an active organization. Each city still has twelve districts, district bosses and one City Elite / City Boss affiliated with one of the two global organizations.
 
-Do not enforce a single linear sequence. District order, relationships and player curiosity alter when and how information is encountered. Use gates only where a prerequisite is necessary for comprehension or access.
+Use a rolling city-to-city progression:
+1. Hustle City introduces the Ghost Freight/train robbery, local corruption and fragments of a hidden city power structure.
+2. By the player's arrival in Chicago, the main Hustle City train robbery mystery reaches its central resolution. The player learns whether Hustle City was aligned with the Inner Circle or Ghost Network and discovers its main organizational contact. Chicago's own distinct mystery begins.
+3. By the player's arrival in Texas, Chicago's central mystery reaches its resolution and the player learns Chicago's affiliation and main organizational contact. Texas's distinct mystery is underway.
+4. Repeat the handoff for later cities: complete the previous city's central mystery, reveal its affiliation/contact, and begin the next city's local mystery.
+
+The approximate half-investigated state for a newly entered city is a pacing target, not a required literal percentage. City Key completion and local mystery resolution do not complete every intelligence record or solve the global conspiracy. Previously visited cities may yield new discoveries when the player returns with new knowledge or contacts.
+
+NPCs reveal bounded fragments. A source may know a person's identity but not their organizational affiliation, know a meeting place but not who ordered the meeting, or recognize an organization without knowing its global leadership. The player must connect and verify records; no single NPC should explain the entire hierarchy.
+
+Frank Maserati is the creator-designated global leader behind the overall structure, but this is author-level truth and must remain hidden from player-facing content until the planned long-term reveal. Preserve uncertainty in early and middle discoveries.
 
 ## 7. Mission and ambient state integration
 
