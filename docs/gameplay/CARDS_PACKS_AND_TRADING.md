@@ -180,6 +180,7 @@ Hustle City also has an information-record system connected to NPC encounters, t
 
 ### Permanent character identity vs. transferable information
 - A character's identity/profile is a permanent character record and is not transferred when information is traded.
+- **Character identity cards are permanent and non-transferable.** Each person has one canonical identity/card; repeat encounters do not create new numbered identity cards.
 - An information record represents one specific discovery about a person, organization, city affiliation, power/status, secret location, meeting location, contact/access, evidence or relationship.
 - A player-to-player information transfer, if approved, transfers only that specific record. It does not transfer the seller's personal encounter history, relationship, introduction, mission access, complete dossier or private connection.
 - Track personally discovered information separately from information acquired through trade. Trading away an eligible record does not erase the seller's personal discovery history.
@@ -209,3 +210,6 @@ Working constraints to preserve while designing the eventual system:
 - Do not add database tables, migrations or live trading logic until the creator approves the record model and exchange rules.
 
 The current narrative-intelligence JSON schema supports source/provenance and discovery status, but it is not yet a complete ownership-transfer or information-trading schema.
+
+
+Character identity-card collections use the ten broad categories: Street Legends; Investigation; Business Connections; Street Intelligence; Political & Government; Law Enforcement; Automotive & Transportation; Entertainment & Nightlife; Community & Social Connections; and Inner Circle & Organizations. These classify permanent character identities. They do not change the separate rules for trading specific information records.
