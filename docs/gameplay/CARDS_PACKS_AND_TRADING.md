@@ -213,3 +213,6 @@ The current narrative-intelligence JSON schema supports source/provenance and di
 
 
 Character identity-card collections use the ten broad categories: Street Legends; Investigation; Business Connections; Street Intelligence; Political & Government; Law Enforcement; Automotive & Transportation; Entertainment & Nightlife; Community & Social Connections; and Inner Circle & Organizations. These classify permanent character identities. They do not change the separate rules for trading specific information records.
+
+
+See `docs/story/INFORMATION_RECORDS_AND_TRADING_OPTIONS.md` for the separate conceptual record architecture and unresolved information-trading options. That proposal does not change collectible-card transfer rules or authorize database work.
