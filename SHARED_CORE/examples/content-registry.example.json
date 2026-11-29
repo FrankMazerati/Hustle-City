@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0",
+  "record_type": "content_registry",
+  "registry_id": "hustle-city.core",
+  "entries": [
+    { "id": "district.downtown", "kind": "district", "display_name": "Downtown District", "tags": ["central"] },
+    { "id": "district.trappa", "kind": "district", "display_name": "Trappa District", "tags": ["neighborhood"] },
+    { "id": "venue.book-of-code-theater", "kind": "building", "display_name": "Book of Code Theater", "tags": ["entertainment"] }
+  ]
+}
