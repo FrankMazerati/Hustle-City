@@ -40,20 +40,23 @@ Frank introduces Bella Rose, who helps the player settle in and learn the city. 
 
 ## 3. Hidden power structure
 
-### The Twelve
-The Twelve are Hustle City's twelve district leaders. They represent the city's district power structure and interests. They are not a global organization. Their influence varies by district, personality, alliances and local institutions.
-
-Frank Maserati is connected to the city's power arrangement. The player eventually learns that the Twelve have been working for Frank and that their relationships are more coordinated than they first appeared. This is an intermediate revelation, not the final explanation of the Ghost Freight or global struggle.
+The active global conflict has two organizations: the Inner Circle and the Ghost Network. The Twelve is not part of the active canon; the city still has twelve districts, but there is no separate organization named The Twelve.
 
 ### The Inner Circle
-The Inner Circle is a global organization. It operates beyond one city and has influence, interests and relationships across multiple locations. Its existence and true scope are not part of the opening explanation. The player learns about it late, through accumulated ambient information and relationships.
+The Inner Circle is a global organization with members, influence and operations across multiple cities. Each city aligned with it has a City Elite / City Boss connected to the organization, along with district bosses and local operators.
 
 ### The Ghost Network
-The Ghost Network is an equally powerful global opposing organization to the Inner Circle. It is the bad-actor global organization driving the coordinated threat. It has its own city, its own twelve districts and twelve district leaders, mirroring Hustle City's local structure.
+The Ghost Network is the other global organization, operating across multiple cities. Each city aligned with it has a City Elite / City Boss connected to the organization, along with district bosses and local operators. It is not a single separate city with its own exclusive twelve-district structure.
 
-The Ghost Network seeks to undermine the existing global power arrangement, with Hustle City as an early target. Weakening Hustle City also weakens the Inner Circle's influence and creates opportunities for expansion. The ultimate controllers of the Ghost Network remain unknown through the main storyline. Local operatives, hired intermediaries and city-level participants may know only a small portion of the hierarchy.
+### City Elites / City Bosses
+Every city has a citywide leader affiliated with either the Inner Circle or Ghost Network. The player initially does not know the city's affiliation, the leader's identity or the main contact linking that city to its organization. The City Elite and main organizational contact may be the same person or different people; keep that distinction open until approved.
 
-Do not reveal the Ghost Network by labeling suspicious NPCs early. Let the player infer patterns from behavior, relationships, repeated names, matching methods, unusual access, conflicting accounts and consequences.
+The current planning example is 30 major cities, potentially split 15/15 between the two organizations. This is a planning target, not a locked roster. More members of both organizations are revealed progressively across cities.
+
+### Frank Maserati — author-level truth
+The creator's current long-term direction is that Frank Maserati is the global leader behind the overall structure. This must remain hidden from the player through the early and middle city investigations. Do not expose Frank's global role in player-facing intelligence, NPC dialogue or early mission content.
+
+Do not reveal either organization by labeling suspicious NPCs early. Let the player infer patterns from behavior, relationships, repeated names, matching methods, unusual access, conflicting accounts and consequences.
 
 ## 4. Author truth versus player knowledge
 
@@ -107,11 +110,11 @@ These arcs run concurrently and can intersect in one scene or conversation.
 ### Arc A: Hustle City — the player's rise
 The player arrives, establishes a home, meets Bella Rose, learns the city, builds relationships, takes opportunities, earns money, acquires properties and businesses, develops influence, and decides what kind of presence to become.
 
-### Arc B: The Twelve — local power and the Ghost Freight
-The player notices unusual business disruptions, missing assets, altered contracts, secret coordination, district leaders acting in concert and Frank's deeper influence. The player gradually understands the Twelve and their relationship with Frank. This arc remains grounded in Hustle City's districts and local relationships.
+### Arc B: City power and the Ghost Freight
+The player notices unusual business disruptions, missing assets, altered contracts, secret coordination, district leaders acting in concert and hidden citywide authority. The player gradually discovers the City Elite, the city's affiliation with either the Inner Circle or Ghost Network, and the main organizational contact. The Twelve is not an active organization or leadership group.
 
 ### Arc C: The global connection — Inner Circle versus Ghost Network
-Only later do the patterns point beyond Hustle City. The player discovers the Inner Circle and its equally powerful opponent. The Ghost Network's city structure mirrors Hustle City's twelve-district arrangement. The player may eventually be approached by either side and can choose to join either organization. Early conduct, alliances, reputation, loyalty, information handling and relationships shape who approaches and what opportunities become available, without telling the player that every early choice is a hidden allegiance score.
+The player gradually discovers two global organizations operating through City Elites, members and local power structures across many cities. Each city has its own central mystery. As the player reaches a new city, the previous city's main mystery is resolved and its organizational affiliation and main contact are revealed, while the new city's mystery begins. The player may eventually be approached by either side and can choose to join either organization. Frank's global leadership remains an author-level secret until the larger story earns that revelation.
 
 ## 7. Hustle Towers and opening progression
 
