@@ -1,0 +1,80 @@
+name: SAM — manual single-agent session
+
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        description: "One task for SAM (keep it focused; max 8,000 characters)"
+        required: true
+        type: string
+      free_tier_confirmation:
+        description: "Confirm the Gemini API project is on the Free tier. No paid-provider fallback will be used."
+        required: true
+        type: choice
+        options:
+          - "I confirm Gemini Free tier"
+          - "Cancel — not confirmed"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hustle-city-sam-manual-session
+  cancel-in-progress: false
+
+jobs:
+  sam-session:
+    if: ${{ inputs.free_tier_confirmation == 'I confirm Gemini Free tier' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the main project
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate SAM runner
+        run: |
+          python -m py_compile scripts/sam_manual_session.py
+          python -m unittest tests.test_sam_manual_session -v
+
+      - name: Run one bounded SAM session
+        env:
+          SAM_TASK: ${{ inputs.task }}
+          SAM_FREE_TIER_CONFIRMED: YES
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python scripts/sam_manual_session.py
+
+      - name: Upload session record
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sam-session-${{ github.run_id }}
+          path: AI/SAM/SESSION_LOGS/
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Save session record to project history
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git config user.name "Hustle City SAM"
+          git config user.email "sam-agent@users.noreply.github.com"
+          git add AI/SAM/SESSION_LOGS/
+          if git diff --cached --quiet; then
+            echo "No session record to save."
+            exit 0
+          fi
+          git commit -m "chore(sam): save manual session record"
+          if git push origin HEAD:main; then
+            echo "SAM session record saved to main."
+          else
+            echo "::warning::Could not push session record to main. The workflow artifact remains available."
+          fi
