@@ -341,7 +341,7 @@ def start(hours, task, title):
             active=sum(counts.get(x,0) for x in ("queued","building","qa_pending","qa_running","supervisor_pending","supervisor_running"))
             if active==0:
                 planning_round+=1
-                if planning_round>4: break
+                if planning_round>50: break
                 batch=plan_batch(goal["task"],context,planning_round)
                 if not batch: break
             time.sleep(5)
