@@ -67,3 +67,6 @@ Until these prerequisites pass, the agents are specified but not activated. Do n
 - Builder interruption is preserved as a blocked worktree for inspection; QA and Supervisor checkpoints can resume automatically.
 - Low-risk Supervisor-approved packages are tested again after merge before pushing `main`. High-risk or held packages are pushed to a review branch and not merged.
 - The chat-to-workflow dispatch action is not available through the current GitHub tool connection. Use the GitHub Actions manual start button or local CLI until that bridge is added.
+
+
+## Four-agent architecture update (2026-11-30)\n\nThe creator has directed the production system to add a Knowledge Agent as the fourth role. Its initial role contract, knowledge service, conversation source register and seed are documented in AI/KNOWLEDGE/ and agents/runtime/hustle-city/KNOWLEDGE_AGENT.md. The current runner remains a three-worker executable until the Knowledge worker and persistent cross-agent message bus are integrated and tested. Do not describe the four-agent runtime as active yet.\n
