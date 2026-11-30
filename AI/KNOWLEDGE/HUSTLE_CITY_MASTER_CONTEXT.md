@@ -75,13 +75,14 @@ Large binary asset packages and packaged builds belong on the external SSD or an
 
 ## 6. Workforce and authority
 
-### Active Hustle City Super Agent
-The active operating model is one persistent Hustle City Super Agent system with three coordinated execution roles:
-1. **Builder Agent:** writes actual game source code and supporting text-based project files in isolated task worktrees.
-2. **Quality Assurance & Repair Agent:** independently inspects packages, runs tests, repairs scoped defects, and reruns checks.
-3. **Supervisor & Integration Agent:** plans the backlog, coordinates the pipeline, independently checks QA evidence, and integrates only approved packages.
+### Active design: Hustle City four-agent Super Agent
+The creator has directed the workforce to become one coordinated system with four roles:
+1. **Knowledge Agent:** owns project-wide knowledge retrieval, decision provenance, canon reconciliation, dependency analysis, and implementation-ready package specifications. It must account for the original Hustle City conversation history without requiring manual exports; it must never claim access to transcripts that have not been retrieved.
+2. **Builder Agent:** writes actual game source code and supporting text-based project files in isolated task worktrees.
+3. **Quality Assurance & Repair Agent:** independently inspects packages, runs tests, repairs scoped defects, and reruns checks.
+4. **Supervisor & Integration Agent:** coordinates readiness handshakes, assignments, pipeline, QA evidence, integration and pushes.
 
-These are three roles within one coordinated system, not three unrelated products and not a return to the retired 17-agent workforce. The previous 17-role roster, six-role pilot, Worker A/Worker B Gemini/OpenRouter relay, and old 20/5/5 workforce instructions are historical references only and must not be activated as the current Hustle City operating model.
+This is one coordinated four-agent system, not four unrelated products and not a return to the retired 17-agent workforce. The Knowledge Agent role contract, local knowledge service, historical conversation source register and initial knowledge seed are committed. The existing executable runner still has three worker loops; the fourth worker and persistent message-bus integration are not yet complete or active. The previous 17-role roster, six-role pilot, Worker A/Worker B Gemini/OpenRouter relay, and old 20/5/5 workforce instructions are historical references only and must not be activated as the current Hustle City operating model.
 
 ### External coordinator and creator authority
 ChatGPT is the external coordinator and can submit creator assignments through the owner-authorized GitHub start-issue bridge. The creator is the Visual Director / Game Architect and retains final authority over canon, major architecture, product direction, destructive changes, releases and deployments.
