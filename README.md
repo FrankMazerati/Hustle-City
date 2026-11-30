@@ -11,7 +11,9 @@ Hustle City is a cinematic, realistic 3D social-world/city-life game built prima
 - [Portable engine architecture](architecture/PORTABILITY_CONTRACT.md)
 - [Decision log and unresolved items](docs/DECISION_LOG.md)
 - [AI master context — required shared briefing for every model/agent](AI/KNOWLEDGE/HUSTLE_CITY_MASTER_CONTEXT.md)
-- [SAM local runtime — durable queue and independent QA gate](docs/implementation/SAM_RUNTIME_LOCAL_QUEUE_README.md)
+- [SAM local runtime foundation](docs/implementation/SAM_RUNTIME_LOCAL_QUEUE_README.md)
+- [SAM three-agent autonomous pipeline](docs/implementation/SAM_THREE_AGENT_AUTONOMOUS_PIPELINE.md)
+- [Builder Agent](agents/runtime/hustle-city/BUILDER_AGENT.md) · [QA & Repair Agent](agents/runtime/hustle-city/QA_REPAIR_AGENT.md) · [Supervisor & Integration Agent](agents/runtime/hustle-city/SUPERVISOR_INTEGRATION_AGENT.md)
 - [Database foundation and deployment status](database/README.md)
 - [Core data model](database/DATA_MODEL.md)
 - [Database questions and deferred design](database/SCHEMA_GAPS.md)
@@ -20,7 +22,7 @@ Hustle City is a cinematic, realistic 3D social-world/city-life game built prima
 - [Agent prompts](agents/AGENT_PROMPTS.md)
 - [Machine-readable agent registry](agents/agent-registry.json)
 - [Dedicated Hustle City cohort](agents/cohorts/hustle-city-core/README.md)
-- [Dedicated runtime and two-worker package relay](agents/runtime/hustle-city/PACKAGE_PIPELINE_README.md)
+- [SAM three-role runtime coordination](agents/runtime/hustle-city/SUPER_AGENT_COORDINATOR.md)
 - [Complete project scope and 17-package roadmap](docs/PROJECT_SCOPE_MASTER.md)
 - [Machine-readable Gemini/OpenRouter package queue](automation/HUSTLE_CITY_PACKAGE_PIPELINE.json)
 - [Manual Gemini/OpenRouter package relay workflow](.github/workflows/hustle-city-package-relay.yml)
@@ -59,11 +61,11 @@ Hustle City is a cinematic, realistic 3D social-world/city-life game built prima
 Unreal Engine 5 is the primary production engine. Unity 6 is the secondary compatibility/migration target. Godot is retired as an active target; existing work/history is preserved pending review. The flagship fictional world blends Chicago-inspired urban character with Florida-inspired tropical/coastal atmosphere while retaining original Hustle City geography, landmarks and identity. Reusable environment profiles must support other distinct U.S. scenery types.
 
 ## Current status
-The active target workforce is 17 local agents: SCRIBE, LENS, three QA supervisors and twelve production specialists. ChatGPT is the external coordinator; there is no local Trinity model/agent. On 2026-11-23, the creator verified six Ollama models in the connected Termux instance: deepseek-r1:1.5b, gemma3:1b, qwen3:1.7b, llama3.2:3b, gemma2:2b and qwen2.5:1.5b. Earlier discussions mentioned 14 models, but only these six were visible in the current verified inventory. An initial 17-role-to-six-model assignment registry and a serialized on-demand worker runner have now been committed; device execution, model quality and the scheduler are not yet verified as active. The external SSD is mounted and the configured Ollama model directory is on that SSD. The first Unreal visual milestone is the train-arrival opening and Bella Rose guided introduction. Asset manifests and import scripts are committed, but the source Fab binaries have not yet been verified as downloaded or imported. The library workstation workflow is documented. The initial database model and SQL draft remain un-applied. The two-worker Gemini/OpenRouter package relay and complete 17-package project scope are documented on the agent-pipeline branch, but the dedicated provider workflow has not yet been activated or live-tested. No live local agent cycle or Unreal build has been verified.
+The approved operating direction is one Hustle City Super Agent system with three coordinated roles: Builder, QA & Repair, and Supervisor & Integration. The Builder creates real game-code packages; QA inspects, repairs and retests them; the Supervisor independently checks evidence and integrates approved packages. The role contracts, pipeline specification and GitHub validation workflow are committed. The executable multi-hour orchestrator, safe patch/worktree engine, restart recovery, stop/status controls and chat-to-start bridge are not yet implemented or activated. The earlier 17-agent workforce and Gemini/OpenRouter Worker A/B relay are retired as the active operating model; historical files remain for reference and must not be activated.
 
-## Termux operator checks
-From the cloned repository in Termux, use `ollama list` to inspect installed models and `ollama ps` to inspect models currently loaded in memory. See the [AI master context](AI/KNOWLEDGE/HUSTLE_CITY_MASTER_CONTEXT.md) for additional storage checks and the distinction between configured agent roles and live agent processes. A complete live-agent status CLI is not yet implemented.
+Unreal Engine 5 is the primary production target. The repository currently contains an Unreal target README but no `.uproject` file, so a real Unreal project and matching toolchain still need to be created on the development workstation. No continuous city build is currently running. Do not claim an agent, engine build, or unattended session is active until an end-to-end device test succeeds.
 
+The SAM test cases are committed, but their execution has not yet been verified. The new GitHub Actions workflow is intended to run repository validation; its successful run must be checked before reporting a pass.
 
 ## Story and administration specifications
 - [Master Hustle City story bible](docs/story/HUSTLE_CITY_STORY_BIBLE.md)
