@@ -1,3 +1,5 @@
+> **SAM consolidation notice:** IntelliSync is a legacy package/event orchestration subsystem being audited for safe reuse by the single SAM Super Agent. Its 17-role worker roster, per-role model assignments, and scheduler must not be activated as the Hustle City agent architecture. The target is one SAM process that uses providers as tools. See `docs/implementation/SAM_SINGLE_AGENT_RUNTIME_AND_MEMORY_SPEC.md` and `agents/runtime/hustle-city/SUPER_AGENT_COORDINATOR.md`. No autonomous SAM runtime is currently verified active.
+
 # Hustle City IntelliSync Runtime — starter implementation
 
 This is the first executable orchestration layer for the rolling package relay. It is deliberately separate from the older six-role manual GitHub pilot and does not activate that workflow.
@@ -15,21 +17,25 @@ This is the first executable orchestration layer for the rolling package relay. 
 - Preserves queue state across process restarts.
 - Supports multiple packages in the same database; independent packages can be in progress at different stations.
 
-## Local Ollama worker pilot (new)
+## Legacy local Ollama worker (do not activate as SAM)
 
-The first local worker layer is now available:
+The commands and 17-role mapping described in the historical implementation below are retained for reference only. They are **not** the current Hustle City agent. Do not start `intellisync.worker` as SAM and do not revive its role roster or scheduler.
 
-- `intellisync/config/model_assignments.json` contains a provisional 17-role mapping to a six-model pool. It is not a verified device inventory or benchmark-proven assignment. `intellisync/config/agents.json` separately contains a user-reported inventory and an empty active model map. Reconcile both files against the live tablet `ollama list` before activation.
-- `python -m intellisync.worker list` displays the mapping without calling a model.
-- `python -m intellisync.worker run --agent P01-GEOGRAPHY --task "..." ` invokes one model for one task through the local Ollama HTTP API.
-- Runs are serialized with a filesystem lock, and `keep_alive: 0` asks Ollama to unload the model after the task.
-- Deliverables and a JSONL run record are saved under `data/agent_runs/`.
+The current first entry point is the manually dispatched, single-agent workflow:
+`.github/workflows/sam-manual-session.yml`.
 
-This is an on-demand single-task worker, not an always-on agent fleet. It has no repository write tools, does not commit code, and does not autonomously claim package-relay tasks. Ollama endpoint reachability and model performance must be tested on the tablet before any worker is treated as verified live.
+That hosted runner:
+- Starts one SAM session only after a manual GitHub Actions dispatch.
+- Reads the project master context and SAM memory specifications.
+- Uses Gemini Flash-Lite only, with an explicit Free-tier confirmation and no paid-provider fallback.
+- Writes a session report; it does not edit game source files or claim proposals as canon.
+- Stops after the task. It is not a continuous agent process.
+
+The local Ollama runtime, durable task queue, source-editing tools, recovery loop and full memory read/write system remain future implementation work. Verify the actual device and model before enabling local execution.
 
 ## What it does not do yet
 
-- It does not autonomously schedule or continuously invoke the 17 roles. Workers are started manually, one task at a time. The current local workforce target is SCRIBE, LENS, three QA supervisors and twelve production specialists; ChatGPT is external coordinator, not a local worker.
+- It does not yet provide a continuous SAM scheduler or autonomous production loop. The old 17-role roster and SCRIBE/LENS/QA/production assignments are historical and are not the current agent architecture.
 - The scheduler in `intellisync/services.py` now uses a rolling queue: QA-pending packages and unrelated ready production/correction packages can advance in the same tick. A single bounded executor caps simultaneous model calls; the safe configured default remains one. This removes the old global production → QA → correction phase barrier. Exact 20/5/5 wall-clock deadlines, correction expiry/escalation, and the optional 10-minute extension are still not enforced; the current worker is a one-shot model invocation, not a 20-minute autonomous checkpointing session. See `intellisync/OVERLAPPING_WORKFORCE_SPEC.md` and `intellisync/IMPLEMENTATION_STATUS.md`.
 - It does not connect to Supabase. SQLite is a local starter adapter pending confirmation of the dedicated project.
 - It does not change the existing model router or old manual GitHub pilot.
