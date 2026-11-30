@@ -93,7 +93,7 @@ def recover_interrupted():
         for jid, in c.execute("SELECT id FROM jobs WHERE status='building'").fetchall():
             c.execute("UPDATE jobs SET status='blocked',error=?,updated=? WHERE id=?",
               ("Runner stopped during Builder phase; inspect preserved worktree before retry.",utc(),jid))
-            c.execute("INSERT INTO events(job_id,actor,event,detail,created_at) VALUES(?,?,?,?,?)",
+            c.execute("INSERT INTO events(job_id,actor,event,detail,created) VALUES(?,?,?,?,?)",
               (jid,"recovery","blocked_after_interruption","Builder checkpoint requires manual inspection.",utc()))
         c.execute("UPDATE jobs SET status='qa_pending',updated=? WHERE status='qa_running'",(utc(),))
         c.execute("UPDATE jobs SET status='supervisor_pending',updated=? WHERE status='supervisor_running'",(utc(),))
@@ -211,11 +211,17 @@ def supervisor_integrate(job, folder, branch, qa, context):
     if verdict.get("risk")!="low":
         update(job["id"],"published_for_review",supervisor_report=str(p.relative_to(ROOT)))
         return "published_for_review"
-    git("checkout","main")
-    git("pull","--ff-only","origin","main")
-    git("merge","--no-ff",branch,"-m",f"integrate({job['id']}): {job['title'][:55]}")
-    git("push","origin","main")
+    integration=STATE/"worktrees"/(job["id"]+"-integration")
+    if integration.exists(): raise PipelineError("Integration worktree already exists; inspect before retry.")
+    git("fetch","origin","main")
+    git("worktree","add","--detach",str(integration),"origin/main")
+    try:
+        git("merge","--no-ff",branch,"-m",f"integrate({job['id']}): {job['title'][:55]}",cwd=integration)
+        git("push","origin","HEAD:refs/heads/main",cwd=integration)
+    finally:
+        git("worktree","remove","--force",str(integration),check=False)
     update(job["id"],"integrated",supervisor_report=str(p.relative_to(ROOT)))
+    git("worktree","remove","--force",str(folder),check=False)
     return "integrated"
 
 def worker_loop(role, source_status, working_status, context, stop_event, deadline):
