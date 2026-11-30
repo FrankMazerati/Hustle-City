@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "project": "Hustle City",
+  "policy": "No manual conversation export. Ingest original conversation records only through an authorized conversation-history integration. Never claim full transcript coverage from summaries.",
+  "required_sources": [
+    {
+      "source_key": "develop-hustle-city",
+      "title": "develop Hustle City",
+      "status": "identified_not_ingested"
+    },
+    {
+      "source_key": "designing-crews-and-expansions",
+      "title": "designing crews and expansions",
+      "status": "identified_not_ingested"
+    },
+    {
+      "source_key": "designing-crews-and-expansion-one",
+      "title": "designing crews and expansion one",
+      "status": "identified_not_ingested"
+    },
+    {
+      "source_key": "designing-crews-and-expansion-two",
+      "title": "designing crews and expansion two",
+      "status": "identified_not_ingested"
+    },
+    {
+      "source_key": "four-autonomous-development-lifestyle",
+      "title": "four autonomous development lifestyle",
+      "status": "identified_not_ingested"
+    },
+    {
+      "source_key": "designing-crews-and-expansion-five",
+      "title": "designing crews and expansion five",
+      "status": "identified_not_ingested"
+    },
+    {
+      "source_key": "all-later-hustle-city-conversations",
+      "title": "All subsequent Hustle City development conversations through 2026-11-30",
+      "status": "identified_not_ingested"
+    }
+  ],
+  "retrieval_requirement": {
+    "preserve_original_message_roles": true,
+    "preserve_timestamps": true,
+    "preserve_conversation_identity": true,
+    "preserve_message_order": true,
+    "preserve_source_ids": true,
+    "summary_only_is_not_complete": true
+  }
+}
