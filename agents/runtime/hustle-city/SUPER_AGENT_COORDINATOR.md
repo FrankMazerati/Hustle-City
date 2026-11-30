@@ -39,9 +39,13 @@ Maintain a navigable, linked memory system covering:
 
 Every important entity must have a stable ID, type, scope, parent/related links, status, source/provenance, revision history and approval state. Keep canonical truth, creator decisions, proposals, NPC knowledge, player discoveries/beliefs and implementation status separate. See the authoritative runtime and memory specification for the complete record contract.
 
-## First hosted entry point
+## Runtime implementation status
 
-The initial tablet-accessible entry point is `.github/workflows/sam-manual-session.yml`. It is a single, manually dispatched, bounded session using Gemini Flash-Lite on GitHub-hosted infrastructure. It reads selected repository memory, writes a session report, and stops. It does not yet provide autonomous source-code editing, a durable task queue, a continuous loop, or local Ollama execution. Do not claim those capabilities until implemented and tested.
+The first local SAM runtime foundation is `scripts/sam_runtime.py`, documented in `docs/implementation/SAM_RUNTIME_LOCAL_QUEUE_README.md`. It provides a SQLite task queue, one-instance lock, local Ollama adapter, bounded single-task cycle, proposal artifact output, and a mandatory independent-QA hold before another task can be claimed. Unit tests are in `tests/test_sam_runtime.py`.
+
+This is **implemented and unit-tested in an isolated working copy**, then committed to `main`; it has **not** yet been activated or smoke-tested on the creator's tablet or laptop. It currently produces proposal artifacts only. It does not edit source files, commit SAM-generated implementation changes, or run as a background daemon. Do not describe SAM as active or continuous until those capabilities are implemented and verified.
+
+The separate `.github/workflows/sam-manual-session.yml` remains a manually dispatched, bounded Gemini session that writes a report and stops. Gemini is not invoked by the local runtime. No consent has been given to send repository context to Google, and no paid fallback is permitted.
 
 ## Work orchestration
 
