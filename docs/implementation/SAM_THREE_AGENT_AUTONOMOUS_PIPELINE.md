@@ -54,7 +54,7 @@ The local command is `python3 -m scripts.sam_super_agent start --hours 4 --title
 
 ## Activation prerequisites (not yet satisfied by repository commits alone)
 1. Register the local workstation as a trusted GitHub self-hosted runner with label `hustle-city`; install Python, Git, Ollama and a verified model; configure the local runner variables `SAM_OLLAMA_MODEL` and optionally `OLLAMA_HOST`.
-2. Run the automated test suite and a harmless end-to-end sample task on the workstation. Verify patch safety, QA repair, Supervisor review, branch push and main integration before production use.
+2. Run a harmless end-to-end sample task on the ZBook. The GitHub-hosted Python compilation and repository unit tests passed, but patch generation, QA repair, Supervisor review, local branch push and main integration still require a real self-hosted run.
 3. Install Unreal Engine and its matching C++ toolchain; create and source-control the actual Unreal project. The current repository contains an Unreal target README but no `.uproject` file.
 4. The current runner executes portable Python tests; Unreal compilation, Blueprint validation and asset import require the actual Unreal project and workstation toolchain.
 
