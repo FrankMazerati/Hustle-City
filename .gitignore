@@ -45,3 +45,7 @@ venv/
 *.rar
 *.tar
 *.tar.gz
+
+# SAM local runtime state (never commit databases, worktrees, stop files or logs)
+/data/sam/
+/AI/SAM/PIPELINE_LOGS/
