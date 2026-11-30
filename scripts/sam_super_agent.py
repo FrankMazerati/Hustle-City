@@ -204,6 +204,7 @@ def supervisor_integrate(job, folder, branch, qa, context):
     report={"decision":verdict.get("decision"),"risk":verdict.get("risk"),"findings":verdict.get("findings",""),"branch":branch}
     p=LOGS/f"{job['id']}-supervisor.json"; p.write_text(json.dumps(report,indent=2),encoding="utf-8")
     if verdict.get("decision")!="integrate":
+        git("push","-u","origin",branch,cwd=folder)
         update(job["id"],"creator_review",supervisor_report=str(p.relative_to(ROOT)))
         return "creator_review"
     # Always publish the reviewed branch. Only low-risk work may auto-integrate to main.
@@ -217,6 +218,9 @@ def supervisor_integrate(job, folder, branch, qa, context):
     git("worktree","add","--detach",str(integration),"origin/main")
     try:
         git("merge","--no-ff",branch,"-m",f"integrate({job['id']}): {job['title'][:55]}",cwd=integration)
+        combined_tests=run_tests(integration)
+        if not combined_tests["passed"]:
+            raise PipelineError("Post-merge integration tests failed; main was not updated. "+combined_tests["output"][-1800:])
         git("push","origin","HEAD:refs/heads/main",cwd=integration)
     finally:
         git("worktree","remove","--force",str(integration),check=False)
