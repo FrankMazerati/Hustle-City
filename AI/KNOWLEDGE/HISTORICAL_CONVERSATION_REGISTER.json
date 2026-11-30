@@ -6,37 +6,44 @@
     {
       "source_key": "develop-hustle-city",
       "title": "develop Hustle City",
-      "status": "identified_not_ingested"
+      "status": "partial_context_retrieved",
+      "coverage": "Some historical facts and excerpts recovered through prior-context retrieval; complete verbatim transcript not available to local runtime."
     },
     {
       "source_key": "designing-crews-and-expansions",
       "title": "designing crews and expansions",
-      "status": "identified_not_ingested"
+      "status": "partial_context_retrieved",
+      "coverage": "Some historical facts and excerpts recovered through prior-context retrieval; complete verbatim transcript not available to local runtime."
     },
     {
       "source_key": "designing-crews-and-expansion-one",
       "title": "designing crews and expansion one",
-      "status": "identified_not_ingested"
+      "status": "partial_context_retrieved",
+      "coverage": "Some historical facts and excerpts recovered through prior-context retrieval; complete verbatim transcript not available to local runtime."
     },
     {
       "source_key": "designing-crews-and-expansion-two",
       "title": "designing crews and expansion two",
-      "status": "identified_not_ingested"
+      "status": "partial_context_retrieved",
+      "coverage": "Some historical facts and excerpts recovered through prior-context retrieval; complete verbatim transcript not available to local runtime."
     },
     {
       "source_key": "four-autonomous-development-lifestyle",
       "title": "four autonomous development lifestyle",
-      "status": "identified_not_ingested"
+      "status": "partial_context_retrieved",
+      "coverage": "Some historical facts and excerpts recovered through prior-context retrieval; complete verbatim transcript not available to local runtime."
     },
     {
       "source_key": "designing-crews-and-expansion-five",
       "title": "designing crews and expansion five",
-      "status": "identified_not_ingested"
+      "status": "partial_context_retrieved",
+      "coverage": "Some historical facts and excerpts recovered through prior-context retrieval; complete verbatim transcript not available to local runtime."
     },
     {
       "source_key": "all-later-hustle-city-conversations",
       "title": "All subsequent Hustle City development conversations through 2026-11-30",
-      "status": "identified_not_ingested"
+      "status": "partial_context_retrieved",
+      "coverage": "Some later decisions recovered from prior-context summaries; complete original transcript set not available to local runtime."
     }
   ],
   "retrieval_requirement": {
@@ -45,6 +52,7 @@
     "preserve_conversation_identity": true,
     "preserve_message_order": true,
     "preserve_source_ids": true,
-    "summary_only_is_not_complete": true
+    "summary_only_is_not_complete": true,
+    "full_transcript_ingestion_still_required": true
   }
 }
