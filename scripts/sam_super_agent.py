@@ -77,10 +77,24 @@ def update(jid, status, **fields):
 def next_job():
     with sqlite3.connect(DB) as c:
         c.row_factory=sqlite3.Row
-        r=c.execute("SELECT * FROM jobs WHERE status='queued' ORDER BY priority,created LIMIT 1").fetchone()
+        r=c.execute("""SELECT * FROM jobs WHERE status IN ('queued','qa_pending','supervisor_pending')
+          ORDER BY CASE status WHEN 'qa_pending' THEN 0 WHEN 'supervisor_pending' THEN 1 ELSE 2 END,
+          priority,created LIMIT 1""").fetchone()
         if not r:return None
-        c.execute("UPDATE jobs SET status='building',updated=? WHERE id=?",(utc(),r["id"]))
+        if r["status"]=="queued":
+            c.execute("UPDATE jobs SET status='building',updated=? WHERE id=?",(utc(),r["id"]))
         return dict(r)
+
+def recover_interrupted():
+    # A process death during source editing is not guessed away: preserve its
+    # worktree and mark it for inspection. QA/supervisor checkpoints resume.
+    with sqlite3.connect(DB) as c:
+        rows=c.execute("SELECT id FROM jobs WHERE status='building'").fetchall()
+        for (jid,) in rows:
+            c.execute("UPDATE jobs SET status='blocked',error=?,updated=? WHERE id=?",
+              ("Runner stopped during Builder phase; inspect preserved worktree before retry.",utc(),jid))
+            c.execute("INSERT INTO events(job_id,actor,event,detail,created) VALUES(?,?,?,?,?)",
+              (jid,"recovery","blocked_after_interruption","Builder checkpoint requires manual inspection.",utc()))
 
 def read_context():
     p=ROOT/"AI/KNOWLEDGE/HUSTLE_CITY_MASTER_CONTEXT.md"
@@ -204,10 +218,21 @@ def supervisor_integrate(job, folder, branch, qa, context):
 
 def process(job, context):
     try:
-        folder,branch,summary=build(job,context)
-        qa=qa_repair(job,folder,context)
+        if job["status"]=="building":
+            folder,branch,summary=build(job,context)
+            qa=qa_repair(job,folder,context)
+        else:
+            folder=ROOT/job["package"]
+            branch=job["branch"]
+            if not folder.is_dir() or not branch:
+                raise PipelineError("Saved checkpoint is missing its worktree or branch.")
+            if job["status"]=="qa_pending":
+                qa=qa_repair(job,folder,context)
+            else:
+                report_path=ROOT/job["qa_report"]
+                qa=json.loads(report_path.read_text(encoding="utf-8"))
         result=supervisor_integrate(job,folder,branch,qa,context)
-        event(job["id"],"supervisor","completed",result+"; "+summary[:1200])
+        event(job["id"],"supervisor","completed",result)
     except Exception as e:
         update(job["id"],"blocked",error=f"{type(e).__name__}: {e}")
         event(job["id"],"pipeline","blocked",str(e)[:1500])
@@ -252,6 +277,7 @@ def start(hours, task, title):
     os.write(fd,f"{os.getpid()} {utc()}".encode()); os.close(fd)
     deadline=time.monotonic()+max(0.1,min(hours,12))*3600
     try:
+        recover_interrupted()
         context=read_context()
         if task:
             (STATE/"active_goal.json").write_text(json.dumps({"title":title,"task":task,"started":utc()},indent=2),encoding="utf-8")
