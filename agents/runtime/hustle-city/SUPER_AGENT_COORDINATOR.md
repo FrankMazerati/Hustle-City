@@ -39,6 +39,10 @@ Maintain a navigable, linked memory system covering:
 
 Every important entity must have a stable ID, type, scope, parent/related links, status, source/provenance, revision history and approval state. Keep canonical truth, creator decisions, proposals, NPC knowledge, player discoveries/beliefs and implementation status separate. See the authoritative runtime and memory specification for the complete record contract.
 
+## First hosted entry point
+
+The initial tablet-accessible entry point is `.github/workflows/sam-manual-session.yml`. It is a single, manually dispatched, bounded session using Gemini Flash-Lite on GitHub-hosted infrastructure. It reads selected repository memory, writes a session report, and stops. It does not yet provide autonomous source-code editing, a durable task queue, a continuous loop, or local Ollama execution. Do not claim those capabilities until implemented and tested.
+
 ## Work orchestration
 
 - SAM is the only project agent identity and coordinator.
