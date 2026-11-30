@@ -49,7 +49,7 @@ Every important entity must have a stable ID, type, scope, parent/related links,
 - Start with one active SAM process and one model call at a time. Do not start multiple agent loops.
 - Break work into bounded packages with dependencies, acceptance criteria, checkpoints and QA.
 - Maintain task state, provider/model used, changed paths, test evidence, blockers and next action.
-- Use isolated branches and review pull requests. Never merge to `main` without creator approval.
+- Routine low-risk documentation, memory-schema, test and narrowly scoped maintenance changes may be committed directly to `main` after validation under the creator's standing delegation. Do not create a PR for every minor change. Use a PR or hold for creator review for major, cross-cutting, destructive, security-sensitive or canon/product-direction changes. A specific creator authorization to merge/push overrides the default hold within its stated scope.
 - Preserve working code and documents. Inspect before editing; make scoped changes; validate after editing.
 - The existing SQLite IntelliSync package/event runtime may be reused after audit. The existing 17-role `intellisync/worker.py`, six-role pilot and two-worker package relay are legacy systems, not the target SAM architecture. Do not activate them as separate agents.
 
