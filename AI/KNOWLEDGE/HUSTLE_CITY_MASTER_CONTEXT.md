@@ -94,55 +94,6 @@ ChatGPT is the external coordinator and can submit creator assignments through t
 
 ## 7. Verified local Ollama inventory (2026-11-23)
 
-The creator ran `ollama list` in Termux while the external SSD was connected. The following six models were visible in that Ollama instance:
-
-| Model | Ollama-reported size |
-|---|---:|
-| `deepseek-r1:1.5b` | 1.1 GB |
-| `gemma3:1b` | 806 MB |
-| `qwen3:1.7b` | 1.4 GB |
-| `llama3.2:3b` | 2.0 GB |
-| `gemma2:2b` | 1.6 GB |
-| `qwen2.5:1.5b` | 986 MB |
-
-Earlier discussions mentioned 14 models, but only these six were visible in the current verified `ollama list`. Do not claim the other eight are installed or available until a later inventory confirms them.
-
-The configured model directory is:
-`/data/data/com.termux/files/home/ssd/ollama_models`
-
-The external SSD was confirmed mounted at:
-`/mnt/media_rw/34EE-8169`
-
-The model directory reported 8.8 GB and the SSD reported 869 GB available at the time of the check. The six displayed model sizes total approximately 7.9 GB; directory size can differ because of shared layers, metadata and filesystem allocation.
-
-### Initial model assignments — committed, not yet device-tested
-
-The initial assignment registry is `intellisync/config/model_assignments.json`. It maps all 17 local roles across the six verified models using the capability profiles below. These are starting assignments, not benchmark-proven rankings; test task quality and revise based on evidence:
-- `deepseek-r1:1.5b`: reasoning and technical analysis.
-- `qwen3:1.7b`: coding and implementation support.
-- `qwen2.5:1.5b`: structured code, scripts and data/configuration tasks.
-- `llama3.2:3b`: general production, drafting and documentation.
-- `gemma2:2b`: QA assistance and review checklists.
-- `gemma3:1b`: lightweight classification, summaries and support.
-
-Each agent may use one assigned local model at a time. Models may be shared by multiple agents through sequential scheduling. The initial on-demand worker runner is `intellisync/worker.py`; it serializes one local model request at a time and asks Ollama to unload the model after each task. Device execution remains unverified until tested in Termux. Do not assume all 24 agents can run simultaneously or that a background scheduler is active. Gemini and OpenRouter are cloud escalation options for larger tasks, alternate reasoning or work beyond local model capability; local models remain the default.
-
-## 8. Production workflow — active three-role pipeline
-
-The active production sequence is Builder → QA & Repair → Supervisor & Integration:
-- The Supervisor decomposes a creator's major assignment into small, prioritized implementation packages.
-- The Builder claims packages and writes actual game code in separate Git worktrees. It can start another independent package while earlier packages are in QA or integration.
-- QA checks each package, runs the portable test suite and shared-core validator, repairs scoped defects, and reruns all relevant checks. QA does not pass a package with missing or failing test evidence.
-- The Supervisor independently reviews the patch and QA report. Low-risk work is merged to main only after post-merge integration tests pass. High-risk or held work is pushed to a review branch and awaits creator review.
-- Every package, status transition, repair and integration result is recorded in the local SQLite pipeline database and logs. GitHub commits and branches provide the visible source history.
-- Each task has a bounded execution window; an unattended session can run for up to six hours. Use the status and graceful-stop commands in the three-agent pipeline specification.
-
-The local runner is scripts/sam_super_agent.py. The GitHub Actions entry point is .github/workflows/sam-super-agent.yml; the owner-authorized issue trigger allows ChatGPT to start a session from a conversation when the self-hosted ZBook runner is online.
-
-Do not use the historical 17-agent coordination registry, old package relay, or shared-main editing instructions as the active pipeline. Do not claim unattended work is active until the self-hosted runner, local Ollama model and end-to-end package flow are verified.
-
-## 7. Verified local Ollama inventory (2026-11-23)
-
 Historical device inventory (Termux, 2026-11-23): the creator ran `ollama list` while the external SSD was connected. The following six models were visible in that old Termux instance; this does not prove they are installed on the ZBook or the current development host:
 
 | Model | Ollama-reported size |
@@ -164,21 +115,19 @@ The external SSD was confirmed mounted at:
 
 The model directory reported 8.8 GB and the SSD reported 869 GB available at the time of the check. The six displayed model sizes total approximately 7.9 GB; directory size can differ because of shared layers, metadata and filesystem allocation.
 
-### Historical model assignments — not authoritative for the current Super Agent
+## 8. Production workflow — active three-role pipeline
 
-The following assignments belong to the retired 17-role workforce and must not be used as the active three-role assignment registry.
+The active production sequence is Builder → QA & Repair → Supervisor & Integration:
+- The Supervisor decomposes a creator's major assignment into small, prioritized implementation packages.
+- The Builder claims packages and writes actual game code in separate Git worktrees. It can start another independent package while earlier packages are in QA or integration.
+- QA checks each package, runs the portable test suite and shared-core validator, repairs scoped defects, and reruns all relevant checks. QA does not pass a package with missing or failing test evidence.
+- The Supervisor independently reviews the patch and QA report. Low-risk work is merged to main only after post-merge integration tests pass. High-risk or held work is pushed to a review branch and awaits creator review.
+- Every package, status transition, repair and integration result is recorded in the local SQLite pipeline database and logs. GitHub commits and branches provide the visible source history.
+- Each task has a bounded execution window; an unattended session can run for up to six hours. Use the status and graceful-stop commands in the three-agent pipeline specification.
 
-### Initial model assignments — committed, not yet device-tested
+The local runner is scripts/sam_super_agent.py. The GitHub Actions entry point is .github/workflows/sam-super-agent.yml; the owner-authorized issue trigger allows ChatGPT to start a session from a conversation when the self-hosted ZBook runner is online.
 
-The initial assignment registry is `intellisync/config/model_assignments.json`. It maps all 17 local roles across the six verified models using the capability profiles below. These are starting assignments, not benchmark-proven rankings; test task quality and revise based on evidence:
-- `deepseek-r1:1.5b`: reasoning and technical analysis.
-- `qwen3:1.7b`: coding and implementation support.
-- `qwen2.5:1.5b`: structured code, scripts and data/configuration tasks.
-- `llama3.2:3b`: general production, drafting and documentation.
-- `gemma2:2b`: QA assistance and review checklists.
-- `gemma3:1b`: lightweight classification, summaries and support.
-
-Each agent may use one assigned local model at a time. Models may be shared by multiple agents through sequential scheduling. The initial on-demand worker runner is `intellisync/worker.py`; it serializes one local model request at a time and asks Ollama to unload the model after each task. Device execution remains unverified until tested in Termux. Do not assume all 24 agents can run simultaneously or that a background scheduler is active. Gemini and OpenRouter are cloud escalation options for larger tasks, alternate reasoning or work beyond local model capability; local models remain the default.
+Do not use the historical 17-agent coordination registry, old package relay, or shared-main editing instructions as the active pipeline. Do not claim unattended work is active until the self-hosted runner, local Ollama model and end-to-end package flow are verified.
 
 
 ## 9. Current project status and honesty requirements
@@ -190,8 +139,8 @@ Do not claim:
 - The greybox is a finished level or game.
 - Fab packages have been downloaded/imported unless verified.
 - The browser game or tablet controls are playable until tested in a browser/device.
-- All 17 local agents or all 24 combined agents are running unless live runtime evidence confirms it.
-- The model scheduler is active unless its process and job execution are verified.
+- All three SAM roles are running unless live runtime evidence confirms it.
+- The three-role Super Agent pipeline is active unless its process, heartbeat and job execution are verified.
 
 For every task, report separately: **completed and verified**, **implemented but not tested**, **proposed**, and **blocked**.
 
