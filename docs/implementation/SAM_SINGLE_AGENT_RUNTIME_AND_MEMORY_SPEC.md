@@ -62,8 +62,6 @@ SAM must maintain linked, separately addressable memory records for:
    - Boats, yachts, ferries, water taxis, cargo vessels and other approved watercraft; record class, identity, visual specification, performance, ownership, access, routes, mooring/storage and related docks/marinas/characters.
 9. **Buildings / properties / venues / businesses / institutions**
    - Each important place has its own memory record: identity, type, location, owner, purpose, exterior/interior, floors/rooms, staff, services, operating hours, access, assets, finances where applicable, incidents, relationships, secrets and story hooks.
-7. **Buildings / properties / venues / businesses / institutions**
-   - Each important place has its own memory record: identity, type, location, owner, purpose, exterior/interior, floors/rooms, staff, services, operating hours, access, assets, finances where applicable, incidents, relationships, secrets and story hooks.
 10. **Characters / NPCs / player characters**
    - Stable identity, appearance, age where authored, biography, personality, goals, routines, voice, skills, wardrobe, relationships, affiliations, knowledge boundaries, secrets, timeline and changes.
 11. **Vehicles**
