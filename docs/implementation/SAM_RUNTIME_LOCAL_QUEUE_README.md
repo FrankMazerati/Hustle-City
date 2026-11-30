@@ -45,3 +45,8 @@ Use a model that is actually installed and tested on the host. The example is no
 5. Gemini is not invoked. No consent to send repository context to Google has been given. No paid provider fallback exists.
 
 The 20-minute setting is a maximum bounded execution window, not a promise that every task will take exactly 20 minutes. The original single-agent QA gate is a prototype limitation, not the desired final rolling pipeline.
+
+
+## Current three-role runner
+
+The first single-agent proposal runtime is superseded by `scripts/sam_super_agent.py`. Use the three-agent pipeline specification and runner instead. The runner has separate Builder, QA/Repair and Supervisor/Integration worker loops; this original script remains as a queue foundation and is not the production start command.
