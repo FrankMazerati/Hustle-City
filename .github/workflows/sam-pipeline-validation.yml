@@ -8,6 +8,7 @@ on:
       - "docs/implementation/SAM_*PIPELINE*.md"
       - "tests/test_sam_*.py"
       - ".github/workflows/sam-pipeline-validation.yml"
+      - ".github/workflows/sam-super-agent.yml"
   pull_request:
     paths:
       - "scripts/sam_*.py"
