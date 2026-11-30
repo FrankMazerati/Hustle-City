@@ -41,7 +41,7 @@ jobs:
       - name: Validate SAM runner
         run: |
           python -m py_compile scripts/sam_manual_session.py
-          python -m unittest tests.test_sam_manual_session -v
+          python -m unittest discover -s tests -p 'test_sam_manual_session.py' -v
 
       - name: Run one bounded SAM session
         env:
