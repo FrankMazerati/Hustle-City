@@ -265,14 +265,14 @@ def status():
 def plan_batch(goal, context, round_number):
     with sqlite3.connect(DB) as c:
         c.row_factory=sqlite3.Row
-        done=[dict(r) for r in c.execute("SELECT title,status FROM jobs WHERE status IN ('integrated','published_for_review','creator_review') ORDER BY created")]
+        done=[dict(r) for r in c.execute("SELECT title,status FROM jobs WHERE status IN ('integrated','published_for_review','creator_review','blocked') ORDER BY created")]
         queued=[dict(r) for r in c.execute("SELECT title,status FROM jobs WHERE status IN ('queued','building','qa_pending','supervisor_pending')")]
     system=("You are the Hustle City Supervisor planning agent. Break the creator's large assignment into the next small, independently testable implementation tasks. "
       "Return JSON only: {\"tasks\":[{\"title\":\"...\",\"task\":\"...\",\"priority\":10}]}. "
       "Create 3 to 6 tasks per batch, or an empty list if the assignment is substantially complete. "
       "Each task must produce a real code change and tests, be narrow enough for one bounded build cycle, and use only SHARED_CORE/, tools/shared_core/, tests/, ENGINE/unreal/Source/, or ENGINE/unreal/Config/. "
       "Do not assign Unreal compilation until an actual .uproject and toolchain exist. Do not modify canon, secrets, workflows, or this runtime. Avoid duplicating completed or queued work.")
-    prompt=f"CREATOR'S OVERALL ASSIGNMENT:\n{goal}\n\nPLANNING ROUND: {round_number}\nCOMPLETED/PUBLISHED TASKS:\n{json.dumps(done)}\n\nALREADY QUEUED TASKS:\n{json.dumps(queued)}\n\nPROJECT CONTEXT:\n{context}\n\nPlan the next batch only."
+    prompt=f"CREATOR'S OVERALL ASSIGNMENT:\n{goal}\n\nPLANNING ROUND: {round_number}\nPREVIOUSLY COMPLETED OR BLOCKED TASKS:\n{json.dumps(done)}\n\nALREADY QUEUED TASKS:\n{json.dumps(queued)}\n\nPROJECT CONTEXT:\n{context}\n\nPlan the next batch only."
     result=model_json("Supervisor Planner",system,prompt)
     tasks=result.get("tasks",[])
     if not isinstance(tasks,list): raise PipelineError("Supervisor planner returned invalid task list.")
