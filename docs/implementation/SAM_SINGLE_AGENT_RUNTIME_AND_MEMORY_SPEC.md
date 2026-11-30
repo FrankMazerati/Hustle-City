@@ -52,30 +52,65 @@ SAM must maintain linked, separately addressable memory records for:
    - Approved district identity, boundaries, neighborhood groupings, local economy, leadership, venues, public spaces, local stories and district outcomes.
 5. **Neighborhoods / blocks**
    - Local character, street pattern, land use, community anchors, businesses, events, NPC routines and connections to adjacent areas.
-6. **Roads / streets / highways / expressways / bridges / tunnels / rail corridors**
-   - Stable route identity, hierarchy, geometry references, lanes, junctions, traffic rules, transit links, access restrictions, landmarks, connected locations and revision history.
+6. **Transportation and civil infrastructure**
+   - Roads, streets, avenues, highways, expressways, bridges, overpasses, tunnels, underpasses, railways, tracks, stations, transit corridors, airports, docks and ports.
+   - Stable route/structure identity, hierarchy, geometry references, lanes, junctions, traffic rules, transit links, access restrictions, landmarks, connected locations and revision history.
+7. **Natural geography and environment**
+   - Rivers, streams, lakes, ponds, reservoirs, wetlands, oceans, bays, coastlines, beaches, islands, canals, drainage, terrain, elevation, forests, trees, vegetation, parks and ecological zones.
+   - Record water/land boundaries, access points, crossings, water depth/current where relevant, seasonal/weather behavior, environmental interactions and links to nearby infrastructure.
+8. **Watercraft and marine assets**
+   - Boats, yachts, ferries, water taxis, cargo vessels and other approved watercraft; record class, identity, visual specification, performance, ownership, access, routes, mooring/storage and related docks/marinas/characters.
+9. **Buildings / properties / venues / businesses / institutions**
+   - Each important place has its own memory record: identity, type, location, owner, purpose, exterior/interior, floors/rooms, staff, services, operating hours, access, assets, finances where applicable, incidents, relationships, secrets and story hooks.
 7. **Buildings / properties / venues / businesses / institutions**
    - Each important place has its own memory record: identity, type, location, owner, purpose, exterior/interior, floors/rooms, staff, services, operating hours, access, assets, finances where applicable, incidents, relationships, secrets and story hooks.
-8. **Characters / NPCs / player characters**
+10. **Characters / NPCs / player characters**
    - Stable identity, appearance, age where authored, biography, personality, goals, routines, voice, skills, wardrobe, relationships, affiliations, knowledge boundaries, secrets, timeline and changes.
-9. **Vehicles**
+11. **Vehicles**
    - Stable vehicle identity/type, manufacturer/model where approved, visual specification, performance, handling, ownership, customization, use, parking/storage, damage/maintenance and associated characters/businesses.
-10. **Clothing / outfits / accessories**
+12. **Clothing / outfits / accessories**
     - Item identity, category, fit, silhouette, materials, colorways, customization sliders/options, availability, ownership, outfit combinations, provenance and asset references.
-11. **Props / equipment / environmental objects**
+13. **Props / equipment / environmental objects**
     - Identity, category, dimensions/scale, materials, interaction behavior, placement rules, ownership, associated location and asset provenance.
-12. **World simulation and gameplay systems**
+14. **World simulation and gameplay systems**
     - Traffic, pedestrians, weather, time, transit, interactions, combat if approved, social systems, economy, businesses, property, inventory, progression, UI, controls, multiplayer and accessibility.
-13. **Story / missions / events / timelines**
+15. **Story / missions / events / timelines**
     - Canonical premise, branches, prerequisites, state changes, consequences, unresolved threads, participants, locations and links to affected entities.
-14. **Relationships / organizations / influence networks**
+16. **Relationships / organizations / influence networks**
     - Directed links between characters, crews, businesses, city structures and organizations; include relationship type, strength/status when defined, source, dates and history.
-15. **Assets / production / technical architecture**
+17. **Assets / production / technical architecture**
     - Asset register, license/provenance, import status, engine compatibility, interfaces, schemas, build targets, performance budgets, test evidence and release history.
-16. **Player discoveries and beliefs**
+18. **Player discoveries and beliefs**
     - What the player actually found, source lineage, evidence quality, confidence, contradictions, what the player believes, and what remains unknown. Never merge player belief with canonical truth.
 
-### 3.2 Memory record contract
+### 3.2 Card and intelligence record contract
+
+A card template and each piece of information it reveals are different records. Use stable IDs and links rather than storing all intelligence as an unstructured card note.
+
+A card record should include:
+- Card template/instance ID, card number, card group, city, state/region, district and mission/story links.
+- Purpose, prerequisites, available choices, outcome branches, dialogue variants, source contacts, rewards and state changes.
+- Which information items can be discovered in each outcome, and which remain hidden or unresolved.
+- Revision, approval and provenance status.
+
+An intelligence item record should include:
+- Intelligence ID and originating card ID/instance; player ID/ownership/possession where applicable.
+- Subject entity/person/organization/location/event and geographic scope.
+- Exact claim or clue, source identity/type, discovery timestamp and source lineage.
+- Original quality (Correct / Medium / Wrong where that scoring system applies), current verification state, confidence and supporting/contradicting evidence.
+- Trade eligibility, allowed trade conditions, trade history/lineage, current holder, and any explicitly approved restrictions.
+- What is canonical truth, what the player has actually discovered, and what the player currently believes—stored separately.
+
+Trade rules must be explicit data, not inferred by an LLM during a transaction. Trading does not change truth or automatically verify a claim. Preserve the original quality and source even after an exchange. A Wrong-for-Wrong trade is not a valid intelligence exchange under the creator's current direction; do not invent additional trade-value rules where they have not been approved.
+
+### 3.3 Natural geography and environment record contract
+
+Represent water bodies, shorelines, vegetation, terrain and environmental zones as first-class world entities. Link them to neighborhoods, roads, bridges, tunnels, railways, buildings, marinas, ports, routes, missions and asset records. Water, bridges, tunnels and railways must not be treated as decorative-only objects: they can define access, movement, navigation, boundaries and mission routes.
+
+### 3.4 Memory record contract
+
+Every persistent entity or fact record should carry, as applicable:
+ Memory record contract
 
 Every persistent entity or fact record should carry, as applicable:
 
