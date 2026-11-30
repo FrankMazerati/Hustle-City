@@ -1,3 +1,5 @@
+> **SAM consolidation notice:** IntelliSync is a legacy package/event orchestration subsystem being audited for safe reuse by the single SAM Super Agent. Its 17-role worker roster, per-role model assignments, and scheduler must not be activated as the Hustle City agent architecture. The target is one SAM process that uses providers as tools. See `docs/implementation/SAM_SINGLE_AGENT_RUNTIME_AND_MEMORY_SPEC.md` and `agents/runtime/hustle-city/SUPER_AGENT_COORDINATOR.md`. No autonomous SAM runtime is currently verified active.
+
 # Hustle City IntelliSync Runtime — starter implementation
 
 This is the first executable orchestration layer for the rolling package relay. It is deliberately separate from the older six-role manual GitHub pilot and does not activate that workflow.
