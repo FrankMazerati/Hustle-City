@@ -33,14 +33,17 @@ jobs:
           set -euo pipefail
           python --version
           git --version
-          test -n "\${{ vars.SAM_OLLAMA_MODEL }}" || { echo "SAM_OLLAMA_MODEL is not configured on this runner."; exit 2; }
-          curl --fail --silent --show-error "\${{ vars.OLLAMA_HOST || 'http://127.0.0.1:11434' }}/api/tags" >/dev/null
-      - name: Set up Python\n        uses: actions/setup-python@v5\n        with:\n          python-version: "3.12"\n      - name: Run unattended Super Agent session
+          test -n "${{ vars.SAM_OLLAMA_MODEL }}" || { echo "SAM_OLLAMA_MODEL is not configured on this runner."; exit 2; }
+          curl --fail --silent --show-error "${{ vars.OLLAMA_HOST || 'http://127.0.0.1:11434' }}/api/tags" >/dev/null
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"\n      - name: Run unattended Super Agent session
         env:
-          SAM_TASK: \${{ inputs.task }}
-          SAM_HOURS: \${{ inputs.hours }}
-          OLLAMA_HOST: \${{ vars.OLLAMA_HOST }}
-          SAM_OLLAMA_MODEL: \${{ vars.SAM_OLLAMA_MODEL }}
+          SAM_TASK: ${{ inputs.task }}
+          SAM_HOURS: ${{ inputs.hours }}
+          OLLAMA_HOST: ${{ vars.OLLAMA_HOST || 'http://127.0.0.1:11434' }}
+          SAM_OLLAMA_MODEL: ${{ vars.SAM_OLLAMA_MODEL }}
         shell: bash
         run: |
           set -euo pipefail
