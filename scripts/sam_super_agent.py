@@ -5,7 +5,7 @@ The runner never reads secrets into model prompts and only accepts text patches
 inside the explicit source allowlist. See the pipeline spec for limitations.
 """
 from __future__ import annotations
-import argparse, json, os, re, sqlite3, subprocess, sys, time, urllib.request, urllib.error, uuid
+import argparse, json, os, re, sqlite3, subprocess, sys, time, urllib.request, urllib.error, uuid, threading
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -74,27 +74,29 @@ def update(jid, status, **fields):
     with sqlite3.connect(DB) as c:
         c.execute(f"UPDATE jobs SET {cols} WHERE id=?",(*fields.values(),jid))
     event(jid,"pipeline",status,json.dumps(fields,ensure_ascii=False))
-def next_job():
+def claim_stage(source_status, working_status):
     with sqlite3.connect(DB) as c:
         c.row_factory=sqlite3.Row
-        r=c.execute("""SELECT * FROM jobs WHERE status IN ('queued','qa_pending','supervisor_pending')
-          ORDER BY CASE status WHEN 'qa_pending' THEN 0 WHEN 'supervisor_pending' THEN 1 ELSE 2 END,
-          priority,created LIMIT 1""").fetchone()
-        if not r:return None
-        if r["status"]=="queued":
-            c.execute("UPDATE jobs SET status='building',updated=? WHERE id=?",(utc(),r["id"]))
-        return dict(r)
+        c.execute("BEGIN IMMEDIATE")
+        r=c.execute("SELECT * FROM jobs WHERE status=? ORDER BY priority,created LIMIT 1",(source_status,)).fetchone()
+        if not r:
+            c.commit(); return None
+        c.execute("UPDATE jobs SET status=?,updated=? WHERE id=? AND status=?",(working_status,utc(),r["id"],source_status))
+        c.commit()
+        job=dict(r); job["status"]=working_status
+        return job
 
 def recover_interrupted():
-    # A process death during source editing is not guessed away: preserve its
-    # worktree and mark it for inspection. QA/supervisor checkpoints resume.
+    # Preserve interrupted Builder work for inspection. QA/Supervisor checkpoints
+    # are safe to retry because their inputs and package branch are durable.
     with sqlite3.connect(DB) as c:
-        rows=c.execute("SELECT id FROM jobs WHERE status='building'").fetchall()
-        for (jid,) in rows:
+        for jid, in c.execute("SELECT id FROM jobs WHERE status='building'").fetchall():
             c.execute("UPDATE jobs SET status='blocked',error=?,updated=? WHERE id=?",
               ("Runner stopped during Builder phase; inspect preserved worktree before retry.",utc(),jid))
-            c.execute("INSERT INTO events(job_id,actor,event,detail,created) VALUES(?,?,?,?,?)",
+            c.execute("INSERT INTO events(job_id,actor,event,detail,created_at) VALUES(?,?,?,?,?)",
               (jid,"recovery","blocked_after_interruption","Builder checkpoint requires manual inspection.",utc()))
+        c.execute("UPDATE jobs SET status='qa_pending',updated=? WHERE status='qa_running'",(utc(),))
+        c.execute("UPDATE jobs SET status='supervisor_pending',updated=? WHERE status='supervisor_running'",(utc(),))
 
 def read_context():
     p=ROOT/"AI/KNOWLEDGE/HUSTLE_CITY_MASTER_CONTEXT.md"
@@ -216,27 +218,30 @@ def supervisor_integrate(job, folder, branch, qa, context):
     update(job["id"],"integrated",supervisor_report=str(p.relative_to(ROOT)))
     return "integrated"
 
-def process(job, context):
-    try:
-        if job["status"]=="building":
-            folder,branch,summary=build(job,context)
-            qa=qa_repair(job,folder,context)
-        else:
-            folder=ROOT/job["package"]
-            branch=job["branch"]
-            if not folder.is_dir() or not branch:
-                raise PipelineError("Saved checkpoint is missing its worktree or branch.")
-            if job["status"]=="qa_pending":
-                qa=qa_repair(job,folder,context)
-            else:
-                report_path=ROOT/job["qa_report"]
-                qa=json.loads(report_path.read_text(encoding="utf-8"))
-        result=supervisor_integrate(job,folder,branch,qa,context)
-        event(job["id"],"supervisor","completed",result)
-    except Exception as e:
-        update(job["id"],"blocked",error=f"{type(e).__name__}: {e}")
-        event(job["id"],"pipeline","blocked",str(e)[:1500])
-        raise
+def worker_loop(role, source_status, working_status, context, stop_event, deadline):
+    while not stop_event.is_set() and time.monotonic()<deadline and not STOP.exists():
+        job=claim_stage(source_status,working_status)
+        if not job:
+            stop_event.wait(0.75); continue
+        try:
+            folder=ROOT/job["package"] if job.get("package") else None
+            branch=job.get("branch")
+            if role=="builder":
+                build(job,context)
+            elif role=="qa":
+                if not folder or not folder.is_dir() or not branch:
+                    raise PipelineError("QA checkpoint missing package worktree or branch.")
+                qa_repair(job,folder,context)
+            elif role=="supervisor":
+                if not folder or not folder.is_dir() or not branch or not job.get("qa_report"):
+                    raise PipelineError("Supervisor checkpoint missing package, branch, or QA report.")
+                report=json.loads((ROOT/job["qa_report"]).read_text(encoding="utf-8"))
+                result=supervisor_integrate(job,folder,branch,report,context)
+                event(job["id"],"supervisor","completed",result)
+        except Exception as e:
+            update(job["id"],"blocked",error=f"{type(e).__name__}: {e}")
+            event(job["id"],role+"_agent","blocked",str(e)[:1500])
+
 
 def status():
     ensure_state()
@@ -272,10 +277,19 @@ def plan_batch(goal, context, round_number):
 def start(hours, task, title):
     ensure_state()
     STATE.mkdir(parents=True,exist_ok=True)
-    try: fd=os.open(LOCK,os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600)
-    except FileExistsError: raise PipelineError("Super Agent lock exists; inspect status and process before restarting.")
+    if LOCK.exists():
+        try:
+            old_pid=int(LOCK.read_text(encoding="utf-8").split()[0])
+            os.kill(old_pid,0)
+        except ProcessLookupError:
+            LOCK.unlink(missing_ok=True)
+        except (ValueError, IndexError, PermissionError):
+            raise PipelineError("Existing lock cannot be safely classified; inspect before removing it.")
+    try: fd=os.open(LOCK,os.O_CREAT|os.O_EXCL|os.O_WRONLY)
+    except FileExistsError: raise PipelineError("Super Agent is already running.")
     os.write(fd,f"{os.getpid()} {utc()}".encode()); os.close(fd)
-    deadline=time.monotonic()+max(0.1,min(hours,12))*3600
+    deadline=time.monotonic()+max(0.1,min(hours,6))*3600
+    stop_event=threading.Event()
     try:
         recover_interrupted()
         context=read_context()
@@ -285,31 +299,34 @@ def start(hours, task, title):
         if not goal_file.exists():
             raise PipelineError("No active assignment. Start with --task or enqueue tasks first.")
         goal=json.loads(goal_file.read_text(encoding="utf-8"))
-        completed=0
+        if task:
+            initial=plan_batch(goal["task"],context,1)
+            if not initial: raise PipelineError("Supervisor could not create an implementation backlog.")
+        # Three persistent role loops: Builder, QA/Repair, Supervisor/Integration.
+        # Separate Git worktrees prevent one package from overwriting another.
+        threads=[
+            threading.Thread(target=worker_loop,args=("builder","queued","building",context,stop_event,deadline),daemon=True),
+            threading.Thread(target=worker_loop,args=("qa","qa_pending","qa_running",context,stop_event,deadline),daemon=True),
+            threading.Thread(target=worker_loop,args=("supervisor","supervisor_pending","supervisor_running",context,stop_event,deadline),daemon=True),
+        ]
+        for t in threads:t.start()
         planning_round=1
-        planned=plan_batch(goal["task"],context,planning_round) if task else []
-        if not planned and task:
-            raise PipelineError("Supervisor could not create an implementation backlog.")
-        STOP.unlink(missing_ok=True)
         while time.monotonic()<deadline and not STOP.exists():
-            hb={"pid":os.getpid(),"state":"active","heartbeat":utc(),"completed_this_session":completed,"planning_round":planning_round,"model":MODEL or None}
+            with sqlite3.connect(DB) as c:
+                counts={r[0]:r[1] for r in c.execute("SELECT status,COUNT(*) FROM jobs GROUP BY status")}
+            hb={"pid":os.getpid(),"state":"active","heartbeat":utc(),"counts":counts,"planning_round":planning_round,"model":MODEL or None}
             (STATE/"heartbeat.json").write_text(json.dumps(hb,indent=2),encoding="utf-8")
-            job=next_job()
-            if not job:
+            active=sum(counts.get(x,0) for x in ("queued","building","qa_pending","qa_running","supervisor_pending","supervisor_running"))
+            if active==0:
                 planning_round+=1
-                if planning_round>4:
-                    break
-                planned=plan_batch(goal["task"],context,planning_round)
-                if not planned:
-                    break
-                continue
-            try:
-                process(job,context); completed+=1
-            except Exception as e:
-                print(f"BLOCKED {job['id']}: {e}",file=sys.stderr)
-                continue
+                if planning_round>4: break
+                batch=plan_batch(goal["task"],context,planning_round)
+                if not batch: break
+            time.sleep(5)
+        stop_event.set()
+        for t in threads:t.join(timeout=MAX_TASK_SECONDS+30)
         reason="stop_requested" if STOP.exists() else "time_budget_or_backlog_complete"
-        print(f"Session ended ({reason}). Completed {completed} package(s).")
+        print(f"Session ended ({reason}). Agent threads stopped. Check status for package outcomes.")
     finally:
         (STATE/"heartbeat.json").write_text(json.dumps({"pid":os.getpid(),"state":"stopped","heartbeat":utc()},indent=2),encoding="utf-8")
         try: os.unlink(LOCK)
