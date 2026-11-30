@@ -13,12 +13,20 @@ on:
         default: "4"
         type: choice
         options: ["1", "2", "3", "4", "5", "6"]
+  issues:
+    types: [opened]
 
 permissions:
   contents: write
+  issues: write
 
 jobs:
   super-agent:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'issues' &&
+       startsWith(github.event.issue.title, '[SAM START') &&
+       github.event.issue.user.login == github.repository_owner)
     runs-on: [self-hosted, hustle-city]
     timeout-minutes: 360
     steps:
@@ -33,28 +41,47 @@ jobs:
           persist-credentials: true
       - name: Verify local prerequisites
         shell: bash
+        env:
+          SAM_OLLAMA_MODEL: ${{ vars.SAM_OLLAMA_MODEL }}
+          OLLAMA_HOST: ${{ vars.OLLAMA_HOST || 'http://127.0.0.1:11434' }}
         run: |
           set -euo pipefail
           python --version
           git --version
-          test -n "${{ vars.SAM_OLLAMA_MODEL }}" || { echo "SAM_OLLAMA_MODEL is not configured on this runner."; exit 2; }
-          curl --fail --silent --show-error "${{ vars.OLLAMA_HOST || 'http://127.0.0.1:11434' }}/api/tags" >/dev/null
+          test -n "$SAM_OLLAMA_MODEL" || { echo "SAM_OLLAMA_MODEL is not configured."; exit 2; }
+          curl --fail --silent --show-error "$OLLAMA_HOST/api/tags" >/dev/null
       - name: Run unattended Super Agent session
         env:
-          SAM_TASK: ${{ inputs.task }}
-          SAM_HOURS: ${{ inputs.hours }}
+          SAM_TASK: ${{ github.event_name == 'issues' && github.event.issue.body || inputs.task }}
+          INPUT_HOURS: ${{ inputs.hours }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
           OLLAMA_HOST: ${{ vars.OLLAMA_HOST || 'http://127.0.0.1:11434' }}
           SAM_OLLAMA_MODEL: ${{ vars.SAM_OLLAMA_MODEL }}
         shell: bash
         run: |
           set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == "issues" ]]; then
+            if [[ "$ISSUE_TITLE" =~ \[SAM\ START\ ([1-6])H\] ]]; then
+              SAM_HOURS="${BASH_REMATCH[1]}"
+            else
+              echo "Start issue title must include [SAM START 1H] through [SAM START 6H]."
+              exit 2
+            fi
+          else
+            SAM_HOURS="$INPUT_HOURS"
+          fi
           python -m scripts.sam_super_agent start \
             --hours "$SAM_HOURS" \
             --title "Creator assignment" \
             --task "$SAM_TASK"
-      - name: Publish pipeline status and logs
-        if: always()
-        shell: bash
-        run: |
-          python -m scripts.sam_super_agent status || true
-          git status --short || true
+      - name: Report result on start issue
+        if: always() && github.event_name == 'issues'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const issue_number = context.issue.number;
+            await github.rest.issues.createComment({
+              owner, repo, issue_number,
+              body: 'SAM workflow finished. Check this Actions run: ' + context.serverUrl + '/' + owner + '/' + repo + '/actions/runs/' + context.runId
+            });
