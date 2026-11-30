@@ -14,6 +14,7 @@ STATE = ROOT / "data" / "sam"
 DB = STATE / "pipeline.sqlite3"
 LOGS = ROOT / "AI" / "SAM" / "PIPELINE_LOGS"
 LOCK = STATE / "super-agent.lock"
+STOP = STATE / "stop.requested"
 MAX_TASK_SECONDS = 20 * 60
 MAX_REPAIRS = 2
 ALLOWED = ("SHARED_CORE/", "tools/shared_core/", "tests/", "ENGINE/unreal/Source/", "ENGINE/unreal/Config/")
@@ -232,7 +233,8 @@ def start(hours, task, title):
         if task: print("Queued",enqueue(title,task))
         context=read_context()
         completed=0
-        while time.monotonic()<deadline:
+        STOP.unlink(missing_ok=True)
+        while time.monotonic()<deadline and not STOP.exists():
             hb={"pid":os.getpid(),"state":"active","heartbeat":utc(),"completed_this_session":completed,"model":MODEL or None}
             (STATE/"heartbeat.json").write_text(json.dumps(hb,indent=2),encoding="utf-8")
             job=next_job()
@@ -244,7 +246,8 @@ def start(hours, task, title):
                 print(f"BLOCKED {job['id']}: {e}",file=sys.stderr)
                 # Do not spin repeatedly on the same broken task; continue independent queued work.
                 continue
-        print(f"Session ended. Completed {completed} package(s).")
+        reason="stop_requested" if STOP.exists() else "time_budget_complete"
+        print(f"Session ended ({reason}). Completed {completed} package(s).")
     finally:
         (STATE/"heartbeat.json").write_text(json.dumps({"pid":os.getpid(),"state":"stopped","heartbeat":utc()},indent=2),encoding="utf-8")
         try: os.unlink(LOCK)
@@ -256,11 +259,15 @@ def main(argv=None):
     s=sub.add_parser("start"); s.add_argument("--hours",type=float,default=4); s.add_argument("--task",default=""); s.add_argument("--title",default="Creator-assigned Hustle City development")
     q=sub.add_parser("enqueue"); q.add_argument("--title",required=True); q.add_argument("--task",required=True); q.add_argument("--priority",type=int,default=100)
     sub.add_parser("status")
+    sub.add_parser("stop")
     args=p.parse_args(argv)
     try:
         if args.cmd=="start": start(args.hours,args.task,args.title)
         elif args.cmd=="enqueue": ensure_state(); print(enqueue(args.title,args.task,args.priority))
         elif args.cmd=="status": status()
+        elif args.cmd=="stop":
+            ensure_state(); STOP.write_text(utc(),encoding="utf-8")
+            print("Stop requested. The active task will finish its current safe checkpoint.")
         return 0
     except (PipelineError,OSError,ValueError) as e:
         print("SAM:",e,file=sys.stderr); return 2
