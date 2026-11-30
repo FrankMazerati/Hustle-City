@@ -222,6 +222,28 @@ def status():
     heartbeat=STATE/"heartbeat.json"
     print(json.dumps({"counts":counts,"jobs":rows,"heartbeat":json.loads(heartbeat.read_text()) if heartbeat.exists() else None},indent=2))
 
+def plan_batch(goal, context, round_number):
+    with sqlite3.connect(DB) as c:
+        c.row_factory=sqlite3.Row
+        done=[dict(r) for r in c.execute("SELECT title,status FROM jobs WHERE status IN ('integrated','published_for_review','creator_review') ORDER BY created")]
+        queued=[dict(r) for r in c.execute("SELECT title,status FROM jobs WHERE status IN ('queued','building','qa_pending','supervisor_pending')")]
+    system=("You are the Hustle City Supervisor planning agent. Break the creator's large assignment into the next small, independently testable implementation tasks. "
+      "Return JSON only: {\"tasks\":[{\"title\":\"...\",\"task\":\"...\",\"priority\":10}]}. "
+      "Create 3 to 6 tasks per batch, or an empty list if the assignment is substantially complete. "
+      "Each task must produce a real code change and tests, be narrow enough for one bounded build cycle, and use only SHARED_CORE/, tools/shared_core/, tests/, ENGINE/unreal/Source/, or ENGINE/unreal/Config/. "
+      "Do not assign Unreal compilation until an actual .uproject and toolchain exist. Do not modify canon, secrets, workflows, or this runtime. Avoid duplicating completed or queued work.")
+    prompt=f"CREATOR'S OVERALL ASSIGNMENT:\n{goal}\n\nPLANNING ROUND: {round_number}\nCOMPLETED/PUBLISHED TASKS:\n{json.dumps(done)}\n\nALREADY QUEUED TASKS:\n{json.dumps(queued)}\n\nPROJECT CONTEXT:\n{context}\n\nPlan the next batch only."
+    result=model_json("Supervisor Planner",system,prompt)
+    tasks=result.get("tasks",[])
+    if not isinstance(tasks,list): raise PipelineError("Supervisor planner returned invalid task list.")
+    created=[]
+    for item in tasks[:6]:
+        if not isinstance(item,dict) or not str(item.get("title","")).strip() or not str(item.get("task","")).strip():
+            continue
+        created.append(enqueue(str(item["title"])[:140],str(item["task"])[:8000],int(item.get("priority",100))))
+    event("BACKLOG","supervisor","planned_batch",f"round={round_number}; jobs={created}")
+    return created
+
 def start(hours, task, title):
     ensure_state()
     STATE.mkdir(parents=True,exist_ok=True)
@@ -230,23 +252,37 @@ def start(hours, task, title):
     os.write(fd,f"{os.getpid()} {utc()}".encode()); os.close(fd)
     deadline=time.monotonic()+max(0.1,min(hours,12))*3600
     try:
-        if task: print("Queued",enqueue(title,task))
         context=read_context()
+        if task:
+            (STATE/"active_goal.json").write_text(json.dumps({"title":title,"task":task,"started":utc()},indent=2),encoding="utf-8")
+        goal_file=STATE/"active_goal.json"
+        if not goal_file.exists():
+            raise PipelineError("No active assignment. Start with --task or enqueue tasks first.")
+        goal=json.loads(goal_file.read_text(encoding="utf-8"))
         completed=0
+        planning_round=1
+        planned=plan_batch(goal["task"],context,planning_round) if task else []
+        if not planned and task:
+            raise PipelineError("Supervisor could not create an implementation backlog.")
         STOP.unlink(missing_ok=True)
         while time.monotonic()<deadline and not STOP.exists():
-            hb={"pid":os.getpid(),"state":"active","heartbeat":utc(),"completed_this_session":completed,"model":MODEL or None}
+            hb={"pid":os.getpid(),"state":"active","heartbeat":utc(),"completed_this_session":completed,"planning_round":planning_round,"model":MODEL or None}
             (STATE/"heartbeat.json").write_text(json.dumps(hb,indent=2),encoding="utf-8")
             job=next_job()
             if not job:
-                time.sleep(15); continue
+                planning_round+=1
+                if planning_round>4:
+                    break
+                planned=plan_batch(goal["task"],context,planning_round)
+                if not planned:
+                    break
+                continue
             try:
                 process(job,context); completed+=1
             except Exception as e:
                 print(f"BLOCKED {job['id']}: {e}",file=sys.stderr)
-                # Do not spin repeatedly on the same broken task; continue independent queued work.
                 continue
-        reason="stop_requested" if STOP.exists() else "time_budget_complete"
+        reason="stop_requested" if STOP.exists() else "time_budget_or_backlog_complete"
         print(f"Session ended ({reason}). Completed {completed} package(s).")
     finally:
         (STATE/"heartbeat.json").write_text(json.dumps({"pid":os.getpid(),"state":"stopped","heartbeat":utc()},indent=2),encoding="utf-8")
