@@ -11,6 +11,7 @@ Hustle City is a cinematic, realistic 3D social-world/city-life game built prima
 - [Portable engine architecture](architecture/PORTABILITY_CONTRACT.md)
 - [Decision log and unresolved items](docs/DECISION_LOG.md)
 - [AI master context — required shared briefing for every model/agent](AI/KNOWLEDGE/HUSTLE_CITY_MASTER_CONTEXT.md)
+- [SAM local runtime — durable queue and independent QA gate](docs/implementation/SAM_RUNTIME_LOCAL_QUEUE_README.md)
 - [Database foundation and deployment status](database/README.md)
 - [Core data model](database/DATA_MODEL.md)
 - [Database questions and deferred design](database/SCHEMA_GAPS.md)
