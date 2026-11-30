@@ -1,0 +1,56 @@
+name: Hustle City Super Agent
+
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        description: "Major assignment for the Hustle City Super Agent"
+        required: true
+        type: string
+      hours:
+        description: "Maximum unattended session length (1–6 hours)"
+        required: true
+        default: "4"
+        type: choice
+        options: ["1", "2", "3", "4", "5", "6"]
+
+permissions:
+  contents: write
+
+jobs:
+  super-agent:
+    runs-on: [self-hosted, hustle-city]
+    timeout-minutes: 360
+    steps:
+      - name: Check out Hustle City
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+      - name: Verify local prerequisites
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 --version
+          git --version
+          test -n "\${{ vars.SAM_OLLAMA_MODEL }}" || { echo "SAM_OLLAMA_MODEL is not configured on this runner."; exit 2; }
+          curl --fail --silent --show-error "\${{ vars.OLLAMA_HOST || 'http://127.0.0.1:11434' }}/api/tags" >/dev/null
+      - name: Run unattended Super Agent session
+        env:
+          SAM_TASK: \${{ inputs.task }}
+          SAM_HOURS: \${{ inputs.hours }}
+          OLLAMA_HOST: \${{ vars.OLLAMA_HOST }}
+          SAM_OLLAMA_MODEL: \${{ vars.SAM_OLLAMA_MODEL }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m scripts.sam_super_agent start \
+            --hours "$SAM_HOURS" \
+            --title "Creator assignment" \
+            --task "$SAM_TASK"
+      - name: Publish pipeline status and logs
+        if: always()
+        shell: bash
+        run: |
+          python3 -m scripts.sam_super_agent status || true
+          git status --short || true
