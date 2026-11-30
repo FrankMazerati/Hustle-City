@@ -1,0 +1,36 @@
+name: Hustle City SAM Pipeline Validation
+
+on:
+  push:
+    paths:
+      - "scripts/sam_*.py"
+      - "agents/runtime/hustle-city/**"
+      - "docs/implementation/SAM_*PIPELINE*.md"
+      - "tests/test_sam_*.py"
+      - ".github/workflows/sam-pipeline-validation.yml"
+  pull_request:
+    paths:
+      - "scripts/sam_*.py"
+      - "agents/runtime/hustle-city/**"
+      - "docs/implementation/SAM_*PIPELINE*.md"
+      - "tests/test_sam_*.py"
+      - ".github/workflows/sam-pipeline-validation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-sam:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile SAM Python modules
+        run: python -m compileall -q scripts
+      - name: Run SAM and shared-core tests
+        run: python -m unittest discover -s tests -v
