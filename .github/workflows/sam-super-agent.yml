@@ -31,11 +31,11 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 --version
+          python --version
           git --version
           test -n "\${{ vars.SAM_OLLAMA_MODEL }}" || { echo "SAM_OLLAMA_MODEL is not configured on this runner."; exit 2; }
           curl --fail --silent --show-error "\${{ vars.OLLAMA_HOST || 'http://127.0.0.1:11434' }}/api/tags" >/dev/null
-      - name: Run unattended Super Agent session
+      - name: Set up Python\n        uses: actions/setup-python@v5\n        with:\n          python-version: "3.12"\n      - name: Run unattended Super Agent session
         env:
           SAM_TASK: \${{ inputs.task }}
           SAM_HOURS: \${{ inputs.hours }}
@@ -44,7 +44,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 -m scripts.sam_super_agent start \
+          python -m scripts.sam_super_agent start \
             --hours "$SAM_HOURS" \
             --title "Creator assignment" \
             --task "$SAM_TASK"
@@ -52,5 +52,5 @@ jobs:
         if: always()
         shell: bash
         run: |
-          python3 -m scripts.sam_super_agent status || true
+          python -m scripts.sam_super_agent status || true
           git status --short || true
