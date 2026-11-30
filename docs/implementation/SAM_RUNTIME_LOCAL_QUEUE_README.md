@@ -1,6 +1,6 @@
 # SAM Local Runtime — First Executable Foundation
 
-**Status:** Implemented and unit-tested in an isolated working copy; repository commit and device activation are separate steps.
+**Status:** Runtime source and test cases are committed; test execution has not yet been verified in this environment. Device activation has not occurred.
 
 This is the one-agent SAM runtime foundation. It does not activate IntelliSync's historical 17-role workforce and does not use Gemini/OpenRouter.
 
@@ -10,7 +10,7 @@ This is the one-agent SAM runtime foundation. It does not activate IntelliSync's
 - One active SAM process protected by an exclusive lock.
 - Local-first Ollama chat adapter; no provider call occurs unless SAM_OLLAMA_MODEL is explicitly configured.
 - A bounded task execution of up to 20 minutes.
-- A hard independent-QA pause: after one deliverable enters qa_pending, SAM cannot claim another task until QA approves or returns it for rework.
+- A hard independent-QA pause in this first, single-agent prototype. This behavior is superseded by the three-role pipeline design in `SAM_THREE_AGENT_AUTONOMOUS_PIPELINE.md`.
 - Proposal artifacts only. This first milestone does not edit game source, change canon, commit, merge, deploy, or spend money.
 - Honest queue status and failure records.
 
@@ -39,9 +39,9 @@ Use a model that is actually installed and tested on the host. The example is no
 ## Current boundaries / next engineering work
 
 1. The current runtime is a task-and-deliverable foundation, not a self-editing code agent. It cannot yet safely apply model-generated patches.
-2. Independent QA is an explicit gate. ChatGPT must inspect the deliverable and then approve or return it; the runtime cannot impersonate ChatGPT.
+2. The three-role Builder → QA & Repair → Supervisor & Integration pipeline is specified in `SAM_THREE_AGENT_AUTONOMOUS_PIPELINE.md`; its executable orchestrator is not yet implemented.
 3. The local runtime has not been run on the creator's tablet or expected laptop. Ollama availability, model inventory, performance and storage paths must be verified on that device.
 4. A safe repository patch/apply layer, checkpoint recovery for interrupted tasks, heartbeat/stop controls, and a coordinator bridge are still required before continuous autonomous builds.
 5. Gemini is not invoked. No consent to send repository context to Google has been given. No paid provider fallback exists.
 
-The 20-minute setting is a maximum bounded execution window, not a promise that every task will take exactly 20 minutes. A QA-pending task blocks the next task by design.
+The 20-minute setting is a maximum bounded execution window, not a promise that every task will take exactly 20 minutes. The original single-agent QA gate is a prototype limitation, not the desired final rolling pipeline.
