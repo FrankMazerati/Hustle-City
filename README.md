@@ -13,6 +13,8 @@ Hustle City is a cinematic, realistic 3D social-world/city-life game built prima
 - [AI master context — required shared briefing for every model/agent](AI/KNOWLEDGE/HUSTLE_CITY_MASTER_CONTEXT.md)
 - [SAM local runtime foundation](docs/implementation/SAM_RUNTIME_LOCAL_QUEUE_README.md)
 - [SAM three-agent autonomous pipeline](docs/implementation/SAM_THREE_AGENT_AUTONOMOUS_PIPELINE.md)
+- [SAM Super Agent runner](scripts/sam_super_agent.py)
+- [Start SAM from GitHub Actions](.github/workflows/sam-super-agent.yml)
 - [Builder Agent](agents/runtime/hustle-city/BUILDER_AGENT.md) · [QA & Repair Agent](agents/runtime/hustle-city/QA_REPAIR_AGENT.md) · [Supervisor & Integration Agent](agents/runtime/hustle-city/SUPERVISOR_INTEGRATION_AGENT.md)
 - [Database foundation and deployment status](database/README.md)
 - [Core data model](database/DATA_MODEL.md)
@@ -61,11 +63,11 @@ Hustle City is a cinematic, realistic 3D social-world/city-life game built prima
 Unreal Engine 5 is the primary production engine. Unity 6 is the secondary compatibility/migration target. Godot is retired as an active target; existing work/history is preserved pending review. The flagship fictional world blends Chicago-inspired urban character with Florida-inspired tropical/coastal atmosphere while retaining original Hustle City geography, landmarks and identity. Reusable environment profiles must support other distinct U.S. scenery types.
 
 ## Current status
-The approved operating direction is one Hustle City Super Agent system with three coordinated roles: Builder, QA & Repair, and Supervisor & Integration. The Builder creates real game-code packages; QA inspects, repairs and retests them; the Supervisor independently checks evidence and integrates approved packages. The role contracts, pipeline specification and GitHub validation workflow are committed. The executable multi-hour orchestrator, safe patch/worktree engine, restart recovery, stop/status controls and chat-to-start bridge are not yet implemented or activated. The earlier 17-agent workforce and Gemini/OpenRouter Worker A/B relay are retired as the active operating model; historical files remain for reference and must not be activated.
+The three-role SAM runner is now committed: Builder, QA & Repair, and Supervisor & Integration run as separate worker loops using isolated Git worktrees. The Supervisor plans task batches; QA tests and can repair packages; the Supervisor independently reviews QA evidence, pushes review branches for held/high-risk work, and re-tests low-risk integrations before pushing them to `main`. The runner has SQLite job/event persistence, heartbeat, graceful stop, and QA/Supervisor checkpoint recovery. It is **implemented but not yet device-tested or activated**.
 
-Unreal Engine 5 is the primary production target. The repository currently contains an Unreal target README but no `.uproject` file, so a real Unreal project and matching toolchain still need to be created on the development workstation. No continuous city build is currently running. Do not claim an agent, engine build, or unattended session is active until an end-to-end device test succeeds.
+A local CLI and a manual GitHub Actions workflow are committed. The GitHub workflow requires a registered self-hosted workstation runner labelled `hustle-city`, a reachable local Ollama service, a configured `SAM_OLLAMA_MODEL`, and GitHub write access. The currently available GitHub connection does not expose a workflow-dispatch action to ChatGPT, so a conversation-only start trigger is not yet connected. The local CLI remains available once the repository is cloned and prerequisites are installed.
 
-The SAM test cases are committed, but their execution has not yet been verified. The new GitHub Actions workflow is intended to run repository validation; its successful run must be checked before reporting a pass.
+The repository still has no Unreal `.uproject`; the runner currently edits allowlisted text source in SHARED_CORE, validation tools, tests, and future Unreal source/config paths. It cannot create binary Unreal assets or run Unreal builds until the engine project/toolchain is installed. No unattended city build is running. SAM tests and the new workflow must pass on an actual runner before activation is considered verified.
 
 ## Story and administration specifications
 - [Master Hustle City story bible](docs/story/HUSTLE_CITY_STORY_BIBLE.md)
