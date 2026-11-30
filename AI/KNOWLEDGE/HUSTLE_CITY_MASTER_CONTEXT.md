@@ -75,18 +75,22 @@ Large binary asset packages and packaged builds belong on the external SSD or an
 
 ## 6. Workforce and authority
 
-### Local Hustle City workforce target: 17
-- 2 creative leads: **SCRIBE** (story/narrative direction) and **LENS** (cinematic camera direction).
-- 3 QA supervisors.
-- 12 production specialists.
+### Active Hustle City Super Agent
+The active operating model is one persistent Hustle City Super Agent system with three coordinated execution roles:
+1. **Builder Agent:** writes actual game source code and supporting text-based project files in isolated task worktrees.
+2. **Quality Assurance & Repair Agent:** independently inspects packages, runs tests, repairs scoped defects, and reruns checks.
+3. **Supervisor & Integration Agent:** plans the backlog, coordinates the pipeline, independently checks QA evidence, and integrates only approved packages.
 
-### External coordinator
-ChatGPT serves as the overall coordinator and is not a local Ollama agent/model. Trinity does not need to run as a local model.
+These are three roles within one coordinated system, not three unrelated products and not a return to the retired 17-agent workforce. The previous 17-role roster, six-role pilot, Worker A/Worker B Gemini/OpenRouter relay, and old 20/5/5 workforce instructions are historical references only and must not be activated as the current Hustle City operating model.
 
-### Command center
-Maximus Optimus has a separate 7-agent command-center workforce. The combined target is 24 agents, but this is a target roster, not proof that 24 live workers are currently activated.
+### External coordinator and creator authority
+ChatGPT is the external coordinator and can submit creator assignments through the owner-authorized GitHub start-issue bridge. The creator is the Visual Director / Game Architect and retains final authority over canon, major architecture, product direction, destructive changes, releases and deployments.
 
-The canonical Hustle City roster and QA ownership are in `intellisync/config/coordination.json`. The 48-entry agent catalog is a reusable capability catalog, not 48 active workers.
+### Runtime and provider rules
+- Local Ollama is the default and only currently authorized model provider.
+- Do not call Gemini or OpenRouter, send project context to cloud providers, or use paid fallback without explicit creator authorization.
+- Agent roles are not considered active merely because prompts, code, GitHub workflows or model names exist. Require a fresh runtime heartbeat and real task evidence.
+- The role contracts and executable runner are documented in agents/runtime/hustle-city/ and scripts/sam_super_agent.py.
 
 ## 7. Verified local Ollama inventory (2026-11-23)
 
@@ -123,14 +127,59 @@ The initial assignment registry is `intellisync/config/model_assignments.json`. 
 
 Each agent may use one assigned local model at a time. Models may be shared by multiple agents through sequential scheduling. The initial on-demand worker runner is `intellisync/worker.py`; it serializes one local model request at a time and asks Ollama to unload the model after each task. Device execution remains unverified until tested in Termux. Do not assume all 24 agents can run simultaneously or that a background scheduler is active. Gemini and OpenRouter are cloud escalation options for larger tasks, alternate reasoning or work beyond local model capability; local models remain the default.
 
-## 8. Production workflow
+## 8. Production workflow — active three-role pipeline
 
-- All production agents work in the shared Git branch `main`.
-- Agents are responsible for committing and pushing their own work, subject to repository permissions and safeguards.
-- Standard cycle: 20 minutes production, 5 minutes independent QA, 5 minutes correction.
-- Each QA supervisor reviews the four production specialists assigned to that supervisor in `intellisync/config/coordination.json`.
-- Repeat until QA approves or escalates.
-- Preserve existing files, inspect before editing, make scoped changes and report commit references and test evidence.
+The active production sequence is Builder → QA & Repair → Supervisor & Integration:
+- The Supervisor decomposes a creator's major assignment into small, prioritized implementation packages.
+- The Builder claims packages and writes actual game code in separate Git worktrees. It can start another independent package while earlier packages are in QA or integration.
+- QA checks each package, runs the portable test suite and shared-core validator, repairs scoped defects, and reruns all relevant checks. QA does not pass a package with missing or failing test evidence.
+- The Supervisor independently reviews the patch and QA report. Low-risk work is merged to main only after post-merge integration tests pass. High-risk or held work is pushed to a review branch and awaits creator review.
+- Every package, status transition, repair and integration result is recorded in the local SQLite pipeline database and logs. GitHub commits and branches provide the visible source history.
+- Each task has a bounded execution window; an unattended session can run for up to six hours. Use the status and graceful-stop commands in the three-agent pipeline specification.
+
+The local runner is scripts/sam_super_agent.py. The GitHub Actions entry point is .github/workflows/sam-super-agent.yml; the owner-authorized issue trigger allows ChatGPT to start a session from a conversation when the self-hosted ZBook runner is online.
+
+Do not use the historical 17-agent coordination registry, old package relay, or shared-main editing instructions as the active pipeline. Do not claim unattended work is active until the self-hosted runner, local Ollama model and end-to-end package flow are verified.
+
+## 7. Verified local Ollama inventory (2026-11-23)
+
+Historical device inventory (Termux, 2026-11-23): the creator ran `ollama list` while the external SSD was connected. The following six models were visible in that old Termux instance; this does not prove they are installed on the ZBook or the current development host:
+
+| Model | Ollama-reported size |
+|---|---:|
+| `deepseek-r1:1.5b` | 1.1 GB |
+| `gemma3:1b` | 806 MB |
+| `qwen3:1.7b` | 1.4 GB |
+| `llama3.2:3b` | 2.0 GB |
+| `gemma2:2b` | 1.6 GB |
+| `qwen2.5:1.5b` | 986 MB |
+
+Earlier discussions mentioned 14 models, but only these six were visible in the current verified `ollama list`. Do not claim the other eight are installed or available until a later inventory confirms them.
+
+The configured model directory is:
+`/data/data/com.termux/files/home/ssd/ollama_models`
+
+The external SSD was confirmed mounted at:
+`/mnt/media_rw/34EE-8169`
+
+The model directory reported 8.8 GB and the SSD reported 869 GB available at the time of the check. The six displayed model sizes total approximately 7.9 GB; directory size can differ because of shared layers, metadata and filesystem allocation.
+
+### Historical model assignments — not authoritative for the current Super Agent
+
+The following assignments belong to the retired 17-role workforce and must not be used as the active three-role assignment registry.
+
+### Initial model assignments — committed, not yet device-tested
+
+The initial assignment registry is `intellisync/config/model_assignments.json`. It maps all 17 local roles across the six verified models using the capability profiles below. These are starting assignments, not benchmark-proven rankings; test task quality and revise based on evidence:
+- `deepseek-r1:1.5b`: reasoning and technical analysis.
+- `qwen3:1.7b`: coding and implementation support.
+- `qwen2.5:1.5b`: structured code, scripts and data/configuration tasks.
+- `llama3.2:3b`: general production, drafting and documentation.
+- `gemma2:2b`: QA assistance and review checklists.
+- `gemma3:1b`: lightweight classification, summaries and support.
+
+Each agent may use one assigned local model at a time. Models may be shared by multiple agents through sequential scheduling. The initial on-demand worker runner is `intellisync/worker.py`; it serializes one local model request at a time and asks Ollama to unload the model after each task. Device execution remains unverified until tested in Termux. Do not assume all 24 agents can run simultaneously or that a background scheduler is active. Gemini and OpenRouter are cloud escalation options for larger tasks, alternate reasoning or work beyond local model capability; local models remain the default.
+
 
 ## 9. Current project status and honesty requirements
 
