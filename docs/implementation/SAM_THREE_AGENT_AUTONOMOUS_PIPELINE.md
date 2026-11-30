@@ -25,7 +25,7 @@ QA Agent inspects Build N, runs checks, repairs defects, reruns checks
                     next package
 ```
 
-The Builder must not wait for every previous package to finish QA before beginning the next independent task. The pipeline may overlap Builder, QA, and Supervisor work, but file ownership and dependencies must prevent conflicting writes. A package with unresolved dependencies cannot be integrated early.
+The executable runner uses three persistent worker loops. Builder can create the next package while QA inspects an earlier package and Supervisor integrates a previously approved package. Each package has its own Git worktree; the local Ollama server may serialize model inference depending on its hardware/configuration. A package with unresolved dependencies cannot be integrated early.
 
 ## Work-cycle policy
 - Each build task has a maximum 20-minute execution window; this is a cap, not a promise of completion.
@@ -50,13 +50,20 @@ Terminal/exception states: `blocked`, `failed`, `cancelled`. Every transition mu
 Every integrated package must have a traceable commit and changed-file history in the Hustle City repository. Prefer an integration branch for cross-cutting work; low-risk direct-main integration is permitted only under the creator's existing delegation and after all gates pass. Never push unreviewed Builder output.
 
 ## Start command target
-The intended creator-facing operation is one command: **Start Hustle City Super Agent**. It should launch the local workstation runner, load the approved backlog, and run the pipeline for the configured session. The runner must use local Ollama by default and the workstation's existing Git authentication. It must not depend on this chat remaining open.
+The local command is `python3 -m scripts.sam_super_agent start --hours 4 --title "City foundation" --task "..."`. It launches the Builder, QA/Repair, and Supervisor/Integration worker loops, asks the Supervisor to plan batches, and runs until the session deadline, stop request, or completed backlog. Use `python3 -m scripts.sam_super_agent status` to inspect and `python3 -m scripts.sam_super_agent stop` to request a graceful stop. `.github/workflows/sam-super-agent.yml` exposes a manual GitHub Actions start button on a registered self-hosted runner labelled `hustle-city`. ChatGPT cannot directly dispatch that workflow with the currently available GitHub connection, so a conversation-only start trigger is not yet connected. The runner does not depend on this chat remaining open.
 
 ## Activation prerequisites (not yet satisfied by repository commits alone)
-1. Implement the executable three-role orchestrator, isolated patch workspaces, patch validation/application, repair loop, Supervisor integration, checkpoint recovery, heartbeat, and stop controls.
-2. Install and register a trusted GitHub self-hosted runner on the development workstation if GitHub Actions is used as the remote start/status surface.
+1. Register the local workstation as a trusted GitHub self-hosted runner with label `hustle-city`; install Python, Git, Ollama and a verified model; configure the local runner variables `SAM_OLLAMA_MODEL` and optionally `OLLAMA_HOST`.
+2. Run the automated test suite and a harmless end-to-end sample task on the workstation. Verify patch safety, QA repair, Supervisor review, branch push and main integration before production use.
 3. Install Unreal Engine and its matching C++ toolchain; create and source-control the actual Unreal project. The current repository contains an Unreal target README but no `.uproject` file.
-4. Install and verify a suitable local Ollama model; no model availability is assumed.
-5. Run the complete automated test suite and a real end-to-end test with a harmless sample task before unattended operation.
+4. The current runner executes portable Python tests; Unreal compilation, Blueprint validation and asset import require the actual Unreal project and workstation toolchain.
 
 Until these prerequisites pass, the agents are specified but not activated. Do not report that unattended city construction is running.
+
+## Important implementation limits
+
+- The model-based roles are separate prompts/workers, but they currently share one configured Ollama model. Three concurrent HTTP requests may be serialized or resource-limited by Ollama; configure concurrency only after workstation testing.
+- The Builder may edit only allowlisted text-source paths. It cannot create binary meshes, textures, audio, or Unreal `.uasset` files.
+- Builder interruption is preserved as a blocked worktree for inspection; QA and Supervisor checkpoints can resume automatically.
+- Low-risk Supervisor-approved packages are tested again after merge before pushing `main`. High-risk or held packages are pushed to a review branch and not merged.
+- The chat-to-workflow dispatch action is not available through the current GitHub tool connection. Use the GitHub Actions manual start button or local CLI until that bridge is added.
