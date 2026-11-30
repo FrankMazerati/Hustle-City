@@ -106,8 +106,8 @@ def read_context():
 def validate_patch(patch):
     if not isinstance(patch,str) or not patch.strip() or len(patch)>180000:
         raise PipelineError("Patch missing or exceeds 180 KB.")
-    if not patch.startswith("diff --git "):
-        raise PipelineError("Only unified git diff patches are accepted.")
+    if not patch.startswith("diff --git ") or "GIT binary patch" in patch or "Binary files " in patch:
+        raise PipelineError("Only textual unified git diff patches are accepted.")
     paths=[]
     for line in patch.splitlines():
         if line.startswith("diff --git "):
@@ -133,9 +133,13 @@ def worktree(jid):
     git("worktree","add","-b",branch,str(folder),"origin/main")
     return branch,folder
 
-def apply_patch(folder, patch):
+def apply_patch(folder, patch, allowed_paths=None):
     paths=validate_patch(patch)
-    patchfile=STATE/"incoming.patch"; patchfile.write_text(patch,encoding="utf-8")
+    if allowed_paths is not None and not set(paths).issubset(set(allowed_paths)):
+        raise PipelineError("QA repair attempted to modify files outside the original package.")
+    patchdir=STATE/"patches"; patchdir.mkdir(parents=True,exist_ok=True)
+    patchfile=patchdir/(folder.name+"-"+uuid.uuid4().hex+".patch")
+    patchfile.write_text(patch,encoding="utf-8")
     git("apply","--check",str(patchfile),cwd=folder)
     git("apply",str(patchfile),cwd=folder)
     changed=git("diff","--name-only",cwd=folder).stdout.splitlines()
@@ -172,6 +176,7 @@ def build(job, context):
 def qa_repair(job, folder, context):
     for attempt in range(MAX_REPAIRS+1):
         diff=git("diff","origin/main...HEAD",cwd=folder).stdout
+        package_paths=validate_patch(diff)
         tests=run_tests(folder)
         system=("You are an independent Hustle City QA & REPAIR role, not the Builder. Inspect the complete patch and test evidence. "
           "Return JSON only: {\"decision\":\"pass\"|\"repair\"|\"block\",\"findings\":\"...\",\"repair_patch\":\"<unified git diff or empty>\"}. "
@@ -189,7 +194,7 @@ def qa_repair(job, folder, context):
         repair=verdict.get("repair_patch","")
         if not repair or attempt>=MAX_REPAIRS:
             raise PipelineError("QA could not repair package within retry limit. "+str(verdict.get("findings",""))[:1200])
-        apply_patch(folder,repair)
+        apply_patch(folder,repair,allowed_paths=package_paths)
         git("add","--",*validate_patch(repair),cwd=folder)
         git("commit","-m",f"fix({job['id']}): QA repair {attempt+1}",cwd=folder)
         event(job["id"],"qa","repair_applied",str(verdict.get("findings",""))[:1000])
