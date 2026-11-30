@@ -156,7 +156,7 @@ def run_tests(folder):
 
 def build(job, context):
     branch,folder=worktree(job["id"])
-    update(job["id"],"building",branch=branch)
+    update(job["id"],"building",branch=branch,package=str(folder.relative_to(ROOT)))
     system=("You are the Hustle City BUILDER role. Produce actual source-code changes, not plans. "
       "Return JSON only: {\"summary\":\"...\",\"patch\":\"<unified git diff>\"}. "
       "Use only paths under SHARED_CORE/, tools/shared_core/, tests/, ENGINE/unreal/Source/, ENGINE/unreal/Config/. "
