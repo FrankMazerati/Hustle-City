@@ -1,50 +1,39 @@
-# Hustle City agent runtime and production pipelines
+# Hustle City runtime — SAM single-agent direction
 
-This is the separate Hustle City execution team. It reuses the relay pattern from the Command Center repository, but has its own prompts, task queue, log and manual-only workflow.
+**Current target:** one persistent Hustle City Super Agent named **SAM**. This directory contains historical pilot and relay material; it is not evidence that SAM is running.
 
-## Pilot team
+## Authoritative documents
 
-| Runtime role | Cohort identity | Purpose |
-|---|---|---|
-| Game Orchestrator | SAM | Assign, coordinate and audit |
-| Systems Architect | ATLAS | Define shared interfaces and dependencies |
-| Game Backend | NEXUS | Backend/multiplayer blueprint |
-| Game Developer | VECTOR | Unreal Engine 5 gameplay/client foundations |
-| World Designer | URBAN | City/world blockout |
-| Independent QA | SENTINEL | Review and reject incomplete work |
+- [SAM single-agent runtime and memory specification](../../../docs/implementation/SAM_SINGLE_AGENT_RUNTIME_AND_MEMORY_SPEC.md)
+- [SAM master coordinator instructions](SUPER_AGENT_COORDINATOR.md)
+- [Hustle City master context](../../../AI/KNOWLEDGE/HUSTLE_CITY_MASTER_CONTEXT.md)
 
-The broader ten-person named cohort remains defined in agents/cohorts/hustle-city-core/. This six-role pilot activates the minimum leadership, architecture, backend, gameplay, world and QA functions. Other specialists remain available for later expansion.
+## Current status
 
-## Current production direction
+- The single-SAM direction is approved.
+- The SAM memory/runtime architecture is specified.
+- The SQLite-backed IntelliSync package/event runtime and older Ollama worker code exist, but require audit and refactoring before they can serve as SAM's runtime.
+- The old 17-role workforce, six-role pilot, and Gemini Worker A / OpenRouter Worker B relay are legacy designs. Do not activate them as the Hustle City production architecture.
+- No autonomous SAM process is currently verified as running.
 
-The creator-directed production model is one Hustle City Super Agent coordinating two dedicated cloud worker lanes: Worker A uses Gemini for upstream package preparation; Worker B uses OpenRouter for downstream implementation. The complete scope and 17-package relay are documented in [the package pipeline guide](PACKAGE_PIPELINE_README.md), [the master project scope](../../../docs/PROJECT_SCOPE_MASTER.md), and [the machine-readable queue](../../../automation/HUSTLE_CITY_PACKAGE_PIPELINE.json). This package relay is configured in documentation but is not yet a live, verified workflow. The old six-role pilot below is a separate earlier prototype and must not be mistaken for the new A/B pipeline.
+## Provider credentials
 
-## Relay
+GitHub Actions workflows can receive repository secrets only when a workflow explicitly maps them into environment variables. The local laptop runtime will need its own secure environment configuration. Keep `GEMINI_API_KEY` and `OPENROUTER_API_KEY` out of Git, prompts, logs, generated memory, and chat messages. Never print or commit secret values.
 
-The 14-slot free-first relay is adapted from FrankMazerati/Maximus-Optimus-Global-Command-Center-. Gemini keys, Groq, Cerebras, SambaNova and OpenRouter are attempted when corresponding repository secrets exist. Slots 9–13 are disabled unless the repository variable ALLOW_PAID_AI=true. GitHub Models slots 4–5 are skipped because that service was retired. The relay is fallback infrastructure, not guaranteed free capacity or guaranteed availability.
+Gemini and OpenRouter are optional provider backends for the single SAM process—not separate agents. Local Ollama remains the preferred default when the target device has a verified capable model. Paid usage requires explicit creator approval.
 
-## Safety and activation
+## Legacy workflows
 
-- Workflow is manual dispatch only; no timer or automatic schedule is enabled.
-- To run, open Actions → Hustle City — supervised agent pilot → Run workflow and enter RUN.
-- The workflow runs agents sequentially on an isolated branch and opens a pull request for human review; it does not write agent outputs directly to main.
-- It installs Gemini CLI and Aider and grants those tools write access to the checked-out repository during the run. Run only after reviewing prompts and adding provider secrets.
-- No provider key is committed to Git.
-- Initial tasks are documentation/specification only; no database deployment or production code is authorized.
-- A successful relay means a provider call returned successfully, not that a deliverable passed QA.
-- Do not dispatch the earlier fallback workflow as though it were the dedicated Worker A / Worker B package pipeline.
+The following workflow files and package instructions are historical prototypes and must not be dispatched as a substitute for SAM:
 
-## Required repository secrets
+- `.github/workflows/hustle-city-agent-pilot.yml`
+- `.github/workflows/hustle-city-package-relay.yml`
+- `PACKAGE_PIPELINE_README.md`
+- `WORKER_A_GEMINI.md`
+- `WORKER_B_OPENROUTER.md`
 
-At least one working provider credential is required:
-- GEMINI_API_KEY (optional GEMINI_API_KEY_2, GEMINI_API_KEY_3)
-- GROQ_API_KEY
-- CEREBRAS_API_KEY
-- SAMBANOVA_API_KEY
-- OPENROUTER_API_KEY
+They should be reviewed and disabled or archived during the runtime consolidation phase. Do not assume their presence means credentials are configured, provider calls succeed, or autonomous execution is active.
 
-Optional paid providers (Mistral, Cloudflare, Hugging Face, Cohere, NVIDIA) remain disabled unless ALLOW_PAID_AI=true.
+## Activation rule
 
-## Backend separation
-
-The Command Center Supabase project is not reused. Supabase management access was unavailable during setup, so no database project was created or modified. NEXUS first prepares a backend blueprint. Provisioning a dedicated Hustle City Supabase project requires selecting an organization and reviewing any quoted cost.
+SAM must remain in manual/task-driven development mode until the runtime, memory read/write paths, provider adapters, single-instance lock, checkpoints, stop/status controls, tests, secret redaction, and target-laptop smoke test pass. Continuous autonomous operation requires a separate explicit creator approval.
