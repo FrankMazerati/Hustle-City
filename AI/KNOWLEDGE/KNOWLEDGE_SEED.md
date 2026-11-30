@@ -54,6 +54,24 @@ The world includes character identity, wardrobe, reputation, properties, social 
 Current committed runner has three roles: Builder, QA & Repair, Supervisor & Integration. Knowledge is the proposed fourth role. Earlier assembly-line concept: 12 production specialists and 3 QA supervisors, with opening geography sequence World Builder → City Builder → Roads & Infrastructure → Building/Architecture. Historical workforce concepts must not silently revive the retired 17-agent workforce.
 Runner uses local Ollama, SQLite task/event persistence, Git worktrees, bounded QA repair/retest and Supervisor integration. No Unreal .uproject currently exists; portable runner cannot validate binary assets or a playable Unreal city. Local workstation runner activation is separate from current repository development.
 
+
+## Earlier crew, neighborhood and player-shell decisions recovered from prior conversations (2026-11-19)
+- Hustle City is the first city. The player obtains a Hustle City key, unlocks a home-city choice, creates the player through the door, and the selected city becomes the player's home city.
+- Clothing is tied to groups. Early players can start crews such as Maserati Boys, invite members and create a crew clothing line. Buildings become interactive modules after initial world design.
+- Crew identity includes a black-and-gold Maserati Boys look (Maserati spelled with a Z), helicopter, and named members Tasha, Big Tone and Frank. The user also wanted map/profile/resources and interactive crew/person chat during missions.
+- Crew colors influence local territory without replacing the city's base identity. Approved examples include black/gold, blue/white and orange/white. Pink, purple, black, gold and blue/white are part of the broader visual palette. Time, weather, building color transitions and district atmosphere can vary.
+- Central Hustle City plus outer neighborhoods was approved as a direction: players can own houses/neighborhoods/hoods and use crew color signatures. Beginning scope should remain limited.
+- A 7×7 map was approved in an earlier conversation: 49 boxes comprising 6 central districts and 43 neighborhood boxes.
+- Neighborhood ownership is not universal. Players can participate socially or in poker, join existing neighborhoods, or unlock/claim a neighborhood when eligible. Founding members receive more ownership. Neighborhood founder, crew leader, resident, social player and property/business owner are distinct roles; don't collapse them into one permission.
+- Earlier player-shell direction separates the persistent player interface from the game world. Shell includes hamburger/command-center controls, profile, resources, XP, notifications, settings, map, crew, inventory and store, plus persistent bottom advertising. MPH was also mentioned as an interface element.
+- The crew and expansion conversations need deeper retrieval before defining full crew ranks, leadership succession, economics or expansion mechanics.
+
+## Map-model reconciliation — do not silently collapse
+Two creator-approved map descriptions are present at different points in the project history:
+- 2026-11-19: 7×7 map, 49 boxes = 6 central districts + 43 neighborhood boxes.
+- Later project canon: 12 outer sides × 3×3 = 108 neighborhoods, with a specific cardinal orientation.
+These may describe different layers, revisions or different map concepts. Treat their relationship as unresolved until the original conversations or a later explicit decision establish whether one replaced the other.
+
 ## Open reconciliation items
 - Full original transcript retrieval for all named conversations.
 - Detailed crew systems and expansion mechanics.
