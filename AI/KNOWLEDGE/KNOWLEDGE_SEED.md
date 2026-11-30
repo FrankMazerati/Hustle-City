@@ -66,6 +66,18 @@ Runner uses local Ollama, SQLite task/event persistence, Git worktrees, bounded 
 - Earlier player-shell direction separates the persistent player interface from the game world. Shell includes hamburger/command-center controls, profile, resources, XP, notifications, settings, map, crew, inventory and store, plus persistent bottom advertising. MPH was also mentioned as an interface element.
 - The crew and expansion conversations need deeper retrieval before defining full crew ranks, leadership succession, economics or expansion mechanics.
 
+
+## Expansion and city progression decisions recovered from historical context (2026-11-19 to 2026-11-20)
+- Hustle City is the first city. Player obtains the Hustle City key, unlocks home-city choice, creates the player through the door, and the chosen city becomes the player's home city.
+- An earlier expansion roadmap described building Hustle City with Chicago/Miami influences, then finishing Chicago and Miami, then expanding state-by-state and to tourist destinations. The creator described 30 cities as only the beginning. Later city-story roadmap decisions should be cross-referenced rather than silently replaced by this earlier sequencing.
+- The approved 7×7 map has 49 boxes: 6 central districts and 43 neighborhood boxes. Expansion was discussed after those boxes fill.
+- Not every player receives a neighborhood. Newcomers may join existing neighborhoods, pursue crew/property/business participation, or wait for an expansion opportunity. Founders can select a home city and then a neighborhood; if first to claim an eligible neighborhood, they can own that block. Crew leadership does not automatically confer neighborhood ownership.
+- Central Hustle City is the main attraction; outer hoods are additional areas where players may own a hood or buy a house, with limited activities initially.
+- Chicago and Florida/Miami can retain equivalent building functions while using different names, colors and environmental identity.
+- Approved neighborhood visual signatures include blue/white and orange/white. Signatures affect cars, buildings and reflections; weather and lighting remain global world conditions.
+- Earlier central attractions named Downtown Financial District, Hustle City Marina and Yacht Club, Entertainment District, Hustle Club, Shuffle Club, Hustle Towers, Automotive District, shopping and entertainment areas.
+- A proposal that each neighborhood contains 5×5 blocks (25 blocks), has a boundary avenue after five blocks, and supports a two-primary-color plus accent scheme was an assistant proposal, not confirmed creator canon. Do not implement those dimensions without approval.
+
 ## Map-model reconciliation — do not silently collapse
 Two creator-approved map descriptions are present at different points in the project history:
 - 2026-11-19: 7×7 map, 49 boxes = 6 central districts + 43 neighborhood boxes.
