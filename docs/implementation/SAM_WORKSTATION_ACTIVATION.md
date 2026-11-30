@@ -75,6 +75,11 @@ The local process must remain running for the unattended session. Closing the te
 
 The repository currently has no .uproject. The first unattended sessions can build portable text-based data models, schemas, validators and tests. They cannot compile Unreal C++, create binary .uasset meshes/materials/animations, or prove a playable city until Unreal Engine, the C++ toolchain, and the source-controlled Unreal project are installed and configured.
 
-## 7. Conversation start limitation
+## 7. Start from this conversation
 
-The current GitHub connection available to ChatGPT can read and write repository files but does not expose the GitHub Actions workflow_dispatch operation. Therefore ChatGPT cannot yet start this local runner directly from a chat message. The GitHub Actions button or local CLI is the supported start route until a separately authenticated, secure start bridge is implemented. Never put a GitHub token in chat, a task prompt, or a committed file.
+The GitHub workflow can be started in two ways:
+
+- **From this ChatGPT conversation:** when the creator says to start SAM, ChatGPT creates an owner-authored GitHub issue titled with the session length, such as `[SAM START 4H] Hustle City build`. The issue body contains the assignment. The owner-only issue event starts the workflow.
+- **Manually:** open **Actions → Hustle City Super Agent → Run workflow**.
+
+Both methods require the self-hosted runner to be online. The issue trigger is restricted to issues authored by the repository owner; ordinary issue creation cannot start the runner.
