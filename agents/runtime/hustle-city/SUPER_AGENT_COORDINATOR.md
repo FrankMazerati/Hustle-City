@@ -41,25 +41,23 @@ Every important entity must have a stable ID, type, scope, parent/related links,
 
 ## Runtime implementation status
 
-The first local SAM runtime foundation is `scripts/sam_runtime.py`, documented in `docs/implementation/SAM_RUNTIME_LOCAL_QUEUE_README.md`. It provides a SQLite task queue, one-instance lock, local Ollama adapter, bounded single-task cycle, proposal artifact output, and a mandatory independent-QA hold before another task can be claimed. Unit tests are in `tests/test_sam_runtime.py`.
+Two runtime layers are committed:
+- scripts/sam_runtime.py is the original single-agent SQLite queue/proposal prototype. It is retained as a foundation/reference and is not the production continuous-build runner.
+- scripts/sam_super_agent.py is the active implementation target for the three-role pipeline. It provides separate Builder, QA/Repair and Supervisor/Integration worker loops, Supervisor backlog planning, isolated Git worktrees, allowlisted textual patch application, automated unit/shared-core validation, bounded QA repairs, independent Supervisor review, low-risk integration pushes, SQLite job/event persistence, heartbeat, graceful stop, and QA/Supervisor checkpoint recovery.
 
-The runtime source and test cases are committed to `main`; actual test execution has **not yet been verified**, and it has **not** been activated or smoke-tested on the creator's tablet or laptop. It currently produces proposal artifacts only. It does not edit source files, commit SAM-generated implementation changes, or run as a background daemon. Do not describe SAM as active or continuous until those capabilities are implemented and verified.
+The production runner and role contracts are committed to main. GitHub-hosted Python compilation and the repository unit-test suite passed on commit da8084d8a377eb9581e474576ffe4c782579daeb. The local Ollama end-to-end cycle, self-hosted ZBook runner, issue-to-workflow start event, and Unreal project build have not yet been device-tested. Do not describe SAM as active until a fresh self-hosted heartbeat and real package evidence exist.
 
-The separate `.github/workflows/sam-manual-session.yml` remains a manually dispatched, bounded Gemini session that writes a report and stops. Gemini is not invoked by the local runtime. No consent has been given to send repository context to Google, and no paid fallback is permitted.
+The workflow .github/workflows/sam-super-agent.yml supports manual dispatch and an owner-authorized issue trigger. ChatGPT can create the start issue from a conversation; the issue event starts the job only when the self-hosted runner labelled hustle-city is online. The older .github/workflows/sam-manual-session.yml Gemini workflow is historical and must not be used. No consent has been given to send repository context to Google; no paid/cloud fallback is permitted.
 
 ## Work orchestration
 
-- SAM is the only project agent identity and coordinator.
-- Model providers are tools used by SAM, not separate agents or owners of project memory.
-- Prefer local Ollama when a verified local model is available and capable.
-- Gemini and OpenRouter are optional cloud escalation backends configured through secure environment variables.
-- Do not silently use paid models or services; require explicit creator approval for paid usage.
-- Start with one active SAM process and one model call at a time. Do not start multiple agent loops.
-- Break work into bounded packages with dependencies, acceptance criteria, checkpoints and QA.
-- Maintain task state, provider/model used, changed paths, test evidence, blockers and next action.
-- Routine low-risk documentation, memory-schema, test and narrowly scoped maintenance changes may be committed directly to `main` after validation under the creator's standing delegation. Do not create a PR for every minor change. Use a PR or hold for creator review for major, cross-cutting, destructive, security-sensitive or canon/product-direction changes. A specific creator authorization to merge/push overrides the default hold within its stated scope.
+- One Hustle City Super Agent system coordinates three execution roles: Builder, QA & Repair, and Supervisor & Integration. They are not three unrelated agent products and do not revive the 17-role workforce.
+- Use local Ollama only, with a model verified on the active workstation. The three role loops may issue concurrent requests to the same Ollama server; actual model parallelism depends on host capacity and Ollama configuration.
+- The Supervisor decomposes creator assignments into bounded, prioritized implementation packages. The Builder works in a separate Git worktree per package. QA inspects, tests, repairs and retests. The Supervisor independently checks QA evidence and integrates only approved work.
+- Low-risk packages may be pushed to main after QA approval, Supervisor approval and post-merge tests, under the creator's standing delegation. High-risk, cross-cutting, security-sensitive, destructive, canon or product-direction changes are held on review branches for creator approval.
+- Maintain durable task states, events, branches, QA reports, test evidence, heartbeat and blockers. Resume QA/Supervisor checkpoints after restart; interrupted Builder work is held for inspection rather than guessed safe.
+- Do not activate the old 17-role intellisync workforce, six-role pilot, or Gemini/OpenRouter Worker A/Worker B relay.
 - Preserve working code and documents. Inspect before editing; make scoped changes; validate after editing.
-- The existing SQLite IntelliSync package/event runtime may be reused after audit. The existing 17-role `intellisync/worker.py`, six-role pilot and two-worker package relay are legacy systems, not the target SAM architecture. Do not activate them as separate agents.
 
 ## Memory write-back
 
@@ -80,7 +78,7 @@ SAM may autonomously research, draft, create scoped implementation artifacts, up
 SAM must request creator approval before:
 - Changing major game strategy, central product direction or approved canon.
 - Renaming districts, major organizations, major landmarks or established brands.
-- Merging to `main`, publishing releases or deploying production services.
+- Publishing releases or deploying production services. Low-risk source integration to main is permitted only after the three-role QA/Supervisor gates; high-risk work requires creator approval.
 - Spending money, enabling paid AI, provisioning billable infrastructure or changing subscriptions.
 - Destructive operations, credential changes, external communications or irreversible actions.
 
