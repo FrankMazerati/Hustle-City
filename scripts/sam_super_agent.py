@@ -148,11 +148,18 @@ def apply_patch(folder, patch, allowed_paths=None):
     return paths
 
 def run_tests(folder):
-    # Run portable repository tests. No test files means no QA pass.
+    # Run portable repository tests and the shared-core validator when present.
     tests=list((folder/"tests").glob("test_*.py")) if (folder/"tests").exists() else []
     if not tests: return {"passed":False,"exit_code":-1,"output":"No tests/test_*.py files found; QA cannot pass."}
-    p=subprocess.run([sys.executable,"-m","unittest","discover","-s","tests","-v"],cwd=folder,text=True,capture_output=True,timeout=MAX_TASK_SECONDS)
-    return {"passed":p.returncode==0,"exit_code":p.returncode,"output":(p.stdout+"\n"+p.stderr)[-12000:]}
+    commands=[[sys.executable,"-m","unittest","discover","-s","tests","-v"]]
+    if (folder/"tools/shared_core/validate.py").is_file() and (folder/"SHARED_CORE/examples").is_dir():
+        commands.append([sys.executable,"tools/shared_core/validate.py","SHARED_CORE/examples"])
+    logs=[]; codes=[]
+    for command in commands:
+        p=subprocess.run(command,cwd=folder,text=True,capture_output=True,timeout=MAX_TASK_SECONDS)
+        codes.append(p.returncode); logs.append("$ "+" ".join(command)+"\n"+p.stdout+"\n"+p.stderr)
+        if p.returncode: break
+    return {"passed":all(code==0 for code in codes),"exit_code":next((x for x in codes if x),0),"output":"\n".join(logs)[-14000:]}
 
 def build(job, context):
     branch,folder=worktree(job["id"])
