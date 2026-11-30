@@ -15,6 +15,7 @@ Hustle City is a cinematic, realistic 3D social-world/city-life game built prima
 - [SAM three-agent autonomous pipeline](docs/implementation/SAM_THREE_AGENT_AUTONOMOUS_PIPELINE.md)
 - [SAM Super Agent runner](scripts/sam_super_agent.py)
 - [Start SAM from GitHub Actions](.github/workflows/sam-super-agent.yml)
+- [Workstation activation guide](docs/implementation/SAM_WORKSTATION_ACTIVATION.md)
 - [Builder Agent](agents/runtime/hustle-city/BUILDER_AGENT.md) · [QA & Repair Agent](agents/runtime/hustle-city/QA_REPAIR_AGENT.md) · [Supervisor & Integration Agent](agents/runtime/hustle-city/SUPERVISOR_INTEGRATION_AGENT.md)
 - [Database foundation and deployment status](database/README.md)
 - [Core data model](database/DATA_MODEL.md)
