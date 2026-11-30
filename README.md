@@ -10,7 +10,7 @@ Hustle City is a cinematic, realistic 3D social-world/city-life game built prima
 - [World foundation workplan](planning/WORLD_FOUNDATION_WORKPLAN.md)
 - [Portable engine architecture](architecture/PORTABILITY_CONTRACT.md)
 - [Decision log and unresolved items](docs/DECISION_LOG.md)
-- [AI master context — required shared briefing for every model/agent](AI/KNOWLEDGE/HUSTLE_CITY_MASTER_CONTEXT.md)
+- [AI master context — required shared briefing for every model/agent](AI/KNOWLEDGE/HUSTLE_CITY_MASTER_CONTEXT.md)\n- [SAM Knowledge Agent system design](AI/KNOWLEDGE/KNOWLEDGE_AGENT_SYSTEM.md)\n- [SAM Knowledge Agent role contract](agents/runtime/hustle-city/KNOWLEDGE_AGENT.md)\n- [Historical conversation source register](AI/KNOWLEDGE/HISTORICAL_CONVERSATION_REGISTER.json)\n- [Initial recovered knowledge seed](AI/KNOWLEDGE/KNOWLEDGE_SEED.md)\n- [SAM Knowledge Agent executable service](scripts/sam_knowledge_agent.py)
 - [SAM local runtime foundation](docs/implementation/SAM_RUNTIME_LOCAL_QUEUE_README.md)
 - [SAM three-agent autonomous pipeline](docs/implementation/SAM_THREE_AGENT_AUTONOMOUS_PIPELINE.md)
 - [SAM Super Agent runner](scripts/sam_super_agent.py)
