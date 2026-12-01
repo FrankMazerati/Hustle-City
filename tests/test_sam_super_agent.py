@@ -103,5 +103,21 @@ class SamSafetyGateTests(unittest.TestCase):
         self.assertEqual(errors, [])
         self.assertEqual(maximum, 1)
 
+
+class SamKnowledgeContextTests(unittest.TestCase):
+    def test_task_context_uses_local_knowledge_index(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            knowledge_dir = root / "AI" / "KNOWLEDGE"
+            knowledge_dir.mkdir(parents=True)
+            (knowledge_dir / "HUSTLE_CITY_MASTER_CONTEXT.md").write_text("Approved Hustle City master context.", encoding="utf-8")
+            retrieval = {"query": "vehicle traffic", "results": [{"document": "world/transport.md", "title": "Transport", "snippets": ["HIM routes"]}]}
+            with patch.object(sam, "ROOT", root), patch("scripts.sam_knowledge_agent.index_docs") as index_docs, patch("scripts.sam_knowledge_agent.search", return_value=retrieval) as search:
+                context = sam.read_context("vehicle traffic")
+            index_docs.assert_called_once_with()
+            search.assert_called_once_with("vehicle traffic", limit=10, approved_only=True)
+            self.assertIn("Approved Hustle City master context.", context)
+            self.assertIn("HIM routes", context)
+
 if __name__ == "__main__":
     unittest.main()
