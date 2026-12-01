@@ -75,23 +75,28 @@ Large binary asset packages and packaged builds belong on the external SSD or an
 
 ## 6. Workforce and authority
 
-### Active design: Hustle City four-agent Super Agent
-The creator has directed the workforce to become one coordinated system with four roles:
-1. **Knowledge Agent:** owns project-wide knowledge retrieval, decision provenance, canon reconciliation, dependency analysis, and implementation-ready package specifications. It must account for the original Hustle City conversation history without requiring manual exports; it must never claim access to transcripts that have not been retrieved.
-2. **Builder Agent:** writes actual game source code and supporting text-based project files in isolated task worktrees.
-3. **Quality Assurance & Repair Agent:** independently inspects packages, runs tests, repairs scoped defects, and reruns checks.
-4. **Supervisor & Integration Agent:** coordinates readiness handshakes, assignments, pipeline, QA evidence, integration and pushes.
+### One central Hustle City Super Agent — SAM
+The approved production architecture is **one central Super Agent named SAM**, not a collection of independent agents and not a return to the retired 17-agent workforce.
 
-This is one coordinated four-agent system, not four unrelated products and not a return to the retired 17-agent workforce. The Knowledge Agent role contract, local knowledge service, historical conversation source register and initial knowledge seed are committed. The existing executable runner still has three worker loops; the fourth worker and persistent message-bus integration are not yet complete or active. The previous 17-role roster, six-role pilot, Worker A/Worker B Gemini/OpenRouter relay, and old 20/5/5 workforce instructions are historical references only and must not be activated as the current Hustle City operating model.
+SAM uses one authoritative project memory and one task queue. Knowledge retrieval, planning, building, testing/repair, and release review are internal stages or operating modes of the same SAM system. They are not separate autonomous project owners. A stage may use a specialized prompt, but all stages share the same project authority, task history, and memory.
 
-### External coordinator and creator authority
-ChatGPT is the external coordinator and can submit creator assignments through the owner-authorized GitHub start-issue bridge. The creator is the Visual Director / Game Architect and retains final authority over canon, major architecture, product direction, destructive changes, releases and deployments.
+- **Knowledge and planning:** retrieve approved project facts, identify conflicts and dependencies, and prepare bounded implementation tasks.
+- **Build:** implement scoped code/data changes in an isolated branch or worktree.
+- **QA and repair:** run automated checks, inspect evidence, and make bounded repairs.
+- **Release review:** inspect the complete change and publish a reviewable branch.
+- **Memory and reporting:** record source provenance, decisions, blockers, test evidence, and artifact links.
+
+### Creator authority
+The creator is the Visual Director / Game Architect and retains final authority over canon, major names, architecture and product direction, destructive changes, merges to `main`, releases, and deployments. SAM may prepare and test changes, but **must not merge or push changes to `main`**. Every source change is presented on a review branch for creator approval.
+
+ChatGPT is the external project coordinator and may prepare assignments and independently review outputs. It does not replace the creator's approval authority.
 
 ### Runtime and provider rules
-- Local Ollama is the default and only currently authorized model provider.
-- Do not call Gemini or OpenRouter, send project context to cloud providers, or use paid fallback without explicit creator authorization.
-- Agent roles are not considered active merely because prompts, code, GitHub workflows or model names exist. Require a fresh runtime heartbeat and real task evidence.
-- The role contracts and executable runner are documented in agents/runtime/hustle-city/ and scripts/sam_super_agent.py.
+- Local Ollama is the default and currently authorized model provider.
+- Run one model request at a time until workstation measurements justify and the creator approves greater concurrency.
+- Do not call Gemini, Claude, OpenRouter, or another cloud provider; do not send project context to cloud services; and do not use paid fallback without explicit creator authorization.
+- A model, prompt, workflow, or configured role is not proof of a running agent. Require a fresh heartbeat and successful task evidence.
+- The current executable implementation and operating instructions are documented in `scripts/sam_super_agent.py` and `docs/implementation/SAM_THREE_AGENT_AUTONOMOUS_PIPELINE.md`. Legacy role contracts are implementation-stage references, not separate agent identities.
 
 ## 7. Verified local Ollama inventory (2026-11-23)
 
@@ -116,20 +121,22 @@ The external SSD was confirmed mounted at:
 
 The model directory reported 8.8 GB and the SSD reported 869 GB available at the time of the check. The six displayed model sizes total approximately 7.9 GB; directory size can differ because of shared layers, metadata and filesystem allocation.
 
-## 8. Production workflow — active three-role pipeline
+## 8. SAM production workflow
 
-The active production sequence is Builder → QA & Repair → Supervisor & Integration:
-- The Supervisor decomposes a creator's major assignment into small, prioritized implementation packages.
-- The Builder claims packages and writes actual game code in separate Git worktrees. It can start another independent package while earlier packages are in QA or integration.
-- QA checks each package, runs the portable test suite and shared-core validator, repairs scoped defects, and reruns all relevant checks. QA does not pass a package with missing or failing test evidence.
-- The Supervisor independently reviews the patch and QA report. Low-risk work is merged to main only after post-merge integration tests pass. High-risk or held work is pushed to a review branch and awaits creator review.
-- Every package, status transition, repair and integration result is recorded in the local SQLite pipeline database and logs. GitHub commits and branches provide the visible source history.
-- Each task has a bounded execution window; an unattended session can run for up to six hours. Use the status and graceful-stop commands in the three-agent pipeline specification.
+The single SAM process follows a staged, serialized workflow:
 
-The local runner is scripts/sam_super_agent.py. The GitHub Actions entry point is .github/workflows/sam-super-agent.yml; the owner-authorized issue trigger allows ChatGPT to start a session from a conversation when the self-hosted ZBook runner is online.
+1. Read the master context and retrieve relevant source documents.
+2. Decompose the creator's assignment into small, independently testable packages.
+3. Build each package in an isolated Git worktree and branch.
+4. Run the repository test suite and applicable validators.
+5. Repair only scoped defects, then rerun checks.
+6. Perform an independent release-review pass using the same SAM identity and shared memory.
+7. Push the completed branch for creator review. Never merge or push to `main` automatically.
+8. Record the task status, branch, changed files, test evidence, model/provider, blockers, and final creator decision.
 
-Do not use the historical 17-agent coordination registry, old package relay, or shared-main editing instructions as the active pipeline. Do not claim unattended work is active until the self-hosted runner, local Ollama model and end-to-end package flow are verified.
+The local runner is `scripts/sam_super_agent.py`; the GitHub Actions entry point is `.github/workflows/sam-super-agent.yml`. The hosted workflow requires a registered self-hosted workstation runner labelled `hustle-city`, a reachable local Ollama service, and a configured `SAM_OLLAMA_MODEL`.
 
+Internal stages may coordinate through durable task states, but model requests are serialized to one at a time. The runner is task-driven and bounded; do not claim continuous operation until the self-hosted runner, model, heartbeat, and end-to-end build/review workflow have been verified.
 
 ## 9. Current project status and honesty requirements
 
