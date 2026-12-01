@@ -104,10 +104,23 @@ def recover_interrupted():
 def clear_stop_request():
     STOP.unlink(missing_ok=True)
 
-def read_context():
+def read_context(query=""):
     p=ROOT/"AI/KNOWLEDGE/HUSTLE_CITY_MASTER_CONTEXT.md"
     if not p.exists(): raise PipelineError("Master project context is missing.")
-    return p.read_text(encoding="utf-8")[:55000]
+    master=p.read_text(encoding="utf-8")[:55000]
+    # Refresh the local index and retrieve task-relevant approved knowledge.
+    # The knowledge service is an internal SAM subsystem, not another agent.
+    try:
+        from scripts import sam_knowledge_agent as knowledge
+        knowledge.index_docs()
+        retrieved=knowledge.search(
+            query or "Hustle City core architecture and implementation",
+            limit=10,
+            approved_only=True
+        )
+    except Exception as exc:
+        raise PipelineError(f"SAM knowledge retrieval failed: {type(exc).__name__}") from None
+    return master + "\\n\\nTASK-RELEVANT PROJECT KNOWLEDGE\\n" + json.dumps(retrieved,ensure_ascii=False)[:16000]
 
 def validate_patch(patch):
     if not isinstance(patch,str) or not patch.strip() or len(patch)>180000:
@@ -300,7 +313,7 @@ def start(hours, task, title):
     stop_event=threading.Event()
     try:
         recover_interrupted()
-        context=read_context()
+        context=read_context(task or "Hustle City development assignment")
         if task:
             (STATE/"active_goal.json").write_text(json.dumps({"title":title,"task":task,"started":utc()},indent=2),encoding="utf-8")
         goal_file=STATE/"active_goal.json"
