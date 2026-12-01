@@ -1,55 +1,42 @@
 # Hustle City runtime — SAM single-agent direction
 
-**Current target:** one persistent Hustle City Super Agent named **SAM**. This directory contains historical pilot and relay material; it is not evidence that SAM is running.
+**Current target:** one Hustle City Super Agent named **SAM**, with one authoritative memory and one durable task queue. Knowledge, planning, building, QA/repair and release review are internal stages—not separate autonomous agents.
 
 ## Authoritative documents
 
 - [SAM single-agent runtime and memory specification](../../../docs/implementation/SAM_SINGLE_AGENT_RUNTIME_AND_MEMORY_SPEC.md)
-- [SAM master coordinator instructions](SUPER_AGENT_COORDINATOR.md)
+- [SAM staged development pipeline](../../../docs/implementation/SAM_THREE_AGENT_AUTONOMOUS_PIPELINE.md)
+- [SAM knowledge subsystem](../../../AI/KNOWLEDGE/KNOWLEDGE_AGENT_SYSTEM.md)
 - [Hustle City master context](../../../AI/KNOWLEDGE/HUSTLE_CITY_MASTER_CONTEXT.md)
 
-## Current status
+## Current implementation
 
-- A **manual, one-task SAM hosted runner** is implemented at `.github/workflows/sam-manual-session.yml`. It runs one Gemini Flash-Lite session on a GitHub-hosted runner, reads selected project context, writes a session report, and stops.
-- The runner is read-only against game source files. It does not yet edit code, autonomously operate a queue, or run continuously.
-- It requires the `GEMINI_API_KEY` repository secret and an explicit confirmation that the Google AI Studio project is using the Free tier. It has no OpenRouter or paid-provider fallback.
-- The first real run must be manually started from the repository's Actions tab after this workflow reaches `main`. A successful workflow run, not the presence of these files, is proof that this first hosted session worked.
+- `scripts/sam_super_agent.py` is the local-first staged development runner. It plans bounded tasks, builds text-source patches in isolated worktrees, runs tests, supports scoped repair, and publishes completed branches for creator review.
+- `scripts/sam_knowledge_agent.py` is SAM's local SQLite knowledge subsystem. The runner refreshes its document index and retrieves task-relevant approved context before planning/building.
+- Ollama is the currently authorized model provider. Model calls are serialized to one request at a time.
+- The runner must not merge or push to `main`. All completed work remains on a review branch until the creator approves integration.
+- The GitHub Actions workflow `.github/workflows/sam-super-agent.yml` requires a registered self-hosted runner labelled `hustle-city`, a reachable local Ollama service, and `SAM_OLLAMA_MODEL`.
+- The one-task Gemini workflow `.github/workflows/sam-manual-session.yml` is a separate historical/manual prototype. Do not treat it as the active production runner or use it without explicit creator authorization for cloud processing.
+- No unattended SAM process is currently verified as running. A successful GitHub-hosted unit-test run validates code, not the creator's local Ollama runtime or self-hosted runner.
 
-- The single-SAM direction is approved.
-- The SAM memory/runtime architecture is specified.
-- The SQLite-backed IntelliSync package/event runtime and older Ollama worker code exist, but require audit and refactoring before they can serve as SAM's runtime.
-- The old 17-role workforce, six-role pilot, and Gemini Worker A / OpenRouter Worker B relay are legacy designs. Do not activate them as the Hustle City production architecture.
-- No autonomous SAM process is currently verified as running.
+## Provider and data rules
 
-## Provider credentials
+- Do not send Hustle City project context to Gemini, Claude, OpenRouter or another cloud provider without explicit creator authorization.
+- Do not use paid services or paid fallback without explicit creator approval.
+- Keep API keys, credentials, tokens and private player data out of Git, prompts, logs and generated memory.
+- Never infer that a model is installed or active from an old device inventory. Verify the actual target workstation.
 
-GitHub Actions workflows can receive repository secrets only when a workflow explicitly maps them into environment variables. The local laptop runtime will need its own secure environment configuration. Keep `GEMINI_API_KEY` and `OPENROUTER_API_KEY` out of Git, prompts, logs, generated memory, and chat messages. Never print or commit secret values.
+## Legacy material
 
-Gemini and OpenRouter are optional provider backends for the single SAM process—not separate agents. Local Ollama remains the preferred default when the target device has a verified capable model. Paid usage requires explicit creator approval.
+The 17-role workforce, six-role pilot, Worker A/Worker B relay and older role prompts are historical references only. Do not activate them as separate autonomous workers. Existing Builder, QA and Supervisor prompt files may be used as internal stage instructions under SAM's single authority.
 
-## Legacy workflows
+## Activation prerequisites
 
-The following workflow files and package instructions are historical prototypes and must not be dispatched as a substitute for SAM:
+1. Confirm the actual development workstation and install Python, Git and Ollama.
+2. Verify one suitable local coding model with `ollama list` and a real `ollama run` smoke test.
+3. Configure `SAM_OLLAMA_MODEL` and `OLLAMA_HOST` securely.
+4. Register and verify the self-hosted GitHub runner with the `hustle-city` label.
+5. Run a harmless end-to-end sample task and confirm a review branch, test evidence, heartbeat, stop/status behavior and no main-branch write.
+6. Install Unreal Engine and its matching C++ toolchain before attempting Unreal compilation or binary asset production.
 
-- `.github/workflows/hustle-city-agent-pilot.yml`
-- `.github/workflows/hustle-city-package-relay.yml`
-- `PACKAGE_PIPELINE_README.md`
-- `WORKER_A_GEMINI.md`
-- `WORKER_B_OPENROUTER.md`
-
-They should be reviewed and disabled or archived during the runtime consolidation phase. Do not assume their presence means credentials are configured, provider calls succeed, or autonomous execution is active.
-
-## Start SAM from a tablet
-
-1. Open the repository on GitHub and select **Actions**.
-2. Choose **SAM — manual single-agent session**.
-3. Select **Run workflow**.
-4. Enter one focused task.
-5. Confirm the Gemini project is on the Free tier. If you cannot confirm this, cancel the run.
-6. Start the workflow and open its run to see the result. The workflow saves a session report to the repository when the token is allowed to push; it also uploads a downloadable artifact.
-
-The free-tier Gemini Developer API terms currently state that submitted content may be used to improve Google's products. Do not include secrets, passwords, private user data or confidential material in a task. See Google's current [Gemini API pricing and data-use terms](https://ai.google.dev/gemini-api/docs/pricing).
-
-## Activation rule
-
-SAM must remain in manual/task-driven development mode until the runtime, memory read/write paths, provider adapters, single-instance lock, checkpoints, stop/status controls, tests, secret redaction, and target-laptop smoke test pass. Continuous autonomous operation requires a separate explicit creator approval.
+Until these checks pass, describe SAM as implemented in code but not activated on the production workstation.
