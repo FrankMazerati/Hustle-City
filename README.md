@@ -55,7 +55,7 @@ Hustle City is a cinematic, realistic 3D social-world/city-life game built prima
 ## Operating principles
 1. Preserve creator-approved decisions; label ideas as proposed until approved.
 2. Do not silently invent unresolved names, rules, dimensions, licensing or implementation status.
-3. Agents work as one coordinated network through shared contracts and targeted reviews.
+3. SAM is one Super Agent with internal knowledge, build, QA/repair and release-review stages; no separate autonomous agent workforce is active.
 4. A generated image is a concept reference, not automatically a production-ready 3D asset.
 5. Never commit API keys, credentials, private player data or secrets.
 6. Do not claim a feature, workflow, build or agent is running unless it has actually been activated and verified.
@@ -64,7 +64,7 @@ Hustle City is a cinematic, realistic 3D social-world/city-life game built prima
 Unreal Engine 5 is the primary production engine. Unity 6 is the secondary compatibility/migration target. Godot is retired as an active target; existing work/history is preserved pending review. The flagship fictional world blends Chicago-inspired urban character with Florida-inspired tropical/coastal atmosphere while retaining original Hustle City geography, landmarks and identity. Reusable environment profiles must support other distinct U.S. scenery types.
 
 ## Current status
-The three-role SAM runner is now committed: Builder, QA & Repair, and Supervisor & Integration run as separate worker loops using isolated Git worktrees. The Supervisor plans task batches; QA tests and can repair packages; the Supervisor independently reviews QA evidence, pushes review branches for held/high-risk work, and re-tests low-risk integrations before pushing them to `main`. The runner has SQLite job/event persistence, heartbeat, graceful stop, and QA/Supervisor checkpoint recovery. It is **implemented but not yet device-tested or activated**.
+The SAM staged runner is committed. Knowledge/planning, building, QA/repair and release review are internal stages of one Super Agent identity. The safety-hardened runner serializes model requests and keeps completed work on review branches; creator approval is required before any integration into `main`. The runner has SQLite job/event persistence, heartbeat, graceful stop, and QA/Supervisor checkpoint recovery. It is **implemented but not yet device-tested or activated**.
 
 A local CLI and a manual GitHub Actions workflow are committed. The GitHub workflow requires a registered self-hosted workstation runner labelled `hustle-city`, a reachable local Ollama service, a configured `SAM_OLLAMA_MODEL`, and GitHub write access. The three-worker runner has a local CLI, a manual GitHub Actions start button, and an owner-authorized issue trigger that ChatGPT can use to start the workflow from a conversation. The issue trigger is committed but has not yet been end-to-end tested; it requires the ZBook to be registered as an online self-hosted runner labelled `hustle-city`, a reachable local Ollama service, and a configured `SAM_OLLAMA_MODEL`. The current GitHub connection can create owner-authored issues, which is the chat-to-start bridge. The runner must be online for that issue event to start actual work.
 
