@@ -265,3 +265,7 @@ No production NPC or transit records were seeded by this change. An empty databa
 
 ## Wardrobes, personal belongings and household life
 See AI/KNOWLEDGE/NPC_WARDROBE_HOUSEHOLD_LIFE_FRAMEWORK.md for clothing catalog/asset sourcing, outfit changes, laundry, closet storage, household appliances and stock, food/refrigerator, hygiene, replenishment and household coordination. Reuse existing inventory, shopping, household, needs and schedule foundations. The current NPC inventory is NPC-owned; shared household stock/appliances need a deliberate owner model. A roughly one-month wardrobe rotation is a flexible target adjusted for income, life stage, work, style, storage and laundry access. No wardrobe or household life runtime is claimed implemented.
+
+
+## Luxury and street-style presentation
+The NPC wardrobe and household framework in `AI/KNOWLEDGE/NPC_WARDROBE_HOUSEHOLD_LIFE_FRAMEWORK.md` includes luxury tailoring, luxury streetwear, jewelry-forward looks, nightlife/glamour, independent hustler styles, everyday/budget wardrobes and housing-insecure survival wardrobes. Style, economic circumstance and personality are independent dimensions. Jewelry is an owned inventory asset with authenticity, condition, storage and provenance; grooming and fragrance reflect personal preference and resources. Adult street-economy roles have individual schedules, boundaries, relationships and goals, not fixed stereotypes. Aspirational background NPCs include luxury shoppers, airport travelers, hotel guests, vacationers and event attendees.
