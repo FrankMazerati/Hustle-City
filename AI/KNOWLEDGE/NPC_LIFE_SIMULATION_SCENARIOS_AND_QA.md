@@ -1,0 +1,50 @@
+# Hustle City NPC Life Simulation — Scenario & QA Matrix
+**Document ID:** HC-NPC-LIFE-QA-001  
+**Status:** Test scenarios/specification; runtime automation not yet implemented.
+
+## Acceptance principles
+- No NPC appears at an arbitrary destination without a valid schedule, route, or recorded exception.
+- Every visible action is consistent with the NPC's profile, age/permissions, current activity, inventory and location.
+- A simulated time/ETA is never labeled as a real operator feed.
+- Significant events create memory candidates with witness/source/confidence context; only the memory policy decides what is retained.
+- Distant simulation may be summarized, but the NPC's identity, schedule, relationships and memories remain continuous.
+
+## Scenario matrix
+
+| ID | Scenario | Expected behavior | Required records / assertions |
+|---|---|---|---|
+| LIFE-001 | Adult weekday commute | Wake, prepare, leave home, commute, arrive at work, take breaks, finish shift, return or continue to a planned activity | Schedule entries, employment assignment, mobility profile, route plan, activity state; no overlapping fixed commitments |
+| LIFE-002 | Rotating shift worker | Overnight shift crosses midnight; day-off pattern differs from standard weekday schedule | Effective schedule template, shift dates, correct local timezone, no false day-off collision |
+| LIFE-003 | Child school day | Home → guardian/school transport → school → supervised after-school program/club → home | Education enrollment, guardian link, supervision requirement, valid transport legs and arrival confirmations |
+| LIFE-004 | Teen after-school plan | School → club/sport/music/community activity → home; permissions determine independent travel | School enrollment, schedule, age/permission metadata, group membership, route validation |
+| LIFE-005 | Bus delay | NPC checks next departure, sees delay with source and update time, waits or chooses another stop/mode | Transit stop times, active service alert, route plan, source label, schedule exception if late |
+| LIFE-006 | Missed bus | NPC can wait for next bus, walk to a nearby stop, transfer to HIM Rail, or request a cab | New route plan replaces/revises prior plan; old trip marked cancelled/failed with reason |
+| LIFE-007 | HIM Rail transfer | NPC walks to station, boards correct direction, exits at correct stop and completes any transfer | Separate route legs and ordered stops; transfer buffer; no teleporting |
+| LIFE-008 | Street-running train crossing | Train approaches, gates lower, road traffic stops, train passes, gates clear, traffic resumes | Rail crossing event state progression; vehicles/pedestrians obey safe crossing rules |
+| LIFE-009 | Crossing causes missed connection | Crossing delay affects ETA; NPC may call work, wait or select a legal alternate route | Crossing timestamps, route delay, call/interactions, exception and memory candidate |
+| LIFE-010 | Cab alternative | NPC requests pickup, gets matched or receives no-driver result, boards only after pickup, pays and arrives | Ride request status progression, vehicle assignment, fare, route and arrival state |
+| LIFE-011 | Personality habit | Coffee-preferring NPC may schedule/choose a coffee stop when time and budget permit | Preference profile, needs, schedule flexibility, inventory/transaction if purchased |
+| LIFE-012 | Clumsy/absent-minded quirk | Occasional spill, dropped item or forgotten errand; behavior is probabilistic and not constant | Personality tendencies, event outcome, inventory state, memory candidate; no deterministic stereotype |
+| LIFE-013 | Shopping and bags | Browse, buy, carry bag(s), occupy hands, set bags down or load vehicle, return home | Shopping transaction/items, inventory carry state, container/bag, hand-slot constraints |
+| LIFE-014 | Phone call while walking | Call connects, dialogue occurs, call ends; phone use reconciles with movement | Phone session, chat thread/turns, route/activity compatibility |
+| LIFE-015 | Driving safety | No handheld phone animation while driving; NPC pulls over or uses safe hands-free interaction | Mobility/activity state and interaction context |
+| LIFE-016 | Coworker conversation | Coworkers discuss shared workplace context, plans or disagreement based on relationship and knowledge | Coworker group, directed relationship, chat participants/turns, relevant memory candidates |
+| LIFE-017 | Friend circle invitation | Friend invites NPC; response depends on schedule, mood, familiarity and preferences | Social interaction, relationship values, schedule conflict handling |
+| LIFE-018 | Memory source integrity | NPC remembers only witnessed/heard/inferred facts and retains source/confidence | Memory candidate references event/thread/source; no omniscient memory |
+| LIFE-019 | Stale transit feed | Stale observation is flagged; system uses timetable or simulation fallback and labels it | observed_at freshness, source type, fallback source, no false real-time label |
+| LIFE-020 | Simulation tier change | NPC moves from background to nearby full simulation without losing current location, route, conversation or inventory | Tier transition preserves authoritative state and pending work |
+| LIFE-021 | Road closure | Route planner avoids blocked segment and recalculates ETA; if no route, NPC waits safely or changes mode | Road incident window, affected route, reroute or recovery exception |
+| LIFE-022 | Store closed | NPC does not enter; selects another open destination or returns to plan | Business operating hours, schedule exception, alternate route |
+| LIFE-023 | Days off | Worker is not sent to work on a non-work day unless overtime/exception exists | Employment work_days, schedule template, exception if called in |
+| LIFE-024 | Shared household | Family members may have different work/school routines but shared home and coordinated trips | Household membership, guardian/dependent relations, separate schedules |
+| LIFE-025 | Social memory disagreement | Two NPCs retain different interpretations of the same conversation, each bounded by what they heard and believed | Per-speaker memory candidates and confidence; no forced identical memory |
+
+## Test execution phases
+1. **Schema tests:** foreign keys, uniqueness, RLS, valid state transitions and date/time constraints.
+2. **Deterministic simulation tests:** fixed clock, fixed route timetable, reproducible personality seeds and known disruptions.
+3. **Integration tests:** schedule resolver, route planner, transit departure query, cab dispatch, activity state and memory ingestion.
+4. **Unreal behavior tests:** locomotion, waiting, boarding, alighting, crossing safety, bag attachment, phone animation and conversational turn-taking.
+5. **Load tests:** active nearby NPCs, scheduled city population, background residents, memory queue growth and database query cost.
+
+## Not yet claimed as complete
+The database schema and query helpers exist. This matrix is not proof that the schedule resolver, transit dispatch, dialogue generation, memory candidate processor, route planner or Unreal animations are implemented. Each scenario becomes an automated test as its corresponding runtime service is built.
