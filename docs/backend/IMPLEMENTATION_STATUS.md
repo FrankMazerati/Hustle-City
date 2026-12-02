@@ -23,7 +23,7 @@ Updated: 2026-12-02
 - Wallet, card, collection, mission, discovery, decision and player-specific story-access database functions are deployed.
 - Story-node access conditions support nested all/any/not, mission completion, discovery, decision choice, authored NPC trust thresholds, active world events and city unlocks; unknown rule types fail closed.
 - Source-backed NPC memory ingestion queue and scheduled worker are deployed.
-- A trusted-workstation bridge now connects the existing single local SAM/Ollama queue to server-side proposal jobs; it returns results only after independent local QA approval.
+- A trusted-workstation bridge now connects the existing single local SAM/Ollama queue to server-side proposal jobs; it returns results only after independent local QA approval. It can enqueue, pull and push approved proposals without exposing the service key to the game client.
 - Mission activation validates the six Card 1 options (two right, two middle, two wrong) and requires authored options for Cards 2–6.
 - Pack purchase rules cannot be enabled without an available pack and at least one enabled card; collection rules validate configured card counts and asset references.
 - Wallet idempotency keys are bound to the player, currency, transaction type and exact amount delta.
@@ -50,7 +50,7 @@ The cron worker was tested against an empty queue and returned zero processed jo
 3. Configure authored NPCs, evidence, knowledge claims, story arcs and mission/card options.
 4. Configure pack contents, prices, claim rules, consumption rules and ownership entitlements.
 5. Implement additional NPC runtime job handlers for event eligibility, relationship changes and authored story scheduling.
-6. Configure the trusted workstation's Supabase URL/service-role environment and local Ollama model, then run and verify the SAM bridge end-to-end. No LLM or paid API was added to Supabase.
+6. Configure the trusted workstation's Supabase URL/service-role environment and local Ollama model, then run and verify the SAM bridge end-to-end. Mocked bridge unit tests are committed; real workstation credentials and live queue round-trip remain untested. No LLM or paid API was added to Supabase.
 7. Compile the Unreal plugin in the selected UE5 installation, connect the game's Auth provider, and run packaged-device tests.
 8. Full concurrency, economy abuse, social privacy, moderation, recovery and load testing.
 
