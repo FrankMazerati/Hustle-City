@@ -13,14 +13,15 @@ Updated: 2026-12-02
 
 ## Verified deployment
 
-- 68 public application tables.
-- RLS enabled on 68/68 tables.
+- 69 public application tables.
+- RLS enabled on 69/69 tables.
 - No anon/authenticated INSERT or DELETE table grants.
 - Direct client writes are restricted to self-profile field updates; gameplay writes are server-authoritative.
 - Four wallet currencies are present: Hustle Money, Poker Chips, Wings and Diamonds.
 - Twelve approved Hustle City districts and the world/city/district scopes are seeded.
 - Private-schema conversation membership helper prevents recursive RLS membership checks.
 - Wallet, card, collection, mission, discovery, decision and player-specific story-access database functions are deployed.
+- Story-node access conditions support nested all/any/not, mission completion, discovery, decision choice, authored NPC trust thresholds, active world events and city unlocks; unknown rule types fail closed.
 - Source-backed NPC memory ingestion queue and scheduled worker are deployed.
 - Mission activation validates the six Card 1 options (two right, two middle, two wrong) and requires authored options for Cards 2–6.
 - Pack purchase rules cannot be enabled without an available pack and at least one enabled card; collection rules validate configured card counts and asset references.
