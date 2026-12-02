@@ -24,3 +24,10 @@ Unreal Engine 5 is the primary and authoritative runtime for Hustle City.
 3. Create the UE project and source-controlled module/plugin skeleton.
 4. Implement adapters for shared schemas.
 5. Build a representative Chicago-inspired vertical slice and profile it.
+
+
+## Supabase game backend adapter
+
+A source plugin scaffold now lives at `ENGINE/unreal/Plugins/HustleCityBackend/`. It provides `UHCGameApiSubsystem` for authenticated game bootstrap, wallet spending, card pack opening, collection claims, mission progression, player discoveries/decisions, and public NPC knowledge. The adapter accepts the player's access token from the game Auth flow and a public Supabase publishable key from project config. It must never contain a service-role key. See the plugin README and `docs/backend/HUSTLE_CITY_GAME_API.md` for setup and endpoint contracts.
+
+The plugin has not yet been compiled or packaged in Unreal Editor; it is a source integration scaffold pending the workstation/editor build and real authenticated session tests.
