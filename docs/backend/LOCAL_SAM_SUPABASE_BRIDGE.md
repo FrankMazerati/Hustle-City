@@ -26,6 +26,12 @@ Never commit these values, print them in logs, put them in an Unreal config ship
 
 ## Commands
 
+From the repository root, a trusted creator/agent can enqueue a proposal job, then pull it:
+
+```bash
+python scripts/sam_supabase_bridge.py enqueue --job-key "district-event-review-001" --job-type event_evaluation --payload-json '{"event_key":"authored_event_key"}'
+```
+
 From the repository root:
 
 ```bash
