@@ -114,3 +114,7 @@ The draft enables RLS on every application table and defines no permissive polic
 - npc_inventory_items requires an NPC owner and cannot represent shared household stock/appliances. Implementation must choose a generalized inventory-owner model or one household inventory instance structure; do not create per-category tables.
 - Wardrobe, outfit selection/change, laundry, closet/dresser/hamper storage, refrigerator/pantry stock, food spoilage, hygiene supplies, household chores and asset licensing are specified in AI/KNOWLEDGE/NPC_WARDROBE_HOUSEHOLD_LIFE_FRAMEWORK.md.
 - Status: planned/documented; no new tables or runtime have been deployed for this system.
+
+
+## Luxury presentation and street-economy inventory
+Luxury clothing, jewelry, watches, footwear, grooming products and luggage remain catalog definitions plus owned inventory instances. Chains, pendants, gold/platinum bracelets, diamond earrings, rings and watches need structured item attributes for material, authenticity, condition, value band, provenance and storage/wear state. Do not add one table per jewelry type. Economic circumstance, personal style and personality remain separate. Adult street-economy roles, housing insecurity, luxury shoppers and airport travelers are specified in the NPC wardrobe/household framework. Status: documented, not yet implemented.
