@@ -94,3 +94,34 @@ Dialogue generation, voice synthesis, lip-sync and Unreal facial/gesture integra
 | MOVE-007 | Taxi/friend ride | Present as a request candidate only | No invented driver, consent, fare or ETA |
 | MOVE-008 | No production seed data | Return no fabricated routes/departures; report missing network data | Empty data remains an honest no-service result |
 | MOVE-009 | Planner permissions | Ordinary client roles cannot execute planner | service_role execute=true; anon/authenticated execute=false |
+
+
+## Personal finance, business accounting and city economy QA
+
+**Status:** Scenario definitions only. These are framework tests, not gameplay tests.
+
+| ID | Scenario | Expected behavior | Required assertions |
+|---|---|---|---|
+| FIN-001 | Balanced ledger posting | A transfer debits one account and credits another in the same currency | Sum of posted entries per currency is zero; atomic commit |
+| FIN-002 | Idempotent retry | Retrying a completed purchase/payroll/deposit does not duplicate it | Unique idempotency key returns prior result |
+| FIN-003 | Insufficient funds | NPC cannot spend money reserved for bills or unavailable funds | Transaction rejected; no entries or ownership change |
+| FIN-004 | Checking to savings | NPC moves money between own accounts | Two balanced entries; savings goal and bill reserve preserved |
+| FIN-005 | Recurring household bills | Rent/utilities/phone become due on schedule | Due dates, payer, amount, status and payment reference correct |
+| FIN-006 | Budget-aware shopping | NPC considers budget, bills, needs and preferences before purchase | No direct balance mutation; ledger settlement matches shopping record |
+| FIN-007 | Payroll period | Business pays active employees for an approved period | Payroll items reconcile to gross/deductions/net and ledger settlement |
+| FIN-008 | Employee status | Day off, leave, suspended or ended employment is handled correctly | No unauthorized payroll; explicit overtime/adjustment rules |
+| FIN-009 | Business monthly close | Revenue and expenses reconcile to ledger activity | No duplicated sales or transfers counted as revenue |
+| FIN-010 | Cash pickup | Authorized worker collects business cash for deposit | Custody state records carrier, source, amount and destination |
+| FIN-011 | Cash handoff | Money is transferred between authorized custodians | Chain of custody and timestamps are preserved |
+| FIN-012 | Deposit confirmation | Cash is not credited to bank until receiving branch confirms | Deposit status and ledger post only at validated handoff |
+| FIN-013 | Currency exchange | NPC exchanges one supported currency for another | Explicit rate/fee; both currency ledgers balance independently |
+| FIN-014 | Branch unavailable | NPC reaches a closed or unavailable branch | No fabricated service; alternate branch/ATM/exchange or defer |
+| FIN-015 | NPC business offer | NPC evaluates a listed business and submits an offer | Funds, experience, liabilities, price and eligibility checked |
+| FIN-016 | Failed acquisition | Seller rejects or buyer lacks funds | Escrow released/never posted; ownership unchanged |
+| FIN-017 | Successful NPC acquisition | NPC completes due diligence and closes purchase | Atomic settlement; new owner recorded; previous owner history preserved |
+| FIN-018 | Business obligations | Purchase transfers only obligations explicitly included in contract | Lease, debt, staff and supplier obligations are not silently assumed |
+| FIN-019 | District attribution | Business sale, payroll and household spending are attributed to correct district | District reports reconcile without treating transfers as new output |
+| FIN-020 | City aggregate | Cross-district purchases and internal transfers are summarized correctly | No double counting; city totals reconcile to ledger |
+| FIN-021 | Financial privacy | NPC and business financial records remain private | Ordinary client roles denied; server-side authorization enforced |
+| FIN-022 | Correction/reversal | Erroneous posted payment is corrected through reversal | Original entry remains; reversal is traceable and balanced |
+
