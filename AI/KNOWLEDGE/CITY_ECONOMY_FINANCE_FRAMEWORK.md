@@ -22,12 +22,12 @@ The current schema already contains:
 
 Important limitations discovered:
 - Existing wallet accounts support only a player OR a crew, not NPCs, households, businesses, districts or financial institutions.
-- Existing wallet currency constraint currently lists HUSTLE_MONEY, DIAMONDS and POKER_CHIPS; it does not yet include WINGS.
+- The deployed wallet currency constraint supports HUSTLE_MONEY, POKER_CHIPS, WINGS and DIAMONDS.
 - Existing `business_ownership` requires a player owner, so autonomous NPC ownership is not supported.
 - There are no dedicated banking institutions/branches, personal checking/savings account types, bill schedules, budgets, payroll runs, acquisition contracts or cash-custody transfers.
 - Shopping transaction records do not yet constitute a complete accounting ledger for the buyer and seller.
 
-Do not replace or fork the existing wallet ledger. Prefer a backward-compatible extension after dependency and constraint review. Existing player and crew wallet behavior must remain valid.
+Do not replace or fork the existing wallet ledger. Prefer a backward-compatible extension after dependency and constraint review. Existing player and crew wallet behavior must remain valid. Deployed RLS policies currently allow authenticated users to read their own player wallet accounts/entries/transactions and business catalog records; do not assume deny-all policies on these tables. New NPC/business/district account access must remain server-authorized and must not broaden existing client visibility.
 
 ## 3. Currency and value rules
 
