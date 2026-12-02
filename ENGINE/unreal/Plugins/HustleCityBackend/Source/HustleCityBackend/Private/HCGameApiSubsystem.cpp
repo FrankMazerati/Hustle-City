@@ -132,5 +132,5 @@ void UHCGameApiSubsystem::RecordDecision(const FString& DecisionKey, const FStri
 
 void UHCGameApiSubsystem::GetNpcKnowledge(const FString& NpcId, FHCGameApiCallback Callback)
 {
-    Post(FString::Printf(TEXT("npcs/%s/knowledge"), *EscapeJson(NpcId)), TEXT("{}"), Callback);
+    Get(FString::Printf(TEXT("npcs/%s/knowledge"), *EscapeJson(NpcId)), Callback);
 }
