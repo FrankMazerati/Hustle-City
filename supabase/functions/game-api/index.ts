@@ -31,6 +31,31 @@ Deno.serve(async(req:Request)=>{
    if(districts.error||venues.error) return fail("Unable to load city catalog",500);
    return reply({profile:profile.data,characters:characters.data??[],wallets:(wallets.data??[]).map((w:any)=>({currency:w.currency_code,balance:(w.wallet_entries??[]).reduce((n:number,e:any)=>n+Number(e.amount_delta),0)})),world:{city:city.data,districts:districts.data??[],venues:venues.data??[]},contract_version:"1.0.0"});
   }
+  if(req.method==="GET"&&path==="discoveries/library"){
+   const {data,error}=await admin.from("player_discoveries").select("id,discovery_status,player_confidence,discovery_context,first_discovered_at,last_updated_at,knowledge_claims(claim_key,subject_type,subject_key,claim_text,claim_status,scope_id)").eq("player_id",player).order("first_discovered_at",{ascending:false});
+   if(error) return fail("Discovery library unavailable",500);
+   return reply({discoveries:data??[]});
+  }
+  if(req.method==="GET"&&path.startsWith("missions/")){
+   const missionKey=decodeURIComponent(path.slice("missions/".length));
+   if(!missionKey||missionKey.includes("/")) return fail("Mission key required");
+   const [mission,options]=await Promise.all([
+    admin.from("mission_definitions").select("mission_key,title,city_id,district_id,definition_payload").eq("mission_key",missionKey).eq("is_available",true).maybeSingle(),
+    admin.from("mission_card_options").select("card_number,option_key,option_payload").eq("mission_key",missionKey).eq("is_enabled",true).order("card_number")
+   ]);
+   if(mission.error||options.error||!mission.data) return fail("Mission content unavailable",404);
+   return reply({mission:mission.data,options:options.data??[],scoring:{right:100,middle:50,wrong:0},card_one_choices:2});
+  }
+  if(req.method==="GET"&&path.startsWith("npcs/")&&path.endsWith("/knowledge")){
+   const npcId=path.split("/")[1]; if(!npcId) return fail("NPC id required");
+   const [npc,memories,relationship]=await Promise.all([
+    admin.from("npc_profiles").select("id,npc_key,display_name,public_profile").eq("id",npcId).maybeSingle(),
+    admin.from("npc_memory_records").select("id,memory_type,memory_content,source_evidence_id,confidence,learned_at").eq("npc_id",npcId).eq("memory_visibility","public").order("learned_at",{ascending:false}).limit(30),
+    admin.from("npc_relationships").select("trust_score,respect_score,familiarity_score,relationship_status").eq("source_npc_id",npcId).eq("target_player_id",player).maybeSingle()
+   ]);
+   if(npc.error||memories.error||relationship.error||!npc.data) return fail("NPC context unavailable",404);
+   return reply({npc:npc.data,disclosed_memories:memories.data??[],relationship:relationship.data??null});
+  }
   if(req.method!=="POST") return fail("Method not allowed",405);
   const b=await req.json().catch(()=>null); if(!b||typeof b!=="object") return fail("JSON body required");
   if(path==="wallet/spend"){
@@ -69,16 +94,6 @@ Deno.serve(async(req:Request)=>{
    if(typeof b.decision_key!=="string"||typeof b.choice_key!=="string"||typeof b.idempotency_key!=="string") return fail("Invalid decision");
    const {data,error}=await admin.rpc("hustle_record_decision",{p_player:player,p_scope:b.scope_id??null,p_decision:b.decision_key,p_choice:b.choice_key,p_key:b.idempotency_key,p_context:b.context??{}});
    if(error) return fail("Decision could not be recorded",409); return reply(data);
-  }
-  if(path.startsWith("npcs/")&&path.endsWith("/knowledge")){
-   const npcId=path.split("/")[1]; if(!npcId) return fail("NPC id required");
-   const [npc,memories,relationship]=await Promise.all([
-    admin.from("npc_profiles").select("id,npc_key,display_name,public_profile").eq("id",npcId).maybeSingle(),
-    admin.from("npc_memory_records").select("id,memory_type,memory_content,source_evidence_id,confidence,learned_at").eq("npc_id",npcId).in("memory_visibility",["public","shareable"]).order("learned_at",{ascending:false}).limit(30),
-    admin.from("npc_relationships").select("trust_score,respect_score,familiarity_score,relationship_status").eq("source_npc_id",npcId).eq("target_player_id",player).maybeSingle()
-   ]);
-   if(npc.error||memories.error||relationship.error||!npc.data) return fail("NPC context unavailable",404);
-   return reply({npc:npc.data,disclosed_memories:memories.data??[],relationship:relationship.data??null});
   }
   return fail("Unknown game API route",404);
  }catch(_){return fail("Unexpected backend error",500);}
