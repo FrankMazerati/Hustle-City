@@ -121,6 +121,14 @@ class SupabaseBridge:
             accepted.append({"remote_job_id": remote_id, "local_task_id": local_id, "job_type": job_type})
         return accepted
 
+    def _finish_remote(self, remote_job_id: str, success: bool, result: dict, error: str | None):
+        response = self.rpc("hustle_finish_runtime_job", {
+            "p_job_id": remote_job_id, "p_success": success,
+            "p_result": result, "p_error": error,
+        })
+        if response is False:
+            raise BridgeError("Supabase no longer considers this remote job running; local sync status was left pending.")
+
     def push(self):
         with self.queue.connect() as con:
             links = [dict(r) for r in con.execute("""
@@ -150,16 +158,10 @@ class SupabaseBridge:
                     "artifact_path": relative,
                     "proposal_markdown": markdown,
                 }
-                self.rpc("hustle_finish_runtime_job", {
-                    "p_job_id": link["remote_job_id"], "p_success": True,
-                    "p_result": result, "p_error": None,
-                })
+                self._finish_remote(link["remote_job_id"], True, result, None)
                 sync_status = "submitted"
             elif status in ("failed", "blocked"):
-                self.rpc("hustle_finish_runtime_job", {
-                    "p_job_id": link["remote_job_id"], "p_success": False,
-                    "p_result": {}, "p_error": link.get("error") or f"Local SAM task ended {status}.",
-                })
+                self._finish_remote(link["remote_job_id"], False, {}, link.get("error") or f"Local SAM task ended {status}.")
                 sync_status = "failed"
             else:
                 continue
