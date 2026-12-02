@@ -10,7 +10,7 @@ DECLARE_DELEGATE_TwoParams(FHCGameApiCallback, bool, const FString&);
  * Thin Unreal client adapter. It carries a player's short-lived Supabase
  * access token and the public/publishable API key only. Never add service_role.
  */
-UCLASS()
+UCLASS(Config=Game)
 class HUSTLECITYBACKEND_API UHCGameApiSubsystem : public UGameInstanceSubsystem
 {
     GENERATED_BODY()
