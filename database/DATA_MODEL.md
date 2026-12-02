@@ -79,3 +79,14 @@ The draft enables RLS on every application table and defines no permissive polic
 - `get_next_transit_departures(stop_id, after, limit)` returns a stop's upcoming departures and labels the data source.
 - `active_transit_service_alerts` and `active_rail_crossing_states` expose current disruption/crossing state for server-side simulation.
 - See `database/schema/004_npc_transit_query_helpers.sql`.
+
+
+## NPC communication and emotion engine
+- The existing `npc_personality_profiles.communication_style` is the authored voice/personality contract; it must remain consistent across spoken dialogue, calls and text.
+- `npc_need_states` supplies current affect/mood inputs; emotion is dynamic and must not be treated as a permanent personality trait.
+- `npc_relationships` informs familiarity, trust, respect and interaction boundaries.
+- `npc_social_interactions` records initiation, context and outcome; `npc_chat_threads`, `npc_chat_participants`, and `npc_chat_turns` store multi-party turn order, intent, emotion and context.
+- `npc_phone_sessions` connects phone calls to chat threads; text/call dialogue should preserve the same character voice.
+- `npc_memory_records` remains the canonical memory store. Conversation turns create memory candidates, not automatic omniscient memories.
+- No new conversation tables are required for v1; implement a server-side conversation orchestrator over these existing records before expanding the schema.
+- See the Conversation, Communication & Emotion Engine section in `AI/KNOWLEDGE/NPC_LIFE_SIMULATION_FRAMEWORK.md`.
