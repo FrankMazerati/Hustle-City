@@ -90,3 +90,10 @@ The draft enables RLS on every application table and defines no permissive polic
 - `npc_memory_records` remains the canonical memory store. Conversation turns create memory candidates, not automatic omniscient memories.
 - No new conversation tables are required for v1; implement a server-side conversation orchestrator over these existing records before expanding the schema.
 - See the Conversation, Communication & Emotion Engine section in `AI/KNOWLEDGE/NPC_LIFE_SIMULATION_FRAMEWORK.md`.
+
+
+## NPC conversation context and mobility planning services
+- `get_npc_conversation_context(uuid, uuid, timestamptz, text)` builds a server-only, read-only two-NPC context packet from identity, personality, needs, directed relationships, participant-owned unexpired memories and the latest shared active chat thread. It does not generate dialogue or mutate state.
+- `plan_npc_mobility_options(uuid, text, timestamptz, integer)` builds server-only candidate travel modes from validated current location, mobility permissions, direct same-route/same-direction transit timetable matches, service alerts, active rail crossings and road incidents. It does not create a trip or move an NPC.
+- Both functions are `STABLE SECURITY INVOKER`, fixed-search-path, and executable only by `service_role`; anon/authenticated/public execution is revoked.
+- Transfer routing, graph-based walk/drive routes, dispatch, consent, route execution, and arrival validation remain separate runtime responsibilities.
