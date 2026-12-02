@@ -26,6 +26,7 @@ public:
     void ClearSession();
 
     void RequestBootstrap(FHCGameApiCallback Callback);
+    void GetAvailableStoryNodes(FHCGameApiCallback Callback);
     void SpendWallet(const FString& CurrencyCode, int64 Amount, const FString& IdempotencyKey, FHCGameApiCallback Callback);
     void OpenCardPack(const FString& PackId, const FString& IdempotencyKey, FHCGameApiCallback Callback);
     void ClaimCollection(const FString& RuleId, const FString& IdempotencyKey, FHCGameApiCallback Callback);
