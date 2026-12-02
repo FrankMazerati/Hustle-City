@@ -56,6 +56,11 @@ Deno.serve(async(req:Request)=>{
    if(npc.error||memories.error||relationship.error||!npc.data) return fail("NPC context unavailable",404);
    return reply({npc:npc.data,disclosed_memories:memories.data??[],relationship:relationship.data??null});
   }
+  if(req.method==="GET"&&path==="story/available"){
+   const {data,error}=await admin.rpc("hustle_get_available_story_nodes",{p_player:player});
+   if(error) return fail("Story access could not be evaluated",500);
+   return reply({nodes:data??[]});
+  }
   if(req.method!=="POST") return fail("Method not allowed",405);
   const b=await req.json().catch(()=>null); if(!b||typeof b!=="object") return fail("JSON body required");
   if(path==="wallet/spend"){
