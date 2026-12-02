@@ -152,3 +152,22 @@ Dialogue generation, voice synthesis, lip-sync and Unreal facial/gesture integra
 | HOME-017 | Asset provenance | Clothing asset used only with verified license | Provenance and usage rights recorded |
 | HOME-018 | Background continuity | Distant NPC household state advances efficiently | Summaries preserve state; no unbounded event growth |
 
+
+
+## Luxury, street style and social circumstance QA
+
+| ID | Scenario | Expected behavior | Required assertions |
+|---|---|---|---|
+| STYLE-001 | Luxury streetwear millionaire | Wealthy NPC chooses premium casual streetwear rather than a suit | Style preference, item ownership and occasion all respected |
+| STYLE-002 | Tailored formal look | Executive selects fitted suit, luxury shoes, watch and coordinated accessories | Outfit slots, fit, dress code and owned items valid |
+| STYLE-003 | Jewelry combinations | NPC wears compatible chains, bracelet, watch, rings and earrings | Inventory ownership, slot/stack rules, authenticity and no duplication |
+| STYLE-004 | Secure luxury storage | High-value jewelry is stored safely when not worn | Storage location and access permissions enforced |
+| STYLE-005 | Street hustler signature style | Independent hustler combines practical clothing with personally valued statement pieces | No forced class stereotype; budget and owned items respected |
+| STYLE-006 | Nightlife presentation | Adult NPC selects event-specific fashion, grooming and accessories | Venue context, personal preference and privacy respected |
+| STYLE-007 | Housing insecurity | NPC selects weather-appropriate clothing and manages limited storage | No assumption that every unhoused person has identical appearance or hygiene |
+| STYLE-008 | Upscale airport crowd | Background travelers arrive with luggage, check in, shop/eat and depart | Travel schedule, baggage ownership, destination and simulation continuity |
+| STYLE-009 | Luxury shopping | NPC browses, compares, purchases or decides not to buy | Budget, funds, inventory and ledger reconcile |
+| STYLE-010 | Appearance does not equal wealth | NPC's style is not used as a proxy for exact financial status | Financial class, style and personality remain separate |
+| STYLE-011 | Adult role diversity | Adult NPCs in street-economy roles have distinct schedules, boundaries and goals | No role-based fixed personality or sexualized minors |
+| STYLE-012 | Grooming preferences | NPC chooses grooming and fragrance based on preference and affordability | Products/services consumed only when available and paid/authorized |
+
