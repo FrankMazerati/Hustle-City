@@ -26,4 +26,4 @@ jobs:
         with:
           python-version: "3.12"
       - name: Validate backend and Unreal client contract
-        run: python -m unittest tests/test_hustle_backend_contract.py
+        run: python -m unittest discover -s tests -p "test_hustle_backend_contract.py"
