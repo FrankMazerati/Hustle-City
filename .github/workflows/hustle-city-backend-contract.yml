@@ -27,3 +27,5 @@ jobs:
           python-version: "3.12"
       - name: Validate backend and Unreal client contract
         run: python -m unittest discover -s tests -p "test_hustle_backend_contract.py"
+      - name: Validate local SAM Supabase bridge
+        run: python -m unittest discover -s tests -p "test_sam_supabase_bridge.py"
