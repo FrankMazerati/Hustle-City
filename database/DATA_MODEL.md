@@ -34,7 +34,7 @@ A player can own a property in one neighborhood and belong to a crew headquarter
 - wallet_accounts supports player-owned or crew-owned currency accounts.
 - wallet_transactions is the auditable transaction header.
 - wallet_entries is the append-only balance-change ledger.
-- Currency codes remain separate: HUSTLE_MONEY, DIAMONDS, and POKER_CHIPS.
+- Currency codes remain separate: HUSTLE_MONEY, POKER_CHIPS, WINGS, and DIAMONDS. City Keys remain a separate access entitlement.
 - inventory_items and player_inventory track non-card items.
 - collectible_cards, player_cards, card_packs, and card_pack_placements track collectible cards and packs. Five pack slots per location is the current design rule.
 The client must never set balances, grant items, authorize ownership, or settle competitive outcomes.
