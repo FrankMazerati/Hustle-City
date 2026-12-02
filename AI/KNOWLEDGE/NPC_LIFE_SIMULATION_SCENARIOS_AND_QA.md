@@ -74,3 +74,23 @@ The database schema and query helpers exist. This matrix is not proof that the s
 | TALK-018 | Simulation tier transition | Ongoing conversation continues when participants move between detailed and background simulation | Thread continuity, turn sequence and outcome preserved |
 
 Dialogue generation, voice synthesis, lip-sync and Unreal facial/gesture integration remain future runtime work until separately implemented and tested.
+
+
+## Conversation orchestrator and mobility planner QA additions
+
+| ID | Scenario | Expected behavior | Required assertions |
+|---|---|---|---|
+| ORCH-001 | Two active NPC context packet | Return identity, personality, current needs, directed relationship and each NPC's own recent memories | No memory crosses participant boundary; inactive/missing NPC fails closed |
+| ORCH-002 | Shared active chat | Reuse latest shared active thread and bounded recent turns | Only the two participants' shared thread is returned; no unrelated chat leakage |
+| ORCH-003 | No shared thread | Return a valid context packet with null active thread | No thread or turn is created by context lookup |
+| ORCH-004 | Uncertain memory | Preserve confidence and provenance-aware uncertainty | Inference/rumor is not promoted to verified shared fact |
+| ORCH-005 | Unauthorized context access | Ordinary client roles cannot execute the context function | service_role execute=true; anon/authenticated execute=false |
+| MOVE-001 | Missing current location | Refuse route planning | No fallback origin and no teleport |
+| MOVE-002 | No driving permission | Personal vehicle is ineligible | License, can_drive and vehicle assignment are all required |
+| MOVE-003 | Direct HCTA/HIM Rail service | Return matching same-route/same-direction departure and destination arrival | Exact stop locations, service status and source label are preserved |
+| MOVE-004 | No direct transit match | Report no direct service match | Do not invent a departure; transfer routing is explicitly not claimed |
+| MOVE-005 | Active service alert | Attach alert type, severity, source and time window | No alert outside its active window |
+| MOVE-006 | Active rail crossing | Return crossing state as a route constraint | Vehicle movement remains blocked until safe open state |
+| MOVE-007 | Taxi/friend ride | Present as a request candidate only | No invented driver, consent, fare or ETA |
+| MOVE-008 | No production seed data | Return no fabricated routes/departures; report missing network data | Empty data remains an honest no-service result |
+| MOVE-009 | Planner permissions | Ordinary client roles cannot execute planner | service_role execute=true; anon/authenticated execute=false |
