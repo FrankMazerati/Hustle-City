@@ -97,3 +97,12 @@ The draft enables RLS on every application table and defines no permissive polic
 - `plan_npc_mobility_options(uuid, text, timestamptz, integer)` builds server-only candidate travel modes from validated current location, mobility permissions, direct same-route/same-direction transit timetable matches, service alerts, active rail crossings and road incidents. It does not create a trip or move an NPC.
 - Both functions are `STABLE SECURITY INVOKER`, fixed-search-path, and executable only by `service_role`; anon/authenticated/public execution is revoked.
 - Transfer routing, graph-based walk/drive routes, dispatch, consent, route execution, and arrival validation remain separate runtime responsibilities.
+
+
+## Personal finance, business accounting and city economy
+- The current `wallet_accounts`, `wallet_transactions`, and `wallet_entries` are the existing player/crew ledger foundation. They are not yet a complete NPC/business banking system.
+- The planned finance framework extends the shared ledger rather than creating a separate transaction table for every activity.
+- Canonical value types: HUSTLE_MONEY, POKER_CHIPS, WINGS and DIAMONDS. City Keys remain separate access entitlements, not ordinary bank money.
+- Planned capabilities include NPC/household/business/district/institution accounts; checking and savings account purposes; recurring bills and budgets; business income/expenses; payroll linked to `npc_employment_assignments`; banks and branches; currency exchanges; physical cash custody; financial documents; NPC-capable business ownership and acquisition; district fund accounts and reporting.
+- Autonomous NPC business purchases require eligibility, due diligence, offer acceptance, sufficient funds/approved financing, escrow/settlement, ownership history and atomic closing.
+- See `AI/KNOWLEDGE/CITY_ECONOMY_FINANCE_FRAMEWORK.md`. This is planned/documented only; no new finance schema or runtime is claimed implemented.
