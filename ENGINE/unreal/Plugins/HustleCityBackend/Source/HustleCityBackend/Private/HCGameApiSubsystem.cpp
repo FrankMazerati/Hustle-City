@@ -79,6 +79,11 @@ void UHCGameApiSubsystem::RequestBootstrap(FHCGameApiCallback Callback)
     Get(TEXT("bootstrap"), Callback);
 }
 
+void UHCGameApiSubsystem::GetAvailableStoryNodes(FHCGameApiCallback Callback)
+{
+    Get(TEXT("story/available"), Callback);
+}
+
 void UHCGameApiSubsystem::SpendWallet(const FString& CurrencyCode, int64 Amount, const FString& IdempotencyKey, FHCGameApiCallback Callback)
 {
     const FString Body = FString::Printf(TEXT("{\"currency_code\":\"%s\",\"amount\":%lld,\"idempotency_key\":\"%s\"}"),
