@@ -20,7 +20,7 @@ Updated: 2026-12-02
 - Four wallet currencies are present: Hustle Money, Poker Chips, Wings and Diamonds.
 - Twelve approved Hustle City districts and the world/city/district scopes are seeded.
 - Private-schema conversation membership helper prevents recursive RLS membership checks.
-- Wallet, card, collection, mission, discovery and decision database functions are deployed.
+- Wallet, card, collection, mission, discovery, decision and player-specific story-access database functions are deployed.
 - Source-backed NPC memory ingestion queue and scheduled worker are deployed.
 - Mission activation validates the six Card 1 options (two right, two middle, two wrong) and requires authored options for Cards 2–6.
 - Pack purchase rules cannot be enabled without an available pack and at least one enabled card; collection rules validate configured card counts and asset references.
