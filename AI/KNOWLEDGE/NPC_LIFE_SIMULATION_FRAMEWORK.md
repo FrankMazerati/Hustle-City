@@ -103,3 +103,62 @@ All 12 new tables have RLS enabled. No anon/authenticated policies are created; 
 - Only one active schedule template may be marked default per NPC.
 - Only one active employment assignment may be marked primary per NPC; additional jobs remain supported.
 - Foreign-key lookup indexes are included for household locations, school/workplace locations, vehicles, routes and schedule destinations.
+
+
+# NPC Personality, Social Life, Possessions & City Mobility — v1 Addendum
+
+## Design goal
+NPCs are individual people, not interchangeable crowd actors. Their routines establish commitments; personality, needs, preferences, memories, relationships, and city conditions influence moment-to-moment choices. Every choice must remain consistent with age, permissions, resources, current location, and world state.
+
+## Personality and behavior
+Each NPC receives an individual personality profile:
+- Temperament and trait values: sociability, impulsiveness, conscientiousness, patience and risk tolerance.
+- Strengths, weaknesses, quirks, communication style, conflict style and stress response.
+- Habits/preferences: coffee and drinks, food, music, fashion, shopping, recreation, travel and social activity.
+- Behavioral tendencies are probabilistic weights, not fixed commands. A clumsy character may occasionally spill a drink or bump a display; an absent-minded character may forget an errand sometimes while still having competence, goals and dignity.
+- Needs (energy, hunger, thirst, social connection, comfort, hygiene, stress and mood) influence activity selection but never override safety, age limits or essential commitments.
+
+## Memory and continuity
+The existing `npc_memory_records` remains the canonical long-term memory store. Social interactions, conversation turns, phone calls, shopping, travel disruptions and significant events emit memory candidates. A server-side memory policy determines personal relevance, how the NPC learned it (witnessed, told, inferred), memory type (fact, opinion, rumor, promise, preference, emotion), confidence, provenance, retention and expiry.
+NPCs must not remember events they did not witness, hear about, or reasonably infer. Memories may be incomplete or mistaken, but source and confidence are retained. Repeated ordinary actions are summarized rather than producing unbounded memory rows.
+
+## Friends, coworkers and conversations
+- `npc_relationships` remains the directed relationship record for trust, respect, familiarity and relationship type.
+- Social groups represent friend circles, coworkers, school clubs, teams, family networks, neighborhood groups and hobbies.
+- Social interactions capture event/outcome; chat threads, participants and turns capture who spoke, in what order, and the tone/intent.
+- Dialogue uses personality, relationship history, shared memories, mood, setting and knowledge. People can disagree, joke, interrupt, misunderstand, apologize, gossip, make plans and end conversations naturally.
+- A conversation is not automatically a permanent memory. Only relevant moments become memory candidates.
+- Existing player-oriented `social_conversations` and `messages` remain intact; NPC-to-NPC chat has separate records.
+
+## Phone use
+NPCs can call, answer, decline, miss calls, leave voicemail, text and continue a conversation while appropriately stationary or in a safe hands-free context. Do not animate handheld phone use while driving. Calls can be missed because the NPC is busy, asleep, unavailable or has no signal; a missed call may influence later choices and memory.
+
+## Shopping, objects and bags
+Inventory tracks what an NPC owns, wears, holds, carries, stores, consumes, loses or leaves in a vehicle. Shopping transactions add purchased items to inventory and can create carried bags. Unreal animation attaches bags to hand, arm, shoulder or cart; capacity and hand occupancy affect whether the NPC can carry more. NPCs browse, compare, try on appropriate items, pay, return goods, leave a store, set bags down, transfer bags to a vehicle or take purchases home. Objects can be lost, forgotten, damaged, gifted or shared; significant changes may create memories.
+
+## Transit and street behavior
+Transit tables model the fictional Hustle City network and can later ingest a real-world operator feed through a source adapter. They do not currently connect to a live agency feed and must not present simulated ETAs as real data.
+
+### Bus and rail
+Route, stop, trip and stop-time data support schedules and estimated arrivals. NPC journey choice considers walk time to a stop, next departure, transfers, service alerts, crowding, accessibility and personal preference. "Next bus/train" must identify whether its time is scheduled, simulated estimate or operator-feed observation and show last update time. If a bus is missed, delayed, cancelled or a stop closed, NPC may wait, walk to another stop, take another route, call a cab, ask for a ride or revise the destination. HIM Rail and HCTA are distinct services; each route leg retains its own stop sequence.
+
+### Street-running trains and crossings
+Crossing events progress: approaching → gates lowering → blocked/train passing → clearing → open. Nearby cars stop before the crossing line; pedestrians use designated safe crossing behavior; vehicles never drive through closed gates. NPCs may wait or choose a legal alternate street. Waiting affects travel time and may cause a missed connection. The crossing reopens only after the train clears and event state becomes open.
+
+### Taxi and rideshare
+NPC can request a cab/rideshare with pickup and destination, wait for matching, receive an ETA, board, travel, pay and arrive. Fallbacks include walking/transit or a friend/family ride if no driver is available. Validate driver/vehicle capacity, pickup access, road closures, affordability and passenger safety.
+
+### Traffic and street events
+Road incidents represent construction, congestion, collision, flooding, weather hazards, parades, street events and police activity. Time window and affected routes influence travel estimates and detours. A disruption affects only its geographic/time scope.
+
+## City time and real-world information boundaries
+Hustle City uses its own authoritative simulation clock and fictional transit schedule. External transit feed integration is a future adapter. Feed source, observed timestamp, freshness and confidence must be retained. If the live feed is unavailable or stale, fall back to last known schedule/simulation state and label it honestly. Never imply real-time operator data until an actual source is connected and validated.
+
+## Example: morning disruption
+A young adult who likes coffee leaves home at 7:40, walks to an HCTA stop and checks the next bus. Scheduled departure is 7:52, but an active simulated service alert estimates an 8-minute delay. They walk two blocks to a HIM Rail station instead. At a street-running rail crossing, the train approaches and gates lower; traffic stops. The NPC waits, misses a preferred connection, calls a coworker to say they'll be late, and arrives after shift start. The late arrival is recorded as a schedule exception. The coworker remembers the call; the NPC remembers the delay and may choose another route tomorrow. No teleporting; no claim that the ETA came from a real operator feed.
+
+## Example: personality, shopping and social memory
+A friendly but absent-minded NPC meets a coworker after work, chats about a weekend plan, buys coffee and a jacket, and leaves with two shopping bags. They carry one bag in each hand and cannot simultaneously use a handheld phone. They put the bags in their car before calling a friend hands-free. The conversation can create a plan memory for both people, but each retains only what they heard and understood.
+
+## Simulation and performance
+Nearby/interacting NPCs use detailed animation and interaction; distant NPCs use scheduled/background transitions. Do not generate full dialogue for every ambient NPC every frame. Use deterministic decision rules, short context windows, event-driven interactions and memory summarization. Preserve continuity across simulation tiers. Every visible action reconciles with authoritative activity state, route, inventory and interaction records.
