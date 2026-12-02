@@ -1,0 +1,1 @@
+create index if not exists player_story_node_access_story_node_id_idx on public.player_story_node_access(story_node_id);

@@ -1,0 +1,31 @@
+name: Hustle City Backend Contract
+
+on:
+  pull_request:
+    paths:
+      - "supabase/**"
+      - "ENGINE/unreal/Plugins/HustleCityBackend/**"
+      - "tests/test_hustle_backend_contract.py"
+      - "docs/backend/**"
+  push:
+    branches:
+      - main
+      - feature/hustle-city-backend-services
+    paths:
+      - "supabase/**"
+      - "ENGINE/unreal/Plugins/HustleCityBackend/**"
+      - "tests/test_hustle_backend_contract.py"
+      - "docs/backend/**"
+
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate backend and Unreal client contract
+        run: python -m unittest discover -s tests -p "test_hustle_backend_contract.py"
+      - name: Validate local SAM Supabase bridge
+        run: python -m unittest discover -s tests -p "test_sam_supabase_bridge.py"
