@@ -63,3 +63,13 @@ The draft enables RLS on every application table and defines no permissive polic
 - Walking, bicycle, personal vehicle, HCTA bus, HIM Rail, taxi/rideshare, passenger rides and watercraft are supported travel modes. Actual transit timetable integration remains a later implementation task.
 - Unique population counts must deduplicate residents who also work, study, commute or visit venues.
 - See `AI/KNOWLEDGE/NPC_LIFE_SIMULATION_FRAMEWORK.md` for the behavior contract and `database/schema/002_npc_life_simulation_foundation.sql` for the additive schema.
+
+
+## NPC social/personality and city mobility layer
+- `npc_personality_profiles`, `npc_need_states`, and `npc_lifestyle_preferences` define temperament, behavioral tendencies, needs and habits.
+- `npc_social_groups`, `npc_social_group_members`, `npc_social_interactions`, and `npc_chat_*` represent friend groups, coworkers, clubs, conversations and dialogue turns.
+- `npc_phone_sessions` records calls; `npc_inventory_items` and `npc_shopping_*` record possessions, bags and purchases.
+- Transit network records represent agencies, routes, stops, trips, stop times, service alerts, vehicle positions, rail crossings and road incidents.
+- `npc_ride_requests` represents cab/rideshare/friend pickup workflows.
+- Simulated transit data is not a live operator feed. External feed ingestion requires a validated source adapter and freshness/provenance checks.
+- See `AI/KNOWLEDGE/NPC_LIFE_SIMULATION_FRAMEWORK.md` for behavioral rules and `database/schema/003_npc_social_personality_transit.sql` for the schema.
