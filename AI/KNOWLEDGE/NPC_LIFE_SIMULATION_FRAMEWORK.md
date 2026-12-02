@@ -261,3 +261,7 @@ Two read-only, server-only functions now provide the first runtime decision laye
 The conversation renderer/orchestrator still needs to select intent, opener, turn-taking, emotional expression, safe exit and memory candidates, then persist accepted turns and interaction outcomes. The mobility planner still needs graph-based walking/road routes, first/last-mile and transfer search, vehicle/parking checks, taxi dispatch, ride consent, crossing-aware route execution, trip persistence and arrival validation. Neither function claims those downstream services are complete.
 
 No production NPC or transit records were seeded by this change. An empty database is reported honestly; a planner cannot produce real departures until HCTA/HIM Rail agencies, routes, stops, trips and stop times are populated.
+
+
+## Wardrobes, personal belongings and household life
+See AI/KNOWLEDGE/NPC_WARDROBE_HOUSEHOLD_LIFE_FRAMEWORK.md for clothing catalog/asset sourcing, outfit changes, laundry, closet storage, household appliances and stock, food/refrigerator, hygiene, replenishment and household coordination. Reuse existing inventory, shopping, household, needs and schedule foundations. The current NPC inventory is NPC-owned; shared household stock/appliances need a deliberate owner model. A roughly one-month wardrobe rotation is a flexible target adjusted for income, life stage, work, style, storage and laundry access. No wardrobe or household life runtime is claimed implemented.
