@@ -1,0 +1,17 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "1.0.0",
+  "FriendlyName": "Hustle City Backend",
+  "Description": "Authenticated client adapter for the Hustle City Supabase game API.",
+  "Category": "Online",
+  "CreatedBy": "Hustle City",
+  "CanContainContent": false,
+  "Modules": [
+    {
+      "Name": "HustleCityBackend",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    }
+  ]
+}
