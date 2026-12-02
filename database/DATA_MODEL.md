@@ -118,3 +118,7 @@ The draft enables RLS on every application table and defines no permissive polic
 
 ## Luxury presentation and street-economy inventory
 Luxury clothing, jewelry, watches, footwear, grooming products and luggage remain catalog definitions plus owned inventory instances. Chains, pendants, gold/platinum bracelets, diamond earrings, rings and watches need structured item attributes for material, authenticity, condition, value band, provenance and storage/wear state. Do not add one table per jewelry type. Economic circumstance, personal style and personality remain separate. Adult street-economy roles, housing insecurity, luxury shoppers and airport travelers are specified in the NPC wardrobe/household framework. Status: documented, not yet implemented.
+
+
+## Youth subculture data considerations
+Youth group identity is optional, changeable interest/community affiliation, not a fixed NPC class or criminal flag. Age band and legal access derive from birth date/age and are enforced by schedule/venue rules. School/guardian context, friendship bonds, activity participation, backpack contents and owned age-appropriate clothing reuse existing NPC, inventory, household, schedule and relationship structures where possible. Do not create one table per youth subculture. See NPC_WARDROBE_HOUSEHOLD_LIFE_FRAMEWORK.md. Status: documented, not implemented.
