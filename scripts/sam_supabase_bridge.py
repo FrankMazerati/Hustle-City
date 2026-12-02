@@ -65,6 +65,16 @@ class SupabaseBridge:
         except json.JSONDecodeError:
             raise BridgeError(f"Supabase RPC {function_name} returned invalid JSON.") from None
 
+    def enqueue(self, job_key: str, job_type: str, scope_id: str | None, payload: dict):
+        if job_type not in ALLOWED_JOB_TYPES:
+            raise BridgeError("Local SAM may enqueue only proposal job types; memory ingestion is handled by the database worker.")
+        if not job_key or len(job_key) < 8:
+            raise BridgeError("Remote job key must contain at least eight characters.")
+        return self.rpc("hustle_queue_runtime_job", {
+            "p_job_key": job_key, "p_job_type": job_type,
+            "p_scope": scope_id, "p_payload": payload,
+        })
+
     def pull(self, limit: int = 5):
         if limit < 1 or limit > 25:
             raise BridgeError("Pull limit must be between 1 and 25.")
@@ -175,13 +185,18 @@ class SupabaseBridge:
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Bridge local SAM (Ollama) with trusted Supabase runtime jobs.")
     sub = parser.add_subparsers(dest="command", required=True)
+    enqueue = sub.add_parser("enqueue"); enqueue.add_argument("--job-key", required=True); enqueue.add_argument("--job-type", choices=sorted(ALLOWED_JOB_TYPES), required=True); enqueue.add_argument("--scope-id"); enqueue.add_argument("--payload-json", default="{}")
     pull = sub.add_parser("pull"); pull.add_argument("--limit", type=int, default=5)
     sub.add_parser("push")
     cycle = sub.add_parser("cycle"); cycle.add_argument("--limit", type=int, default=5)
     args = parser.parse_args(argv)
     try:
         bridge = SupabaseBridge()
-        if args.command == "pull":
+        if args.command == "enqueue":
+            payload = json.loads(args.payload_json)
+            if not isinstance(payload, dict): raise BridgeError("--payload-json must be a JSON object.")
+            result = {"remote_job_id": bridge.enqueue(args.job_key, args.job_type, args.scope_id, payload)}
+        elif args.command == "pull":
             result = {"pulled": bridge.pull(args.limit)}
         elif args.command == "push":
             result = {"pushed": bridge.push()}
