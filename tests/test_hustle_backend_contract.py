@@ -44,6 +44,17 @@ class HustleBackendContractTests(unittest.TestCase):
         self.assertRegex(sql, r"grant execute on function public\.hustle_wallet_apply_delta[^;]+to service_role")
         self.assertNotRegex(sql, r"grant execute on function public\.hustle_wallet_apply_delta[^;]+to authenticated")
 
+    def test_mission_and_collection_rules_are_validated_before_activation(self):
+        sql = self.read("supabase/migrations/20261202054132_hustle_content_configuration_validation.sql")
+        self.assertIn("mission_card_one_requires_two_options_per_result_band", sql)
+        self.assertIn("pack_requires_at_least_one_enabled_card", sql)
+        self.assertIn("collection_has_fewer_cards_than_claim_requirement", sql)
+
+    def test_wallet_idempotency_key_is_bound_to_payload(self):
+        sql = self.read("supabase/migrations/20261202054115_hustle_wallet_idempotency_binding.sql")
+        self.assertIn("prior_meta->>'currency_code' is distinct from p_currency_code", sql)
+        self.assertIn("prior_type is distinct from p_transaction_type", sql)
+
     def test_unreal_client_never_contains_service_role_secret(self):
         source = self.read("ENGINE/unreal/Plugins/HustleCityBackend/Source/HustleCityBackend/Private/HCGameApiSubsystem.cpp")
         header = self.read("ENGINE/unreal/Plugins/HustleCityBackend/Source/HustleCityBackend/Public/HCGameApiSubsystem.h")
