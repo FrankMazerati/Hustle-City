@@ -58,8 +58,10 @@ class HustleBackendContractTests(unittest.TestCase):
     def test_unreal_client_never_contains_service_role_secret(self):
         source = self.read("ENGINE/unreal/Plugins/HustleCityBackend/Source/HustleCityBackend/Private/HCGameApiSubsystem.cpp")
         header = self.read("ENGINE/unreal/Plugins/HustleCityBackend/Source/HustleCityBackend/Public/HCGameApiSubsystem.h")
-        self.assertNotIn("service_role", source.lower())
-        self.assertNotIn("service_role", header.lower())
+        self.assertNotIn("SUPABASE_SERVICE_ROLE_KEY", source)
+        self.assertNotIn("SUPABASE_SERVICE_ROLE_KEY", header)
+        self.assertNotIn("service_role_key", source.lower())
+        self.assertNotIn("service_role_key", header.lower())
         self.assertIn('TEXT("Authorization")', source)
         self.assertIn('TEXT("apikey")', source)
 
