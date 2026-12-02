@@ -255,3 +255,33 @@ grant all on public.npc_households, public.npc_household_members, public.npc_sch
   public.npc_mobility_profiles, public.npc_route_plans, public.npc_route_stops,
   public.npc_activity_states, public.npc_schedule_exceptions, public.npc_simulation_profiles
 to service_role;
+
+ 
+-- Integrity and foreign-key index follow-up (applied as npc_life_simulation_integrity_indexes_v1).
+alter table public.npc_household_members
+  drop constraint if exists npc_household_members_npc_id_key;
+
+create unique index npc_household_members_one_active_idx
+  on public.npc_household_members(npc_id)
+  where member_status in ('active','temporarily_away');
+
+create unique index npc_schedule_templates_one_default_active_idx
+  on public.npc_schedule_templates(npc_id)
+  where is_default and is_active;
+
+create unique index npc_employment_one_primary_active_idx
+  on public.npc_employment_assignments(npc_id)
+  where is_primary and employment_status = 'active';
+
+create index npc_activity_states_current_route_idx on public.npc_activity_states(current_route_plan_id);
+create index npc_activity_states_current_schedule_idx on public.npc_activity_states(current_schedule_entry_id);
+create index npc_education_school_business_idx on public.npc_education_enrollments(school_business_id);
+create index npc_education_school_property_idx on public.npc_education_enrollments(school_property_id);
+create index npc_employment_workplace_property_idx on public.npc_employment_assignments(workplace_property_id);
+create index npc_households_home_neighborhood_idx on public.npc_households(home_neighborhood_id);
+create index npc_households_home_property_idx on public.npc_households(home_property_id);
+create index npc_mobility_vehicle_idx on public.npc_mobility_profiles(vehicle_id);
+create index npc_route_plans_schedule_entry_idx on public.npc_route_plans(schedule_entry_id);
+create index npc_schedule_entries_destination_business_idx on public.npc_schedule_entries(destination_business_id);
+create index npc_schedule_entries_destination_property_idx on public.npc_schedule_entries(destination_property_id);
+create index npc_schedule_entries_destination_venue_idx on public.npc_schedule_entries(destination_venue_id);
