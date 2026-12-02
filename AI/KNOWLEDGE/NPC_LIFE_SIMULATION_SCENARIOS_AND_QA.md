@@ -171,3 +171,29 @@ Dialogue generation, voice synthesis, lip-sync and Unreal facial/gesture integra
 | STYLE-011 | Adult role diversity | Adult NPCs in street-economy roles have distinct schedules, boundaries and goals | No role-based fixed personality or sexualized minors |
 | STYLE-012 | Grooming preferences | NPC chooses grooming and fragrance based on preference and affordability | Products/services consumed only when available and paid/authorized |
 
+
+
+## Urban fashion and companion-animal QA
+| ID | Scenario | Expected behavior | Required assertions |
+|---|---|---|---|
+| STYLE-013 | Urban streetwear variety | NPC outfits combine jackets, hoodies, tees, pants, belts, hats and shoes | Slots, fit, weather and owned inventory validate |
+| STYLE-014 | Low-slung pants silhouette | NPC selects sagging/low-rise fit when preferred | Fit/rise valid; not forced |
+| STYLE-015 | Original graphic tee | NPC wears original Hustle City/fictitious-label design | Provenance and trademark-safe rules pass |
+| STYLE-016 | Luxury bag as container | NPC carries and stores items in a bag | Capacity, contents and ownership consistent |
+| STYLE-017 | Bougie dog owner | Affluent NPC walks a companion dog | Pet needs, leash, route and venue rules respected |
+| STYLE-018 | Pet travel care | NPC arranges pet care or compliant pet travel | Welfare and destination rules checked |
+| STYLE-019 | Swagger variation | Gait/posture/gestures reflect individual preference | Not derived solely from wealth or clothing |
+
+## Youth culture and age-aware community QA
+| ID | Scenario | Expected behavior | Required assertions |
+|---|---|---|---|
+| YOUTH-001 | Teen hip-hop group | Teen friends gather after school | School schedule, age rules and safe travel respected |
+| YOUTH-002 | Skateboard crew | Teens meet at skate park with boards/protective gear | Gear ownership and park hours valid |
+| YOUTH-003 | Bookbag crew | Students carry realistic bags and attend school/library | Bag capacity, schedule and inventory consistent |
+| YOUTH-004 | Anime-inspired group | Friends shop, discuss series and attend age-appropriate events | Original/licensed graphics and age access |
+| YOUTH-005 | Age boundary | 15-year-old and 20-year-old have distinct autonomy | Minor safeguards; no adult venue/role for minor |
+| YOUTH-006 | Teen wardrobe budget | Clothing funded by guardian, gifts, allowance or permitted earnings | No unexplained unlimited funds |
+| YOUTH-007 | Mixed subculture interests | NPC joins multiple groups or changes interests | No rigid stereotypes |
+| YOUTH-008 | Mentor bond | Adult mentor supports youth appropriately | Safeguarding and boundaries respected |
+| YOUTH-009 | School-day conflict | Teen plan conflicts with class/guardian schedule | Resolver selects valid alternative |
+| YOUTH-010 | Community event | Youth attends all-ages music/dance/art event | Age access and safe transport enforced |
