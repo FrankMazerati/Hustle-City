@@ -33,7 +33,7 @@ void UHCGameApiSubsystem::Get(const FString& Route, FHCGameApiCallback Callback)
     }
 
     TSharedRef<IHttpRequest, ESPMode::ThreadSafe> Request = FHttpModule::Get().CreateRequest();
-    Request->SetURL(ApiBaseUrl / Route);
+    Request->SetURL(ApiBaseUrl + TEXT("/") + Route);
     Request->SetVerb(TEXT("GET"));
     Request->SetHeader(TEXT("Authorization"), TEXT("Bearer ") + AccessToken);
     Request->SetHeader(TEXT("apikey"), PublishableKey);
@@ -57,7 +57,7 @@ void UHCGameApiSubsystem::Post(const FString& Route, const FString& JsonBody, FH
     }
 
     TSharedRef<IHttpRequest, ESPMode::ThreadSafe> Request = FHttpModule::Get().CreateRequest();
-    Request->SetURL(ApiBaseUrl / Route);
+    Request->SetURL(ApiBaseUrl + TEXT("/") + Route);
     Request->SetVerb(TEXT("POST"));
     Request->SetHeader(TEXT("Authorization"), TEXT("Bearer ") + AccessToken);
     Request->SetHeader(TEXT("apikey"), PublishableKey);
