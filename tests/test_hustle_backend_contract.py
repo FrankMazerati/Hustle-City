@@ -61,6 +61,10 @@ class HustleBackendContractTests(unittest.TestCase):
             self.assertIn(condition, sql)
         self.assertIn("player_story_node_access", sql)
 
+    def test_story_arc_reveal_boundary_is_an_additional_gate(self):
+        sql = self.read("supabase/migrations/20261202054442_hustle_story_arc_reveal_boundaries.sql")
+        self.assertIn("n.reveal_boundary->'access_conditions'", sql)
+
     def test_unreal_client_never_contains_service_role_secret(self):
         source = self.read("ENGINE/unreal/Plugins/HustleCityBackend/Source/HustleCityBackend/Private/HCGameApiSubsystem.cpp")
         header = self.read("ENGINE/unreal/Plugins/HustleCityBackend/Source/HustleCityBackend/Public/HCGameApiSubsystem.h")
