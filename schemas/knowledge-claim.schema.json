@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hustle-city.local/schemas/knowledge-claim.schema.json",
+  "title": "Hustle City Knowledge Claim and Provenance",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "schema_version", "claim_text", "claim_class", "source_id", "acquisition_method", "observed_at", "confidence", "reliability", "status", "visibility"],
+  "properties": {
+    "id": {"type": "string"},
+    "schema_version": {"type": "integer", "minimum": 1},
+    "claim_text": {"type": "string", "minLength": 1},
+    "subject_id": {"type": ["string", "null"]},
+    "predicate": {"type": ["string", "null"]},
+    "object_id": {"type": ["string", "null"]},
+    "claim_class": {"enum": ["canonical_fact", "evidence_observation", "firsthand_account", "secondhand_report", "rumor", "inference", "misinformation", "player_theory"]},
+    "source_id": {"type": "string"},
+    "acquisition_method": {"enum": ["witnessed", "direct_told", "document", "physical_evidence", "secondhand", "rumor", "inference", "deception", "public_source", "author_record"]},
+    "observed_at": {"type": "string", "format": "date-time"},
+    "location_id": {"type": ["string", "null"]},
+    "confidence": {"type": "integer", "minimum": 0, "maximum": 100},
+    "reliability": {"enum": ["unknown", "low", "medium", "high", "independently_verified"]},
+    "status": {"enum": ["unverified", "corroborated", "disputed", "disproven", "confirmed"]},
+    "visibility": {"enum": ["public", "situational", "relationship_gated", "role_gated", "private", "restricted_author"]},
+    "known_by_entity_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "supports_claim_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "contradicts_claim_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "derived_from_claim_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "supersedes_claim_id": {"type": ["string", "null"]},
+    "disclosure_conditions": {"type": "array", "items": {"type": "string"}},
+    "expires_at": {"type": ["string", "null"], "format": "date-time"}
+  }
+}

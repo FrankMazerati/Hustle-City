@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hustle-city.local/schemas/world-scope.schema.json",
+  "title": "Hustle City World Scope",
+  "description": "Shared hierarchical scope record for world, city, district, building, business and location memory. Contract only; not a database migration.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "schema_version", "scope_type", "name", "status", "created_at", "updated_at"],
+  "properties": {
+    "id": {"type": "string", "minLength": 1},
+    "schema_version": {"type": "integer", "minimum": 1},
+    "scope_type": {"enum": ["world", "city", "district", "building", "business", "location", "institution", "venue"]},
+    "parent_scope_id": {"type": ["string", "null"]},
+    "name": {"type": "string", "minLength": 1},
+    "summary": {"type": "string"},
+    "status": {"enum": ["draft", "review", "approved", "active", "suspended", "retired"]},
+    "tags": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "canonical_fact_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "event_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "access_policy": {"enum": ["public", "situational", "role_gated", "private", "restricted_author"]},
+    "source": {"type": "string"},
+    "created_at": {"type": "string", "format": "date-time"},
+    "updated_at": {"type": "string", "format": "date-time"},
+    "revision": {"type": "integer", "minimum": 1}
+  }
+}

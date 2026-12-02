@@ -70,6 +70,17 @@ A local CLI and a manual GitHub Actions workflow are committed. The GitHub workf
 
 The repository still has no Unreal `.uproject`; the runner currently edits allowlisted text source in SHARED_CORE, validation tools, tests, and future Unreal source/config paths. It cannot create binary Unreal assets or run Unreal builds until the engine project/toolchain is installed. No unattended city build is running. The SAM runner passed GitHub-hosted Python compilation and the full repository unit-test suite on commit 22907643271eddce0c003fbd1e64fddc158493b0. The separate self-hosted Super Agent workflow and local Ollama end-to-end pipeline have not yet been run; the ZBook runner and model are still required.
 
+## World intelligence architecture
+- [World Intelligence Architecture — entry point](docs/architecture/WORLD_INTELLIGENCE/README.md)
+- [System map](docs/architecture/WORLD_INTELLIGENCE/SYSTEM_MAP.md)
+- [Data structures](docs/architecture/WORLD_INTELLIGENCE/DATA_STRUCTURES.md)
+- [Knowledge and provenance](docs/architecture/WORLD_INTELLIGENCE/KNOWLEDGE_PROVENANCE.md)
+- [NPC memory and relationships](docs/architecture/WORLD_INTELLIGENCE/NPC_MEMORY_AND_RELATIONSHIPS.md)
+- [Player decisions and discovery](docs/architecture/WORLD_INTELLIGENCE/PLAYER_DECISIONS_AND_DISCOVERY.md)
+- [System rules and interfaces](docs/architecture/WORLD_INTELLIGENCE/SYSTEM_RULES_AND_INTERFACES.md)
+- [Events and story continuity](docs/architecture/WORLD_INTELLIGENCE/EVENTS_STORY_CONTINUITY.md)
+- [Acceptance tests and implementation sequence](docs/architecture/WORLD_INTELLIGENCE/ACCEPTANCE_AND_IMPLEMENTATION.md)
+
 ## Story and administration specifications
 - [Master Hustle City story bible](docs/story/HUSTLE_CITY_STORY_BIBLE.md)
 - [Twelve district storyline framework](docs/story/DISTRICT_STORYLINE_FRAMEWORK.md)

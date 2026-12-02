@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hustle-city.local/schemas/npc-memory.schema.json",
+  "title": "Hustle City NPC Profile and Memory Event",
+  "description": "Stable fictional NPC profile and recipient-specific memory event contracts.",
+  "oneOf": [
+    {
+      "title": "NPC Profile",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["record_type", "id", "schema_version", "display_name", "scope_id", "status", "created_at", "updated_at"],
+      "properties": {
+        "record_type": {"const": "npc_profile"},
+        "id": {"type": "string", "minLength": 1},
+        "schema_version": {"type": "integer", "minimum": 1},
+        "display_name": {"type": "string", "minLength": 1},
+        "aliases": {"type": "array", "items": {"type": "string"}},
+        "scope_id": {"type": "string"},
+        "role": {"type": "string"},
+        "occupation": {"type": "string"},
+        "biography": {"type": "string"},
+        "personality_traits": {"type": "array", "items": {"type": "string"}},
+        "voice_profile": {"type": "string"},
+        "goals": {"type": "array", "items": {"type": "string"}},
+        "fears": {"type": "array", "items": {"type": "string"}},
+        "affiliation_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "relationship_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "knowledge_claim_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "memory_event_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "secret_record_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "status": {"enum": ["draft", "review", "approved", "active", "suspended", "retired"]},
+        "created_at": {"type": "string", "format": "date-time"},
+        "updated_at": {"type": "string", "format": "date-time"},
+        "revision": {"type": "integer", "minimum": 1}
+      }
+    },
+    {
+      "title": "NPC Memory Event",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["record_type", "id", "schema_version", "npc_id", "memory_type", "occurred_at", "source_event_id", "summary", "created_at"],
+      "properties": {
+        "record_type": {"const": "npc_memory_event"},
+        "id": {"type": "string", "minLength": 1},
+        "schema_version": {"type": "integer", "minimum": 1},
+        "npc_id": {"type": "string"},
+        "memory_type": {"enum": ["episodic", "semantic", "procedural", "emotional", "social"]},
+        "occurred_at": {"type": "string", "format": "date-time"},
+        "location_id": {"type": ["string", "null"]},
+        "participants": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "source_event_id": {"type": "string"},
+        "acquisition_method": {"enum": ["witnessed", "direct_told", "document", "physical_evidence", "secondhand", "rumor", "inference", "deception", "public_source"]},
+        "summary": {"type": "string"},
+        "knowledge_claim_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "salience": {"type": "integer", "minimum": 0, "maximum": 100},
+        "retention_class": {"enum": ["ephemeral", "normal", "important", "pinned"]},
+        "created_at": {"type": "string", "format": "date-time"}
+      }
+    }
+  ]
+}

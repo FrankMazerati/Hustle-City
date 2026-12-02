@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hustle-city.local/schemas/player-discovery.schema.json",
+  "title": "Hustle City Player Discovery",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "schema_version", "player_id", "claim_id", "encounter_method", "encountered_at", "source_id", "player_status", "shareability"],
+  "properties": {
+    "id": {"type": "string"},
+    "schema_version": {"type": "integer", "minimum": 1},
+    "player_id": {"type": "string"},
+    "claim_id": {"type": "string"},
+    "encounter_method": {"enum": ["overheard", "direct_conversation", "phone_audio", "read_document", "found_evidence", "public_broadcast", "observed_event", "introduced_by_contact"]},
+    "encountered_at": {"type": "string", "format": "date-time"},
+    "source_id": {"type": "string"},
+    "location_id": {"type": ["string", "null"]},
+    "player_status": {"enum": ["heard_unverified", "corroborated", "disputed", "disproven", "confirmed"]},
+    "confidence_shown": {"type": "integer", "minimum": 0, "maximum": 100},
+    "related_discovery_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "player_note": {"type": "string"},
+    "player_theory": {"type": "string"},
+    "shareability": {"enum": ["private", "share_with_contacts", "share_publicly"]},
+    "encounter_count": {"type": "integer", "minimum": 1}
+  }
+}

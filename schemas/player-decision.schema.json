@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hustle-city.local/schemas/player-decision.schema.json",
+  "title": "Hustle City Committed Player Decision",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "schema_version", "player_id", "scene_or_mission_id", "choice_id", "selected_option_id", "committed_at", "precondition_snapshot_id"],
+  "properties": {
+    "id": {"type": "string"},
+    "schema_version": {"type": "integer", "minimum": 1},
+    "player_id": {"type": "string"},
+    "scene_or_mission_id": {"type": "string"},
+    "choice_id": {"type": "string"},
+    "selected_option_id": {"type": "string"},
+    "committed_at": {"type": "string", "format": "date-time"},
+    "precondition_snapshot_id": {"type": "string"},
+    "consequence_definition_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "affected_entity_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "consequence_event_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "understood_consequence_level": {"enum": ["explicit", "hinted", "unforeseen", "unknown"]}
+  }
+}
