@@ -54,3 +54,12 @@ Detailed transit lines, stations, schedules, NPC routines, game rounds, and sett
 
 ## Security baseline
 The draft enables RLS on every application table and defines no permissive policies. Access remains unavailable to ordinary client roles until table-specific policies and trusted server operations are designed and tested. Never expose service-role credentials in a game client.
+
+## NPC population and life simulation
+- `npc_profiles` remains the permanent identity record; `npc_memory_records` remains the persistent experience/memory record.
+- NPC household membership, routine templates and entries, employment, education, mobility preferences, trip plans/stops, current activity state, schedule exceptions and simulation tier are normalized into dedicated tables.
+- All NPCs are intended to have routines; a missing/invalid routine is a data-quality issue to repair, not a reason to place an NPC randomly.
+- Weekly routines support days off, overnight/rotating shifts, school terms, holidays and temporary exceptions.
+- Walking, bicycle, personal vehicle, HCTA bus, HIM Rail, taxi/rideshare, passenger rides and watercraft are supported travel modes. Actual transit timetable integration remains a later implementation task.
+- Unique population counts must deduplicate residents who also work, study, commute or visit venues.
+- See `AI/KNOWLEDGE/NPC_LIFE_SIMULATION_FRAMEWORK.md` for the behavior contract and `database/schema/002_npc_life_simulation_foundation.sql` for the additive schema.
