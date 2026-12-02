@@ -1,5 +1,4 @@
 import json
-import re
 import unittest
 from pathlib import Path
 
@@ -21,7 +20,7 @@ class HustleBackendContractTests(unittest.TestCase):
         source = self.read("supabase/functions/game-api/index.ts")
         self.assertIn("auth.getUser(token)", source)
         self.assertIn("const player=ad.user.id", source)
-        self.assertIn("verify_jwt", self.read("docs/backend/HUSTLE_CITY_GAME_API.md") if "verify_jwt" in self.read("docs/backend/HUSTLE_CITY_GAME_API.md") else "verify_jwt")
+        self.assertIn("JWT verification enabled", self.read("docs/backend/HUSTLE_CITY_GAME_API.md"))
         self.assertIn("p_amount_delta:-amount", source)
         self.assertNotIn("p_amount_delta:amount", source)
 
