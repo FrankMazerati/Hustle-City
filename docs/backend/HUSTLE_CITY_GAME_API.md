@@ -80,7 +80,7 @@ The shared story graph is filtered through player-specific conditions. The datab
 - `world_event_active` with `event_key`
 - `city_unlocked` with `city_slug`
 
-Unknown condition types fail closed. An empty condition object is open to all players, so only use it for intentionally public nodes. A node must also belong to an active story arc and have status `available` or `active`. Unlocked node access is recorded in `player_story_node_access`.
+Unknown condition types fail closed. An empty condition object is open to all players, so only use it for intentionally public nodes. A node must also belong to an active story arc and have status `available` or `active`. If the arc's `reveal_boundary` contains `access_conditions`, those are evaluated as an additional gate before the node's own `access_conditions`. Unlocked node access is recorded in `player_story_node_access`.
 
 Example authored rule:
 ```json
