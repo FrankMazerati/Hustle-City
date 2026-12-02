@@ -149,3 +149,57 @@ This document defines the design and sourcing scope; it does not claim the 3D as
 2. Create original Hustle City black vertical banner designs and a reusable text/sign family.
 3. Create the first wayfinding set for Union Station, HIM, HCTA, Hustle Plaza, Upper Level Entertainment Studios, Upper Level Films and We Fly High Airport.
 4. Build a district/business ad-placement registry so every sign has a valid location, content, priority and update rule.
+
+## 9. Citywide coverage and real destination guidance (approved expansion)
+
+This is a **citywide standard**, not a special feature reserved for Downtown or tourist streets. Every named place that a player or NPC may need to reach must participate in the same wayfinding network. This includes all 12 districts, all 108 neighborhoods, streets and avenues, plazas, businesses, public facilities, parks, residential areas, schools, medical facilities, entertainment venues, garages, transit stops, stations, terminals and highway/expressway connections. Smaller local destinations can use neighborhood-scale signs; major destinations receive arterial, district and highway guidance.
+
+### Distance, blocks and estimated travel
+
+Directional signs should communicate both direction and distance whenever useful. Support multiple distance formats:
+- **Blocks:** HUSTLE PLAZA → 6 BLOCKS
+- **Miles:** HUSTLE CITY UNION STATION ← 1.2 MILES
+- **Long-distance destination:** WE FLY HIGH INTERNATIONAL AIRPORT → 4 MILES
+- **Next-turn guidance:** UPPER LEVEL ENTERTAINMENT STUDIOS ↑ NEXT RIGHT
+- **Multi-destination sign:** a single sign panel with separate arrows and distances for several destinations.
+
+The values above are examples of the desired presentation, not confirmed map measurements. Once the street graph and destination coordinates are established, the game must calculate distances from the sign's actual location along the usable road, sidewalk or transit route—not simply draw a straight-line distance. Round consistently (for example, nearest tenth of a mile for vehicle signs and whole blocks for pedestrian signs). Do not display a distance until the map data can support it.
+
+### Route guidance all the way to the destination
+
+A sign should not point toward an airport or station once and then leave the player guessing. Major destinations must have a continuous route chain:
+1. Advance notice on the approach road or neighborhood entrance.
+2. Direction confirmation at major intersections.
+3. Turn/exit signs before the decision point.
+4. Reassurance markers after a turn or route change.
+5. Final entrance signs identifying the correct driveway, drop-off, parking garage, terminal, platform or pedestrian entrance.
+
+For example, a player heading to **We Fly High International Airport** might first see AIRPORT → 4 MILES, then AIRPORT / TERMINALS → NEXT RIGHT, then airport route confirmation signs, and finally WE FLY HIGH INTERNATIONAL AIRPORT — DEPARTURES / ARRIVALS / PARKING. The actual turns and distances must come from the approved road network.
+
+### Sign hierarchy and physical placement
+
+- **Local/pedestrian signs:** neighborhood names, nearby shops, plazas, parks, blocks and walking directions.
+- **District signs:** district identity, district boundary/entrance, major venues and public facilities.
+- **Arterial-road signs:** multiple destinations, block/mile distances, lane guidance and next-turn information.
+- **Highway/expressway signs:** overhead gantries, route numbers, exits, lane assignments, airport/station/city-center guidance and advance distance.
+- **Destination signs:** final entrance, terminal, platform, parking, loading/drop-off and accessible entrance directions.
+
+Use consistent typography, arrow shapes, destination naming, sign colors and placement rules. Keep official traffic-control and safety signs visually distinct from Hustle City promotional banners and advertisements.
+
+### Coverage and navigation data
+
+Create a central destination registry with, at minimum:
+- Unique destination ID and canonical display name.
+- Destination category and district/neighborhood.
+- Map location and one or more valid entrance points.
+- Connected road, sidewalk and transit graph nodes.
+- Approved sign locations and sign text variants.
+- Route mode(s): driving, walking, HIM rail, HCTA bus, or combinations.
+- Distance and estimated travel-time calculation rules.
+- Priority level and any temporary closure/detour state.
+
+The same destination data should power roadside signs, pedestrian wayfinding, highway signs, map/phone navigation, HIM/HCTA directions and NPC route decisions. If a road is closed or a route changes, affected guidance should update consistently. NPCs should also be able to use the same network to travel to work, shops, stations and appointments.
+
+### Banner saturation without visual clutter
+
+The signature black Hustle City banners should be visible throughout the entire city, including neighborhood streets—not only the major commercial corridors. Establish a placement rhythm: repeated banners on key avenues and district corridors, paired or alternating banners at major intersections, and occasional single banners on local streets. Rotate motivational messages and district/business campaigns while preserving the unmistakable black-banner/stainless-pole identity. Never let promotional banners obscure street names, traffic signals, directional arrows, accessibility signs or driver sightlines.
