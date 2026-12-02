@@ -24,6 +24,14 @@ class SupabaseBridgeTests(unittest.TestCase):
         self.addCleanup(env.stop)
         self.bridge = bridge_module.SupabaseBridge(self.queue)
 
+    def test_enqueue_only_accepts_proposal_job_types(self):
+        with patch.object(self.bridge, "rpc", return_value="remote-id") as rpc:
+            result = self.bridge.enqueue("event-proposal-01", "event_evaluation", None, {"event_key": "event-01"})
+        self.assertEqual(result, "remote-id")
+        self.assertEqual(rpc.call_args.args[0], "hustle_queue_runtime_job")
+        with self.assertRaises(bridge_module.BridgeError):
+            self.bridge.enqueue("memory-job-01", "memory_ingestion", None, {"memories": []})
+
     def test_pull_imports_agent_jobs_and_is_idempotent(self):
         jobs = [{
             "id": "remote-1", "job_key": "city-event-1",
