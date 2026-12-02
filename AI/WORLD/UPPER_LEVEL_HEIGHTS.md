@@ -53,3 +53,51 @@ Each future pocket can have its own identity, architecture, street names, proper
 ## Unreal implementation notes
 
 This is approved world-design canon and an implementation target, not a claim that the neighborhood or estate has already been built in Unreal. Final road geometry, coordinates, property parcels, elevation values, and destination IDs must be authored against the actual world map. Validate terrain height, skyline and waterfront sightlines, road grades, vehicle access, and buildable parcels before locking exact placement. Keep street names and destination data-driven so they can appear consistently on street signs, navigation, maps, and NPC route instructions.
+
+
+## Initial-player private hillside enclave and map placement
+
+This first luxury hillside enclave is intended as a special early-player residential area, including the user's signature home and a small collection of other expensive houses. It should be tucked just off the ordinary road network, near the Get Wild Beach / Marina & Yacht Club side and on a suitable outer edge of the Downtown area.
+
+### Access sequence
+
+1. A normal city arterial/main road passes the general area.
+2. A discreet turnoff leads to a private access road. The entrance should feel like a residential/private-road transition, not a prominent public transit or tourist destination.
+3. The road climbs through landscaped slopes and large hillside properties.
+4. Branches or short drives connect to several expensive homes at different elevations.
+5. The highest road/driveway reaches the player's signature hilltop estate.
+6. The road network can connect back down to the main road by another route if terrain permits, creating a loop; otherwise use a properly designed turnaround and emergency/service access.
+
+### Map and navigation treatment
+
+- Treat the enclave as a real explorable part of the world, but not a normal public fast-travel destination in the initial game.
+- Do not place it in the main public destination carousel as an obvious travel point. Players discover or receive access through the physical road, invitation, ownership, or progression.
+- The private road still belongs in the world road graph so driving, NPC routing, emergency/service access, and navigation can work.
+- Public wayfinding should not advertise the estate entrance like a tourist attraction. Use discreet private-road signage, gates, access controls and property numbers.
+- Main-road access must remain connected to the city map; the enclave is not an isolated loading-screen pocket.
+- Keep the residential parcels and road corridor outside the footprint of established regular travel destinations and avoid blocking Get Wild Beach, the marina, existing beach venues, or Downtown approaches.
+
+### Terrain blockout requirements
+
+- Reserve a broad hillside footprint with enough depth for several terraced parcels, road switchbacks, retaining structures and landscape buffers.
+- Grade the hill from the main road to a high ridge. Keep driveways and road grades vehicle-navigable; use switchbacks rather than impossible straight-up slopes.
+- The player's estate occupies the highest buildable parcel.
+- Orient its outdoor spaces to frame Downtown from the rear/city-facing side and Get Wild Beach / marina / yachts from the front/waterfront-facing side, subject to actual map bearings and line-of-sight checks.
+- Put additional large homes on lower shelves and neighboring ridges, preserving sightlines rather than stacking every building directly in front of the others.
+- Create a few roadside pull-offs/viewpoints only where safe and physically plausible.
+- Reserve room for vegetation, retaining walls, drainage, footpaths, security gates, service access and safe rooftop/pool barriers.
+
+### First-player / founder home treatment
+
+The first playable release should include a small number of exceptional luxury properties in this enclave so early players have aspirational homes and the creator's signature estate is represented. Do not make every parcel identical: vary house footprints, facade style, garage capacity, pool orientation, balcony depth and view corridors. Exact ownership rules, availability, pricing and whether any homes are founder rewards remain progression/economy decisions and are not locked by this map specification.
+
+### Build sequence
+
+1. Use a temporary landscape/terrain blockout to test hill size, road grades, parcel layout and dual view corridors.
+2. Place proxy volumes for the main road, private-road entrance, switchbacks, home parcels and the hilltop estate.
+3. Check sightlines from the estate's rear and front terraces and from the lower homes.
+4. Test driving from the main road to each property, including turning radius, parking, garage entry and emergency access.
+5. Only after the layout passes, replace proxies with approved terrain, road, house, foliage, pool and furnishing kits.
+6. Stream distant skyline/waterfront dressing separately from the playable enclave; optimize vegetation, house interiors, collision and LODs.
+
+This is a map-planning and content specification, not an actual terrain edit or Unreal level implementation. No coordinates or existing district geometry are changed until the real project map/terrain is available and reviewed.
