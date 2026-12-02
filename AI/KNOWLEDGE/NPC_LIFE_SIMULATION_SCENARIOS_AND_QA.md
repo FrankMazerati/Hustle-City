@@ -48,3 +48,29 @@
 
 ## Not yet claimed as complete
 The database schema and query helpers exist. This matrix is not proof that the schedule resolver, transit dispatch, dialogue generation, memory candidate processor, route planner or Unreal animations are implemented. Each scenario becomes an automated test as its corresponding runtime service is built.
+
+
+## Conversation, communication and emotion QA additions
+
+| ID | Scenario | Expected behavior | Required assertions |
+|---|---|---|---|
+| TALK-001 | Morning greeting | NPC recognizes a familiar coworker and uses an appropriate greeting for time, familiarity and setting | Greeting intent, relationship context, consistent voice |
+| TALK-002 | Stranger introduction | NPC introduces themselves or responds cautiously without pretending prior familiarity | No invented shared memory; low familiarity reflected naturally |
+| TALK-003 | Everyday small talk | Two NPCs discuss commute, coffee, weather, work, school or local events | Topic relevance, turn-taking, no omniscient knowledge |
+| TALK-004 | Playful friends | Familiar friends joke and tease within their established boundaries | Humor intensity respects relationship and personality |
+| TALK-005 | Joke falls flat | Listener may not laugh, misunderstand or change topic without forcing a positive response | Listener-specific reaction and emotion |
+| TALK-006 | Serious conversation | NPC shifts from casual talk to attentive, respectful tone when a serious topic appears | Emotion and speech-act change; no inappropriate joking |
+| TALK-007 | Emotional support | NPC listens, acknowledges feelings and offers help without assuming every person wants advice | Support intent and relationship-sensitive response |
+| TALK-008 | Irritated NPC | Interruption, lateness or a boundary violation can cause frustration/anger and a shortened response | Emotion intensity, conflict style, safe exit |
+| TALK-009 | Apology and repair | NPC can apologize, accept, reject or need time after an offense | Relationship outcome is not automatically reset |
+| TALK-010 | Different personalities | Two NPCs react differently to the same greeting, joke or bad news | Distinct authored communication profiles |
+| TALK-011 | Conversation closing | NPC uses a natural closing or exits because of schedule pressure | Closing intent, conversation end reason, no abrupt disappearance |
+| TALK-012 | Phone call | NPC can answer, decline, miss, end or leave voicemail; conversation voice remains consistent | Phone session status linked to thread |
+| TALK-013 | Text exchange | Short messages retain the NPC's vocabulary, tone and relationship context | Text thread continuity and privacy |
+| TALK-014 | Memory provenance | Participants remember only what they heard, saw or reasonably inferred | Per-participant memory candidates and confidence |
+| TALK-015 | Privacy boundary | NPC refuses to disclose a private conversation or another person's secret | Privacy rules override conversational curiosity |
+| TALK-016 | NPC starts conversation | NPC initiates based on recognition, context, relationship and availability without player prompting | Initiation reason, proximity/availability, interaction record |
+| TALK-017 | Emotion masking | NPC may hide worry or anger in public while internal state differs from visible expression | Internal affect separated from expressed emotion |
+| TALK-018 | Simulation tier transition | Ongoing conversation continues when participants move between detailed and background simulation | Thread continuity, turn sequence and outcome preserved |
+
+Dialogue generation, voice synthesis, lip-sync and Unreal facial/gesture integration remain future runtime work until separately implemented and tested.
