@@ -1,0 +1,21 @@
+{
+  "schema_version":"1.0.0",
+  "registry_id":"hustle-city.locations.v1",
+  "city_id":"hustle-city",
+  "coordinate_system_id":"hustle-city.world.v1",
+  "locations":[
+    {"id":"hustle-city","type":"city","name":"Hustle City","placement_status":"unplaced","notes":"Root location record. City geography and world origin are not yet placed."},
+    {"id":"district-entertainment","type":"district","name":"Entertainment","parent_id":"hustle-city","placement_status":"unplaced"},
+    {"id":"district-downtown","type":"district","name":"Downtown","parent_id":"hustle-city","placement_status":"unplaced","tags":["waterfront-property"]},
+    {"id":"district-hustle","type":"district","name":"Hustle","parent_id":"hustle-city","placement_status":"unplaced"},
+    {"id":"district-trappa","type":"district","name":"Trappa","parent_id":"hustle-city","placement_status":"unplaced"},
+    {"id":"district-transportation","type":"district","name":"Transportation","parent_id":"hustle-city","placement_status":"unplaced","tags":["marina-district"]},
+    {"id":"district-swagger","type":"district","name":"Swagger","parent_id":"hustle-city","placement_status":"unplaced","tags":["hillside","waterfront-property"]},
+    {"id":"district-diamond","type":"district","name":"Diamond","parent_id":"hustle-city","placement_status":"unplaced","tags":["hillside","waterfront-property","get-wild-beach"]},
+    {"id":"district-medical","type":"district","name":"Medical","parent_id":"hustle-city","placement_status":"unplaced"},
+    {"id":"district-after-hours","type":"district","name":"After Hours","parent_id":"hustle-city","placement_status":"unplaced","tags":["canal-candidate"]},
+    {"id":"district-industrial","type":"district","name":"Industrial","parent_id":"hustle-city","placement_status":"unplaced","tags":["canal-candidate"]},
+    {"id":"district-information","type":"district","name":"Information","parent_id":"hustle-city","placement_status":"unplaced"},
+    {"id":"district-twelve","type":"district","name":"TWELVE","parent_id":"hustle-city","placement_status":"unplaced"}
+  ]
+}
