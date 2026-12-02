@@ -28,7 +28,7 @@ class HustleBackendContractTests(unittest.TestCase):
         source = self.read("supabase/functions/game-api/index.ts")
         for route in (
             "bootstrap", "discoveries/library", "wallet/spend", "cards/open",
-            "collections/claim", "missions/start", "missions/choose",
+            "collections/claim", "missions/start", "missions/choose", "story/available",
             "discoveries/record", "decisions/record",
         ):
             self.assertIn(route, source)
@@ -54,6 +54,12 @@ class HustleBackendContractTests(unittest.TestCase):
         sql = self.read("supabase/migrations/20261202054115_hustle_wallet_idempotency_binding.sql")
         self.assertIn("prior_meta->>'currency_code' is distinct from p_currency_code", sql)
         self.assertIn("prior_type is distinct from p_transaction_type", sql)
+
+    def test_story_access_engine_supports_player_specific_conditions(self):
+        sql = self.read("supabase/migrations/20261202054304_hustle_player_story_access_engine.sql")
+        for condition in ("mission_completed", "discovery_exists", "decision_equals", "npc_trust_at_least", "world_event_active", "city_unlocked"):
+            self.assertIn(condition, sql)
+        self.assertIn("player_story_node_access", sql)
 
     def test_unreal_client_never_contains_service_role_secret(self):
         source = self.read("ENGINE/unreal/Plugins/HustleCityBackend/Source/HustleCityBackend/Private/HCGameApiSubsystem.cpp")
