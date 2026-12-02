@@ -232,3 +232,18 @@ Use the rolling city mystery handoff: Hustle City’s train robbery mystery is r
 Frank Maserati is the creator-designated global leader behind the overall structure. Keep this as author-level truth and do not reveal it in early player-facing content.
 
 Information records are distinct from collectible cards and permanent character identities. The exact intelligence fields remain under design; current candidates are Identity, Power & Status, Secret Locations, Meeting Locations and Contact & Access. Vehicle is not a required default field. Information-record trading is explicitly unresolved. Do not implement trading or create Supabase tables/migrations for it before creator approval. See `docs/story/GLOBAL_ORGANIZATIONS_CITY_ELITES_AND_PROGRESSIVE_INTELLIGENCE.md`.
+
+
+## 13. Personal finance, business accounting and city economy — Dec 2, 2026
+The creator directed that Hustle City support complete personal finances for NPCs and a connected citywide economy: checking/savings/cash, income, bills, budgets, savings, business revenue/expenses, payroll, employee/payroll history, business documents, ownership changes, banks and branches in multiple districts, currency exchanges, physical cash pickups/deposits and district-level money circulation. A large Downtown central-reserve institution analogous in function to a Federal Reserve-level institution is desired; its fictional name and exact powers remain open for creator approval.
+
+Architecture decision: do not create a table for every activity. Reuse the existing wallet account/transaction/entry ledger as the shared financial foundation, extending it carefully for NPC, household, business, district and financial-institution account owners. Use a small number of specialized supporting records only where needed. NPCs may autonomously evaluate and acquire businesses while the player is absent, but trusted services must validate eligibility, funds, due diligence, seller acceptance, escrow, obligations and ownership transfer before settlement.
+
+Existing finance-related foundations confirmed in Supabase: `wallet_accounts`, `wallet_transactions`, `wallet_entries`, `businesses`, `business_ownership`, `npc_profiles`, `npc_employment_assignments`, `npc_shopping_transactions`, `cities` and `districts`. Current wallet accounts are limited to player/crew ownership and the currency check currently covers HUSTLE_MONEY, DIAMONDS and POKER_CHIPS; WINGS is not yet included. Current business ownership requires a player owner. Banking, recurring bills, budgets, payroll, NPC ownership, financial institutions/branches and cash custody are not implemented.
+
+New design documents added on the NPC life simulation branch:
+- `AI/KNOWLEDGE/CITY_ECONOMY_FINANCE_FRAMEWORK.md`
+- Finance section in `database/DATA_MODEL.md`
+- FIN-001 through FIN-022 in `AI/KNOWLEDGE/NPC_LIFE_SIMULATION_SCENARIOS_AND_QA.md`
+
+**Status:** Planned / documented. No finance schema, migration, production account, bank, payroll or NPC business acquisition runtime has been deployed. Next implementation step is to audit and safely extend the shared account/ledger contract, then implement personal finance and business accounting in isolated, tested slices. No Unreal or playable-game testing is part of this phase.
