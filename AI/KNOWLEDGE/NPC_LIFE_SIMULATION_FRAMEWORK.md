@@ -166,3 +166,71 @@ Nearby/interacting NPCs use detailed animation and interaction; distant NPCs use
 
 ## Transit query helpers
 The database now exposes `get_next_transit_departures(stop_id, after, limit)`, which returns upcoming departures with scheduled, estimated and effective arrival/departure times plus a source label (scheduled, estimated or operator-observed). It also exposes active service-alert and active rail-crossing-state views. These are server-role-only.
+
+
+# NPC Conversation, Communication & Emotion Engine — v1
+
+## Requirement
+Every persistent NPC participates in a shared communication system. Communication is not limited to player-triggered dialogue. NPCs greet, chat, ask questions, joke, disagree, comfort, flirt only where age-appropriate and permitted, make plans, apologize, refuse, misunderstand, end conversations, and communicate by phone or text. The same identity and personality must remain recognizable across every interaction.
+
+## Existing database records are the foundation
+- `npc_personality_profiles.communication_style`, temperament, traits, quirks and conflict style shape how the NPC speaks.
+- `npc_need_states` supplies current mood/stress/energy and related state.
+- `npc_relationships` supplies trust, respect, familiarity and relationship type.
+- `npc_memory_records` supplies only the memories the NPC legitimately learned.
+- `npc_social_interactions` records the social event and outcome.
+- `npc_chat_threads`, `npc_chat_participants`, and `npc_chat_turns` store the conversation, participants, turn order, intent, emotion and context snapshot.
+- `npc_phone_sessions` links calls to the same conversation thread when appropriate.
+- Existing player-facing conversation/message records remain intact; NPC-to-NPC communication uses the NPC chat records.
+
+## Conversation lifecycle
+1. **Notice:** determine whether the NPC notices the other person, recognizes them, is available, and has a reason to engage.
+2. **Approach:** choose a socially appropriate distance, body orientation, attention and opening.
+3. **Opening:** greeting, introduction, follow-up, question, request, apology, or context-specific opener.
+4. **Exchange:** take turns; interpret what was actually said; respond using personality, relationship, mood, knowledge and social context.
+5. **Emotional shifts:** emotion can change during the exchange based on what is said and how it is received. A mood is not a permanent emotion.
+6. **Resolution:** conversation can end naturally, be interrupted, become tense, reach agreement, create a plan, or remain unresolved.
+7. **After-effect:** update social interaction outcome and create memory candidates for relevant moments only. Each participant's memory is independently bounded by what they heard, saw and understood.
+
+## Speech-act and conversation families
+The engine must support at least:
+- Greetings: hello, good morning, recognition, introductions, returning after absence, greeting a group.
+- Everyday talk: weather, commute, food, coffee, work, school, sports, music, fashion, neighborhood happenings and plans.
+- Questions and answers: information requests, clarification, curiosity, checking in and follow-up questions.
+- Humor: jokes, teasing among people with suitable familiarity, playful banter, sarcasm when appropriate, laughter and failed jokes.
+- Serious talk: work problems, family concerns, money stress, safety, conflict, grief, secrets and important decisions.
+- Support: encouragement, reassurance, sympathy, listening, advice when requested and offers of practical help.
+- Conflict: disagreement, irritation, boundaries, confrontation, refusal, apology, forgiveness and reconciliation.
+- Social coordination: invitations, accepting/declining, making plans, changing plans, promises and reminders.
+- Closings: goodbye, see you later, take care, good luck, conversation interrupted, polite exit, abrupt exit and follow-up commitment.
+- Phone/text: calls, missed calls, voicemail, brief texts and longer exchanges; same voice and relationship context as face-to-face conversation.
+
+## Emotion model
+Use a multi-dimensional, time-varying emotional state rather than a single permanent label. Support, at minimum:
+- Positive: happy, joyful, excited, amused, playful, affectionate, proud, grateful, hopeful, relieved, curious, calm and content.
+- Neutral/mixed: neutral, thoughtful, uncertain, distracted, embarrassed, nostalgic, conflicted and awkward.
+- Negative: sad, disappointed, lonely, worried, anxious, frustrated, irritated, angry, jealous, fearful, overwhelmed, ashamed and grieving.
+Emotion is expressed through wording, pace, volume, facial expression, gaze, posture, gesture and willingness to continue. Intensity and expression depend on personality, culture/context, relationship, privacy and situation. Do not make every NPC visibly dramatic. A person can hide, suppress, mask or misread an emotion.
+
+## Voice and attitude consistency
+Each NPC's communication style defines vocabulary range, sentence length, directness, warmth, humor frequency, formality, slang preference, listening behavior, interruption tendency and expressiveness. These are authored per character and adjusted by relationship and context; no district, race, age group or occupation should be assigned a single stereotyped voice. Characters can code-switch appropriately between friends, work, family and formal settings without losing identity.
+
+## Response decision inputs
+Before each turn, evaluate: current intent; conversation topic; speaker and listener identity; relationship; shared and private memories; what each person knows; mood/emotion/intensity; personality and communication style; current activity and time pressure; privacy/noise/crowd; social norms; age and consent/safety constraints; recent turns; and whether the NPC is willing/able to continue.
+The responder must not invent shared history, claim knowledge of unseen events, reveal another NPC's private memory, or treat rumor/inference as verified fact.
+
+## Engine layers and implementation strategy
+- **Layer A — deterministic social rules:** greeting eligibility, turn-taking, distance, interruption, availability, safety and conversation endings.
+- **Layer B — authored dialogue patterns:** reusable intent/response families with variable slots, tone and emotion variants. This provides a reliable free-first baseline.
+- **Layer C — optional language generation:** may produce varied natural wording from a constrained context packet. It is optional, budget-controlled and never the authority for world facts, memory writes, relationships or actions.
+- **Layer D — animation/performance:** Unreal drives face, gaze, gestures, posture, lip sync, voice and locomotion from the structured intent/emotion output. Animation never decides canonical facts.
+- **Layer E — memory and relationship effects:** validated outcomes are written through existing social and memory pipelines, with provenance.
+
+## Performance and continuity
+Do not generate dialogue for every NPC continuously. Conversation begins from proximity, recognition, a social event, a call/message, or an explicit player interaction. Nearby active conversations receive full turn resolution; distant conversations may be summarized into event records while preserving participants, outcome and memory candidates. Conversation state survives simulation-tier changes and reconnects.
+
+## Safety, privacy and boundaries
+Respect age-appropriate content, consent, personal boundaries, harassment/refusal outcomes, and sensitive/private information. NPCs may decline to talk, walk away, block calls, or ask someone to stop. Do not expose private player or NPC information merely because a character is nearby. Never use demographic identity as a shortcut for personality or dialogue.
+
+## QA acceptance
+A single NPC should sound recognizably like themselves across greeting, small talk, humor, serious talk, disagreement, apology and closing. Two NPCs with different personalities should respond differently to the same event. A conversation should change naturally when trust, familiarity, mood, time pressure or shared knowledge changes. NPCs must be able to initiate and end NPC-to-NPC conversations without player involvement.
