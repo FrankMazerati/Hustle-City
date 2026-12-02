@@ -22,7 +22,7 @@ Updated: 2026-12-02
 - Private-schema conversation membership helper prevents recursive RLS membership checks.
 - Wallet, card, collection, mission, discovery and decision database functions are deployed.
 - Source-backed NPC memory ingestion queue and scheduled worker are deployed.
-- All eight Hustle City migrations are recorded in Supabase migration history (including the pre-existing RLS event-trigger migration).
+- All nine Hustle City migrations are recorded in Supabase migration history (including the pre-existing RLS event-trigger migration).
 - Supabase security advisor no longer reports public execution of the auth profile trigger. RLS-without-policy INFO findings are expected for intentionally server-only tables. Performance advisor identifies no remaining unindexed foreign keys after adding the runtime-job scope index; unused-index notices are expected on a newly provisioned database with no real traffic.
 
 ## Implemented but not end-to-end tested with a real player session
@@ -35,7 +35,7 @@ Updated: 2026-12-02
 - Public NPC knowledge reads.
 - Cron worker processing a populated memory job.
 
-The cron worker was tested against an empty queue and returned zero processed jobs. No test player, NPC roster, mission content, card pack, or ownership rule was inserted just to simulate production data.
+The cron worker was tested against an empty queue and returned zero processed jobs; two scheduled cron executions were observed succeeding in the run history. No test player, NPC roster, mission content, card pack, or ownership rule was inserted just to simulate production data.
 
 ## Not yet complete
 
