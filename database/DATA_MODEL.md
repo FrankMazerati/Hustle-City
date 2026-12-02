@@ -73,3 +73,9 @@ The draft enables RLS on every application table and defines no permissive polic
 - `npc_ride_requests` represents cab/rideshare/friend pickup workflows.
 - Simulated transit data is not a live operator feed. External feed ingestion requires a validated source adapter and freshness/provenance checks.
 - See `AI/KNOWLEDGE/NPC_LIFE_SIMULATION_FRAMEWORK.md` for behavioral rules and `database/schema/003_npc_social_personality_transit.sql` for the schema.
+
+
+## Transit query helpers
+- `get_next_transit_departures(stop_id, after, limit)` returns a stop's upcoming departures and labels the data source.
+- `active_transit_service_alerts` and `active_rail_crossing_states` expose current disruption/crossing state for server-side simulation.
+- See `database/schema/004_npc_transit_query_helpers.sql`.
