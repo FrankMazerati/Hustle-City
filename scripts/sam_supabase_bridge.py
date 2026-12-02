@@ -72,13 +72,12 @@ class SupabaseBridge:
         accepted = []
         for job in jobs:
             job_type = job.get("job_type")
+            if job_type == "memory_ingestion":
+                # The scheduled database worker owns memory ingestion.
+                continue
             if job_type not in ALLOWED_JOB_TYPES:
-                # The SQL claim function already filters these; fail closed if
-                # an unexpected record is ever returned.
-                self.rpc("hustle_finish_runtime_job", {
-                    "p_job_id": job["id"], "p_success": False,
-                    "p_result": {}, "p_error": "Unsupported local SAM job type.",
-                })
+                # Fail closed if an unexpected job type is ever returned.
+                self._finish_remote(job["id"], False, {}, "Unsupported local SAM job type.")
                 continue
             remote_id = job["id"]
             attempt = int(job.get("attempts", 1))
