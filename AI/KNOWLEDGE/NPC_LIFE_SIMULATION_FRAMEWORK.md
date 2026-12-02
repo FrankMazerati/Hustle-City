@@ -162,3 +162,7 @@ A friendly but absent-minded NPC meets a coworker after work, chats about a week
 
 ## Simulation and performance
 Nearby/interacting NPCs use detailed animation and interaction; distant NPCs use scheduled/background transitions. Do not generate full dialogue for every ambient NPC every frame. Use deterministic decision rules, short context windows, event-driven interactions and memory summarization. Preserve continuity across simulation tiers. Every visible action reconciles with authoritative activity state, route, inventory and interaction records.
+
+
+## Transit query helpers
+The database now exposes `get_next_transit_departures(stop_id, after, limit)`, which returns upcoming departures with scheduled, estimated and effective arrival/departure times plus a source label (scheduled, estimated or operator-observed). It also exposes active service-alert and active rail-crossing-state views. These are server-role-only.
