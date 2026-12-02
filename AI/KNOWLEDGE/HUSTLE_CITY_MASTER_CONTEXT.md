@@ -247,3 +247,13 @@ New design documents added on the NPC life simulation branch:
 - FIN-001 through FIN-022 in `AI/KNOWLEDGE/NPC_LIFE_SIMULATION_SCENARIOS_AND_QA.md`
 
 **Status:** Planned / documented. No finance schema, migration, production account, bank, payroll or NPC business acquisition runtime has been deployed. Next implementation step is to audit and safely extend the shared account/ledger contract, then implement personal finance and business accounting in isolated, tested slices. No Unreal or playable-game testing is part of this phase.
+
+
+## 14. NPC wardrobes, personal belongings and household life — Dec 2, 2026
+Creator expanded NPC life requirements to include realistic wardrobes and clothing changes, closets/dressers, laundry, refrigerators/freezers, food, bathroom and personal hygiene supplies, appliances and shared household routines. NPCs change attire according to work, school, home, exercise, weather and social events; for example, business attire at work and casual clothes after returning home. A practical roughly one-month clothing rotation is desired, adjusted for life stage, income, work, preferences, storage and laundry access.
+
+Existing schema inspected: inventory_items is the item catalog; npc_inventory_items tracks NPC-owned items with worn/carried/stored/consumed/lost states; NPC shopping transactions record purchases; npc_households/memberships define household context; npc_need_states includes hunger, thirst and hygiene. Important gap: NPC inventory requires an NPC owner and cannot correctly represent shared household appliances, groceries or supplies. A deliberate shared household inventory owner model is required before implementation. Do not create one table per clothing/food/hygiene category.
+
+New framework: AI/KNOWLEDGE/NPC_WARDROBE_HOUSEHOLD_LIFE_FRAMEWORK.md, with HOME-001 through HOME-018 QA scenarios. Asset sourcing is free-first: audit existing project folders/catalog/reference photos; verify licenses; reuse confirmed project assets; use suitable free/open-license packs with commercial-use rights; create original modular clothing and material variants as needed. Reference photos are not automatically usable 3D assets.
+
+**Status:** Planned / documented. Existing catalog/inventory/shopping/household/needs foundations were inspected. No wardrobe, household stock, laundry, food spoilage, hygiene or clothing asset pipeline runtime has been implemented or deployed.
