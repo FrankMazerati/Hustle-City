@@ -23,6 +23,7 @@ The function validates the token with Supabase Auth and derives the player ID fr
 | GET `/bootstrap` | Player profile, characters, four wallet balances, Hustle City and its districts/active venues. |
 | GET `/discoveries/library` | The signed-in player's discoveries with safe claim summaries. Canonical-truth flags and evidence internals are omitted. |
 | GET `/missions/{mission_key}` | Available mission prompt and option payloads. Correctness bands and points are not sent to the client. |
+| GET `/story/available` | Evaluates authored story-node access conditions for the signed-in player and returns only available nodes. |
 | GET `/npcs/{npc_id}/knowledge` | NPC public profile and explicitly public memories. Private/shareable memories are not returned. |
 
 ## Mutation endpoints
@@ -66,3 +67,35 @@ This is a deterministic, source-backed memory ingestion worker. It does not call
 See `ENGINE/unreal/Plugins/HustleCityBackend/`. The plugin supplies a `UGameInstanceSubsystem` for bootstrap, wallet spending, pack opening, collection claims, missions, discoveries, decisions and NPC public knowledge. It accepts the player's access token from the game's Auth layer and the publishable key from project configuration.
 
 The plugin has not been compiled in Unreal Editor or tested in a packaged game in this environment.
+
+
+## Player-specific story access
+
+The shared story graph is filtered through player-specific conditions. The database evaluator supports nested `all`, `any`, and `not` rules, plus these leaf conditions:
+
+- `mission_completed` with `mission_key`
+- `discovery_exists` with `claim_key`
+- `decision_equals` with `decision_key` and `choice_key`
+- `npc_trust_at_least` with `npc_key` and authored `minimum`
+- `world_event_active` with `event_key`
+- `city_unlocked` with `city_slug`
+
+Unknown condition types fail closed. An empty condition object is open to all players, so only use it for intentionally public nodes. A node must also belong to an active story arc and have status `available` or `active`. Unlocked node access is recorded in `player_story_node_access`.
+
+Example authored rule:
+```json
+{
+  "all": [
+    { "type": "mission_completed", "mission_key": "district_case_01" },
+    {
+      "any": [
+        { "type": "discovery_exists", "claim_key": "clue_source_01" },
+        { "type": "decision_equals", "decision_key": "contact_route", "choice_key": "trusted_contact" }
+      ]
+    },
+    { "type": "npc_trust_at_least", "npc_key": "npc_contact_01", "minimum": 40 }
+  ]
+}
+```
+
+The minimum trust value is authored per rule, not a global assumed game balance. Keep canonical truth and hidden reveal material out of player-facing `node_payload`; place only content intended for the player who meets that node's access conditions.
