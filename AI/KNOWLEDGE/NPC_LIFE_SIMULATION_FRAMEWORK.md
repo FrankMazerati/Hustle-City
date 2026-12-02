@@ -234,3 +234,30 @@ Respect age-appropriate content, consent, personal boundaries, harassment/refusa
 
 ## QA acceptance
 A single NPC should sound recognizably like themselves across greeting, small talk, humor, serious talk, disagreement, apology and closing. Two NPCs with different personalities should respond differently to the same event. A conversation should change naturally when trust, familiarity, mood, time pressure or shared knowledge changes. NPCs must be able to initiate and end NPC-to-NPC conversations without player involvement.
+
+
+# NPC Conversation Orchestrator & Mobility Decision Planner — v1
+
+## Deployed database decision services
+Two read-only, server-only functions now provide the first runtime decision layer over existing records. Both are `STABLE SECURITY INVOKER`, use a fixed search path, and grant execution only to `service_role`.
+
+### `get_npc_conversation_context(npc_id, other_npc_id, at, topic_key)`
+- Requires two distinct active NPC identities.
+- Returns each participant's identity/public profile, personality profile, current needs/mood, and directed relationship to the other participant.
+- Returns up to 12 unexpired memories belonging to each NPC separately. The function never copies one NPC's memories into the other's packet.
+- Reuses the most recent active chat thread shared by both NPCs and returns its latest eight turns for continuity.
+- Returns explicit generation constraints: no shared-knowledge assumption, uncertain memories remain uncertain, personality and emotion are separate, and the context packet itself performs no writes.
+- This is the trusted server's input packet for the deterministic conversation orchestrator and optional constrained dialogue renderer. It does not generate words, open a thread, append a turn, alter a relationship, or write memories.
+
+### `plan_npc_mobility_options(npc_id, destination_location_key, depart_at, max_wait_minutes)`
+- Requires a known current location in `npc_activity_states`; it refuses to plan from an unknown origin.
+- Returns walking as a candidate requiring a validated pedestrian path; personal driving is eligible only with license, permission and an assigned vehicle.
+- Searches direct same-route/same-direction HCTA/HIM Rail timetable matches between exact origin and destination stop locations. Departure source is explicitly `scheduled`, `estimated`, or `operator_observed`; active service alerts are attached.
+- Lists taxi/rideshare and friend/family rides as request candidates only. It does not invent driver availability, consent, fare or ETA.
+- Includes active crossing constraints and road incidents touching the origin/destination or matched transit route.
+- Never changes location or creates a trip. A downstream route executor must validate geometry, transfers, accessibility, road closures, crossing state, driver/vehicle availability, child supervision, affordability and arrival before changing activity state.
+
+## Runtime boundary / remaining implementation
+The conversation renderer/orchestrator still needs to select intent, opener, turn-taking, emotional expression, safe exit and memory candidates, then persist accepted turns and interaction outcomes. The mobility planner still needs graph-based walking/road routes, first/last-mile and transfer search, vehicle/parking checks, taxi dispatch, ride consent, crossing-aware route execution, trip persistence and arrival validation. Neither function claims those downstream services are complete.
+
+No production NPC or transit records were seeded by this change. An empty database is reported honestly; a planner cannot produce real departures until HCTA/HIM Rail agencies, routes, stops, trips and stop times are populated.
