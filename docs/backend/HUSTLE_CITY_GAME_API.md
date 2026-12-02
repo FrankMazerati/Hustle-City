@@ -53,7 +53,7 @@ The database deliberately contains no invented pack prices, pack inventory, card
 
 ## Mission authoring
 
-Mission content is stored separately from scoring truth. The read endpoint returns `option_key` and `option_payload`, never `result_band` or `points`. The server resolves the selected option against the private scoring columns. Mission definitions and card options are not seeded yet, so mission endpoints are operational but will reject unconfigured mission keys.
+Mission content is stored separately from scoring truth. The read endpoint returns `option_key` and `option_payload`, never `result_band` or `points`. The server resolves the selected option against the private scoring columns. Mission definitions and card options are not seeded yet, so mission endpoints are operational but will reject unconfigured mission keys. A mission cannot be marked available unless Card 1 has exactly six options (two right, two middle, two wrong) and Cards 2–6 each have at least one enabled option.
 
 ## NPC memory worker
 
