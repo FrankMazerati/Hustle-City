@@ -257,3 +257,13 @@ Existing schema inspected: inventory_items is the item catalog; npc_inventory_it
 New framework: AI/KNOWLEDGE/NPC_WARDROBE_HOUSEHOLD_LIFE_FRAMEWORK.md, with HOME-001 through HOME-018 QA scenarios. Asset sourcing is free-first: audit existing project folders/catalog/reference photos; verify licenses; reuse confirmed project assets; use suitable free/open-license packs with commercial-use rights; create original modular clothing and material variants as needed. Reference photos are not automatically usable 3D assets.
 
 **Status:** Planned / documented. Existing catalog/inventory/shopping/household/needs foundations were inspected. No wardrobe, household stock, laundry, food spoilage, hygiene or clothing asset pipeline runtime has been implemented or deployed.
+
+
+## 15. Luxury lifestyles, street fashion and street-economy NPCs — Dec 2, 2026
+Creator clarified that Hustle City fashion must include more than business suits: expensive tailored suits, luxury shoes, designer streetwear, gold and platinum chains, platinum/gold bracelets, luxury watches, diamond earrings, rings, grooming and fragrance. Frank Maserati, his team and affiliates should have distinctive high-end wardrobes and lifestyle presentation, but wealthy NPCs can be formal, understated, flashy or streetwear-oriented.
+
+Wardrobe/style families include executive tailoring, luxury streetwear/player looks, jewelry-forward flashy luxury, nightlife/glamour, independent street hustler, everyday/budget and housing-insecure practical wardrobes. Support varied adult fictional roles and circumstances such as pimps, sex workers, hustlers, players, independent street hustlers, panhandlers/beggars and people experiencing homelessness, with individual personalities, boundaries, schedules, relationships, finances, goals and clothing preferences. Do not force stereotypes or infer character/wealth from appearance. Adult-only and non-explicit handling for sex-work-related roles.
+
+Some NPCs are aspirational/background city population: luxury shoppers, airport travelers with luggage, hotel guests, vacationers, business visitors and event attendees. They should have coherent travel, spending, baggage and schedule continuity without all needing mission-level story depth.
+
+See NPC_WARDROBE_HOUSEHOLD_LIFE_FRAMEWORK.md for full style families, jewelry item attributes, grooming, class/economic circumstance separation, background travelers and QA. Status remains planned/documented; no new assets, catalog items, wardrobe runtime or financial records deployed.
