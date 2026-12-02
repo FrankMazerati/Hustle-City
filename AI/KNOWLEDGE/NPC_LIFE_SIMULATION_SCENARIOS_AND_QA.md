@@ -125,3 +125,30 @@ Dialogue generation, voice synthesis, lip-sync and Unreal facial/gesture integra
 | FIN-021 | Financial privacy | NPC and business financial records remain private | Ordinary client roles denied; server-side authorization enforced |
 | FIN-022 | Correction/reversal | Erroneous posted payment is corrected through reversal | Original entry remains; reversal is traceable and balanced |
 
+
+
+## NPC wardrobe, personal belongings and household life QA
+
+**Status:** Scenario definitions only; runtime tests are not yet implemented.
+
+| ID | Scenario | Expected behavior | Required assertions |
+|---|---|---|---|
+| HOME-001 | Business attire to casual | Office worker changes from suit to casual clothes after returning home | Suitable private location; old outfit stored; new outfit worn |
+| HOME-002 | Work uniform | Employee wears required uniform during shift and changes after shift | Dress code, uniform availability, cleanliness and schedule |
+| HOME-003 | Month wardrobe target | NPC has a varied, affordable rotation | Not a forced identical 30-outfit set; respects budget, storage and preferences |
+| HOME-004 | Outfit compatibility | Planner selects compatible clothing layers and slots | No incompatible duplicate slots |
+| HOME-005 | Dirty clothes | Dirty clothing cannot be selected as clean workwear | Cleanliness and laundry queue consistent |
+| HOME-006 | Laundry | NPC washes, dries and stores clothes | Detergent consumed; machine and item states correct |
+| HOME-007 | No clean uniform | NPC uses spare, launders or reports issue | No magically cleaned/fabricated uniform |
+| HOME-008 | Closet capacity | Storage capacity is respected | Items remain locatable; no silent deletion |
+| HOME-009 | Grocery restock | Household member shops, carries bags home and stores goods | Shopping, financial settlement and stock reconcile |
+| HOME-010 | Food spoilage | Expired food is not selected for meals | Expiry, storage and spoilage enforced |
+| HOME-011 | Shared household stock | Authorized family/roommates use common supplies | Household access and private ownership respected |
+| HOME-012 | Personal hygiene | NPC follows age-appropriate hygiene routine | Needs, fixtures, supplies and privacy respected |
+| HOME-013 | Supplies exhausted | Household runs out of soap, paper goods or detergent | No infinite supplies; replenishment/fallback recorded |
+| HOME-014 | Appliance unavailable | Broken washer/fridge/stove changes routine | Valid recovery; no impossible appliance use |
+| HOME-015 | Household coordination | Members coordinate meals, chores, bathroom and laundry | Conflicts resolved; assignments age-appropriate |
+| HOME-016 | Day-off freestyle | NPC chooses laundry, shopping, cooking, recreation or rest | Choice respects needs, resources and preferences |
+| HOME-017 | Asset provenance | Clothing asset used only with verified license | Provenance and usage rights recorded |
+| HOME-018 | Background continuity | Distant NPC household state advances efficiently | Summaries preserve state; no unbounded event growth |
+
