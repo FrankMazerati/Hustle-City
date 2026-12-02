@@ -99,3 +99,7 @@ Example authored rule:
 ```
 
 The minimum trust value is authored per rule, not a global assumed game balance. Keep canonical truth and hidden reveal material out of player-facing `node_payload`; place only content intended for the player who meets that node's access conditions.
+
+
+## Local SAM bridge
+The trusted local SAM/Ollama runtime can claim non-memory proposal jobs through `hustle_claim_agent_runtime_jobs`. The workstation bridge is documented in `docs/backend/LOCAL_SAM_SUPABASE_BRIDGE.md`. It stores the service-role key only in the workstation environment, creates local proposal tasks, and returns a result to Supabase only after local independent QA approval. It does not apply proposals to canonical game state. The scheduled database worker continues to handle source-backed NPC memory ingestion separately.
