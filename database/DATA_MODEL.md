@@ -106,3 +106,11 @@ The draft enables RLS on every application table and defines no permissive polic
 - Planned capabilities include NPC/household/business/district/institution accounts; checking and savings account purposes; recurring bills and budgets; business income/expenses; payroll linked to `npc_employment_assignments`; banks and branches; currency exchanges; physical cash custody; financial documents; NPC-capable business ownership and acquisition; district fund accounts and reporting.
 - Autonomous NPC business purchases require eligibility, due diligence, offer acceptance, sufficient funds/approved financing, escrow/settlement, ownership history and atomic closing.
 - See `AI/KNOWLEDGE/CITY_ECONOMY_FINANCE_FRAMEWORK.md`. This is planned/documented only; no new finance schema or runtime is claimed implemented.
+
+
+## NPC wardrobe, personal belongings and household life
+- inventory_items is the shared item catalog; npc_inventory_items tracks individually owned NPC items and supports worn, carried, in-bag, in-vehicle, stored-at-home, consumed and lost states.
+- Existing shopping, household membership, needs and schedules provide reusable foundations.
+- npc_inventory_items requires an NPC owner and cannot represent shared household stock/appliances. Implementation must choose a generalized inventory-owner model or one household inventory instance structure; do not create per-category tables.
+- Wardrobe, outfit selection/change, laundry, closet/dresser/hamper storage, refrigerator/pantry stock, food spoilage, hygiene supplies, household chores and asset licensing are specified in AI/KNOWLEDGE/NPC_WARDROBE_HOUSEHOLD_LIFE_FRAMEWORK.md.
+- Status: planned/documented; no new tables or runtime have been deployed for this system.
