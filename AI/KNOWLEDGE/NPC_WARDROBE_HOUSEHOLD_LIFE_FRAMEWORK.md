@@ -173,3 +173,63 @@ Model financial condition separately from style and personality. A practical cla
 ### Aspirational and background NPCs
 Some NPCs exist primarily to make the city feel upscale, active and aspirational: luxury shoppers, hotel guests, airport travelers, business visitors, wealthy residents, vacationers, event attendees and people arriving with luggage. They still need coherent schedules, travel purpose, budgets or employer-paid expenses, hotel/home destinations, baggage, shopping and departure plans. They need not all be mission characters or have deep bespoke story arcs, but their activities should be internally consistent and persist at the appropriate simulation tier.
 
+
+
+## 15. Urban culture, hood swagger and streetwear design
+
+Hustle City is an urban-based city-life game. Urban fashion and neighborhood style are core visual identity—not a minor subcategory beneath formal luxury. Build a broad, mixable urban wardrobe library for men, women and gender-diverse adult NPCs, with age-appropriate everyday clothing for younger characters.
+
+### Urban clothing and silhouette library
+- Jackets and outerwear: puffer/bubble, varsity/letterman, leather, denim, bomber, track, windbreaker, parka, trench, luxury statement coats and weather layers.
+- Hoodies and tops: pullover, zip, oversized and fitted hoodies; crewnecks; original graphic T-shirts; plain premium tees; longline/fitted tees; polos; sports jerseys; flannels and layered shirts.
+- Pants and shorts: baggy/relaxed denim, slim/straight jeans, cargo pants, track pants, joggers, work pants, designer denim, shorts and tailored streetwear trousers. Optional low-slung/sagging silhouettes have adjustable rise and fit; personal style choice, never a universal default.
+- Belts: leather, canvas/web, statement buckles, chain belts and practical work belts.
+- Headwear: fitted caps, snapbacks, adjustable caps, beanies, bucket hats, brimmed hats, durags, headwraps and seasonal headwear.
+- Footwear: basketball/retro sneakers, high/low tops, designer sneakers, skate shoes, boots, work boots, slides, sandals and dress shoes.
+- Jewelry/accessories: layered chains, Cuban links, pendants, medallions, nameplates, watches, bracelets, rings, diamond studs/hoops, sunglasses, glasses, crossbody bags and backpacks.
+- Bags: luxury handbags, shoulder bags, totes, crossbody bags, clutches, backpacks, duffels, weekender bags, luggage and work bags. Suitable bags function as inventory containers with capacity and contents.
+
+### Original apparel design
+Create original Hustle City apparel collections: district-inspired graphics, fictional labels, city typography, original emblems, fictional sports/team motifs, luxury minimal marks, statement typography and street-art-inspired patterns. Avoid copying protected logos or signature brand designs. Each design supports approved colorways, print placement, cut, fabric, fit and rarity. Reuse garment meshes with multiple original graphic/material variants.
+
+### Swagger and presentation
+Swagger is individual expression through posture, gait, gestures, confidence and social context—not simply expensive clothes. NPCs can be relaxed, confident, flashy, reserved, athletic, playful, tough, elegant or understated. Strong swagger can exist in affordable clothing; luxury does not automatically confer confidence or respect. Support diverse bodies and mobility needs.
+
+### Bougie women and companion dogs
+Include affluent and fashion-forward women with varied coordinated outfits, dresses, premium denim, leggings, statement coats, heels or luxury sneakers, handbags, sunglasses, jewelry, hair styling, nails and grooming. Some own or care for dogs. Dogs are living companions, not fashion props: pet identity, temperament, household, feeding, water, walks, bathroom breaks, grooming, vet visits, safe transport, pet supplies and pet-friendly venue rules matter. Optional pet accessories/clothing must be comfort- and safety-appropriate. Current schema audit found no dedicated pet/animal tables; this remains planned, not implemented.
+
+### Asset creation and selection
+Use modular clothing meshes and variants: jacket base + materials; cap + patch variants; sneaker base + colorways; pants cuts + waist/rise variations; tee + original graphics; belts + buckle combinations; jewelry and bags. Record provenance and licenses. Outfit generation uses preference, age, owned inventory, budget, weather, neighborhood, activity, group, event and condition. Neighborhood culture informs available style and stores but never forces every resident into one look.
+
+
+## 16. Youth, teen and young-adult urban culture
+
+Hustle City has visible youth communities and intergenerational hip-hop culture. Build distinct age-aware communities whose members have their own fashion, music interests, friendships, hangouts, schedules and aspirations. Age is a hard simulation constraint, not just a label.
+
+### Age bands and autonomy
+- **13–17: teens/minors.** School attendance, guardians/household rules, age-appropriate part-time or community activities where permitted, homework, sports, skate parks, youth centers, supervised events, public hangouts and safe travel arrangements. No adult nightlife, adult work roles, sexualized styling or adult relationship systems.
+- **18–21: young adults.** College/training/work, independent or family living, part-time/full-time jobs, music and creative scenes, skateboarding, shopping, social events and nightlife only where legally permitted.
+- **22–25: emerging adults.** Careers, creative projects, businesses, relationships, independent households, nightlife and community leadership.
+- **25–35: established hip-hop generation.** Artists, producers, DJs, dancers, promoters, designers, entrepreneurs, neighborhood mentors, venue owners, parents and community figures. Culture includes studio sessions, events, fashion drops, business ventures, mentoring and social networks.
+
+The requested age ranges overlap; use these explicit bands so a 13-year-old and a 21-year-old are not treated as the same life stage. A 25-year-old may be in the emerging-adult band while participating in the broader 25–35 hip-hop community. Community affiliation never overrides age-based access rules.
+
+### Youth subcultures and style identities
+- **Hip-hop kids:** oversized/fitted graphic tees, hoodies, varsity jackets, puffer coats, tracksuits, baggy jeans, cargo pants, sneakers, caps, beanies, backpacks and age-appropriate accessories. No single uniform.
+- **Skateboard kids:** skate shoes, durable relaxed pants, shorts, graphic tees, hoodies, flannels, beanies, caps, protective gear and boards with individual deck art.
+- **Bookbag crews:** backpacks, messenger bags, notebooks, headphones, books and suitable devices, sneakers, hoodies, layered casual clothing, pins/patches; interests can include study, music, art, gaming, comics or technology.
+- **Anime-inspired kids and young adults:** original anime-inspired graphic tees, hoodies, jackets, backpacks, pins, patches, character-color palettes, collectibles and convention outfits. Use original or properly licensed designs.
+- **Creative hybrids:** dancers, beatmakers, aspiring rappers, DJs, graffiti/street artists, photographers, gamers, fashion designers, sneaker collectors and sports fans can cross subculture boundaries.
+
+These are interest/style communities, not personality stereotypes. NPCs may belong to multiple groups, change interests or avoid labels.
+
+### Activities and places
+Provide age-appropriate gathering places: skate parks, basketball courts, recreation centers, school grounds during permitted hours, libraries, community centers, all-ages music events, youth dance programs, art spaces, record/music shops, sneaker and clothing stores, comic/anime shops, gaming spaces and family-friendly restaurants. Adult-only venues/events enforce age restrictions. Teens have plausible school schedules, guardian expectations and safe travel choices.
+
+### Social bonds and safeguarding
+Track friendships, classmates, teammates, creative collaborators, rivalries, mentors, siblings and neighborhood connections. Group identity can influence music, clothing and hangouts but never makes all members identical. Model inclusion, peer pressure, loyalty, conflict resolution, positive mentorship and changing friendships with appropriate boundaries. Do not equate youth crews or fashion with criminality.
+
+Minor NPCs cannot be assigned adult-only jobs/venues, sexual content, adult dating/sexual relationships or exploitative interactions. Do not expose minors to predatory recruitment systems. Keep youth activities non-explicit and age-appropriate. Criminal involvement, if present in story, must never be inferred solely from race, clothing, music taste, neighborhood or group membership. Provide safe routes, guardian context and help-seeking options.
+
+### Wardrobe and budget realism
+Teen wardrobes may be guardian-funded, gift-funded, allowance-funded or based on permitted earnings; young adults may have mixed income and household support. Clothing is owned inventory acquired through purchases, gifts, hand-me-downs, repairs and laundry. Do not generate unlimited designer goods. A teen may prize one pair of sneakers or a favorite hoodie; another may prefer thrifted clothes or school/team apparel. Fit, growth, dress codes, weather and activity affect selection.
