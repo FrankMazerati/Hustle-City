@@ -139,3 +139,37 @@ Nearby NPCs resolve outfit changes, meals, hygiene and object interactions in de
 ## 13. Completion status
 
 This document is a design contract only. Existing catalog, NPC inventory, shopping, household, needs and schedule foundations were inspected. No wardrobe planner, household inventory ownership model, laundry service, food stock manager, hygiene routine engine or clothing visual asset pipeline has been implemented or deployed.
+
+
+## 14. Luxury, street style and Hustle City street-economy wardrobes
+
+The wardrobe system must represent far more than office suits. Clothing, jewelry, footwear, grooming and presentation communicate personal taste, profession, resources, aspiration, affiliations and social context. Wealth is not synonymous with formalwear.
+
+### Style families (mixable, not rigid classes)
+- **Executive / tailored luxury:** bespoke suits, custom shirts, premium coats, silk/cashmere, leather shoes, designer belts, luxury watches and discreet jewelry.
+- **Luxury streetwear / player style:** designer denim, premium fitted tees, hoodies, tracksuits, leather jackets, statement sneakers, rare footwear, oversized outerwear, high-end bags and coordinated accessories.
+- **Jewelry-forward / flashy luxury:** substantial gold or platinum chains, pendants, Cuban links, tennis chains, platinum or gold bracelets, rings, diamond earrings/studs, luxury watches and custom pieces. Pieces have material, karat/purity where applicable, stone, weight/value tier, provenance and authenticity status.
+- **Nightlife / performance / glamour:** bold dresses and coordinated sets, statement outerwear, heels or designer boots, elaborate hair/makeup, fragrance, jewelry, stage/club looks and event-specific outfits.
+- **Independent hustler / street entrepreneur:** practical but expressive streetwear, carefully chosen statement pieces, clean footwear, functional bags, weather layers and work-appropriate alternatives.
+- **Working / everyday / budget style:** workwear, uniforms, practical shoes, affordable casual clothing, second-hand pieces, repaired garments and personal touches.
+- **Housing-insecure / survival wardrobes:** weather-appropriate layers, durable footwear, practical bags and limited storage; individual circumstances vary. Do not reduce people experiencing homelessness to a single ragged appearance.
+
+These style families are not mutually exclusive and do not automatically follow economic class. An affluent NPC may prefer simple streetwear; a lower-income NPC may save for one prized watch or chain; an independent hustler may dress sharply without being wealthy. Appearance must not reveal a person's exact account balance.
+
+### Jewelry and luxury possessions
+Jewelry is a real inventory asset, not just a texture. Track owner, item definition, material, authenticity, condition, estimated value band, acquisition source, storage/wear state, insurance or appraisal where relevant, and loss/theft/resale history. High-value items can be kept in a home safe, bank safe-deposit service or secure storage and worn selectively. Do not create a unique jewelry table for every kind of chain, bracelet, earring or watch; use catalog definitions and owned item instances with validated typed metadata.
+
+### Grooming, fragrance and presentation
+NPC presentation may include haircut/style, facial hair, nails, skincare, makeup, shaving, dental care, fragrance and clothing care. Preferences vary by person, culture, occupation, event and budget. Premium grooming services and products are available to those who choose and can afford them; basic hygiene remains important across all economic circumstances. Fragrance is a preference and grooming detail, not a substitute for hygiene.
+
+### Fictional street-economy roles and daily life
+Support varied adult NPC roles and identities such as pimps, sex workers, hustlers, players, independent street hustlers, panhandlers, beggars, street vendors, informal workers and people experiencing homelessness. These are role/context tags, not fixed personality templates. The system should model agency, relationships, personal goals, safety, boundaries, income variability, expenses, housing situation, work hours, rest days, mobility and personal style. Sex-work-related content stays non-explicit and adult-only; do not sexualize minors or depict coercion as consent.
+
+A pimp or player may present as flashy, understated, polished or ordinary. A sex worker may have workwear, off-duty clothing and event looks, with privacy and safety considerations. An independent hustler may invest in footwear, a coat, a watch or a chain as a personal priority. A panhandler or person sleeping outdoors may still have pride, preferences, clean favorite clothing and valued possessions. Never infer criminality, exploitation, intelligence, hygiene or personality from class, job label or clothing.
+
+### Social class and economic circumstance
+Model financial condition separately from style and personality. A practical class/economic profile can summarize housing security, income stability, disposable income, assets/liabilities, access to services and financial resilience. Use the existing financial framework and personal/household accounts rather than duplicating balances. Suggested circumstance bands are ultra-wealthy, affluent, financially comfortable, working/middle income, low income, precarious/housing-insecure and unhoused. These bands are descriptive and can change over time; do not make them permanent NPC identity labels.
+
+### Aspirational and background NPCs
+Some NPCs exist primarily to make the city feel upscale, active and aspirational: luxury shoppers, hotel guests, airport travelers, business visitors, wealthy residents, vacationers, event attendees and people arriving with luggage. They still need coherent schedules, travel purpose, budgets or employer-paid expenses, hotel/home destinations, baggage, shopping and departure plans. They need not all be mission characters or have deep bespoke story arcs, but their activities should be internally consistent and persist at the appropriate simulation tier.
+
