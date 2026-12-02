@@ -40,7 +40,7 @@ This framework extends the existing `npc_profiles`, `npc_memory_records`, `npc_r
 ## Routine generation
 - Resolve the NPC's local timezone from their schedule template (Hustle City default: `America/Chicago`).
 - Select the active template by effective date and template priority; use the default template if no specialized template applies.
-- Expand recurring entries for the current local date using ISO weekday mapping: Monday=1 through Sunday=7.
+- Expand recurring entries for the current local date using ISO weekday mapping: Sunday=0, Monday=1 through Saturday=6 (PostgreSQL day-of-week numbering).
 - Resolve conflicts by explicit priority, then fixed commitments (school/work/appointments), then optional activities.
 - Calculate departure time from route estimate plus the entry's travel buffer. Do not schedule arrival after the commitment start.
 - Generate a route plan and ordered stops for walking, bicycle, personal vehicle, HCTA bus, HIM Rail, taxi/rideshare, passenger ride, or watercraft.
@@ -96,3 +96,10 @@ All 12 new tables have RLS enabled. No anon/authenticated policies are created; 
 - **Repository package:** schema and framework documentation committed on a feature branch.
 - **Not implemented yet:** schedule expansion worker, route planner, transit timetable integration, location validator, recovery worker, and NPC seed population.
 - **Next build sequence:** schedule resolver → route planner → activity state machine → exception/recovery handler → simulation-tier scheduler → census/QA tooling.
+
+
+## Integrity refinements
+- A person can move between households over time; only one active/temporarily-away household membership is permitted at once.
+- Only one active schedule template may be marked default per NPC.
+- Only one active employment assignment may be marked primary per NPC; additional jobs remain supported.
+- Foreign-key lookup indexes are included for household locations, school/workplace locations, vehicles, routes and schedule destinations.
