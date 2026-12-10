@@ -63,12 +63,10 @@ class HustleBackendContractTests(unittest.TestCase):
         self.assertIn("player_story_node_access", sql)
 
     def test_story_access_helper_is_executable_only_by_trusted_backend(self):
-        sql = self.read("supabase/migrations/20261202054304_hustle_player_story_access_engine.sql")
-        self.assertIn("revoke all on function private.hustle_eval_story_condition(uuid,jsonb) from public,anon,authenticated", sql)
+        sql = self.read("supabase/migrations/20261202054312_hustle_story_access_runtime_permissions.sql")
+        self.assertIn("grant usage on schema private to service_role", sql)
         self.assertIn("grant execute on function private.hustle_eval_story_condition(uuid,jsonb) to service_role", sql)
-        forward = self.read("supabase/migrations/20261210180000_fix_story_access_helper_service_role.sql")
-        self.assertIn("grant execute on function private.hustle_eval_story_condition(uuid,jsonb) to service_role", forward)
-
+        self.assertIn("revoke all on function private.hustle_eval_story_condition(uuid,jsonb) from public,anon,authenticated", sql)
     def test_story_arc_reveal_boundary_is_an_additional_gate(self):
         sql = self.read("supabase/migrations/20261202054442_hustle_story_arc_reveal_boundaries.sql")
         self.assertIn("n.reveal_boundary->'access_conditions'", sql)
