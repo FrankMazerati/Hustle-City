@@ -10,7 +10,7 @@ Verified: 2026-12-10.
 
 - 106 application tables in `public`.
 - Row Level Security enabled on all 106/106 tables.
-- 22 migrations recorded in Supabase migration history.
+- 23 migrations recorded in Supabase migration history.
 - Twelve Hustle City district records exist and retain stable UUIDs.
 - The current district canon is: Entertainment, Downtown, Hustle, Trappa, Transportation, Swagger, Diamond, Medical, After Hours, Industrial, Information, and TWELVE.
 - World, city, and district scope records are present.
@@ -24,7 +24,7 @@ This snapshot includes the foundation plus subsequent backend and NPC/transit mi
 
 - `supabase/migrations/20261202053041_hustle_city_foundation.sql`
 - `supabase/migrations/20261202053104_hustle_city_foreign_key_indexes.sql`
-- `supabase/migrations/20261210235600_align_hustle_city_canonical_districts.sql`
+- `supabase/migrations/20261210235630_align_hustle_city_canonical_districts.sql`
 
 The forward district migration preserves existing district UUIDs while replacing the obsolete Financial and Police names with Information and TWELVE, and reorders Industrial/Information to match the current canon.
 
