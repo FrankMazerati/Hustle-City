@@ -48,9 +48,10 @@ class HustleBackendContractTests(unittest.TestCase):
 
     def test_privileged_wallet_function_is_service_role_only(self):
         sql = self.read("supabase/migrations/20261202053522_hustle_player_services_security.sql")
-        self.assertRegex(sql, "revoke all on function public.hustle_wallet_apply_delta")
-        self.assertRegex(sql, "grant execute on function public.hustle_wallet_apply_delta")
-        self.assertNotRegex(sql, "grant execute on function public.hustle_wallet_apply_delta")
+        self.assertIn("revoke all on function public.hustle_wallet_apply_delta", sql)
+        self.assertIn("grant execute on function public.hustle_wallet_apply_delta", sql)
+        self.assertIn("to service_role", sql)
+        self.assertNotIn("to authenticated", sql)
 
     def test_wallet_idempotency_key_is_bound_to_payload(self):
         sql = self.read("supabase/migrations/20261202054115_hustle_wallet_idempotency_binding.sql")
