@@ -51,7 +51,7 @@ begin
  end loop;
  return result;
 end $$;
-revoke all on function private.hustle_eval_story_condition(uuid,jsonb) from public,anon,authenticated;
-grant execute on function private.hustle_eval_story_condition(uuid,jsonb) to service_role;
+revoke all on function private.hustle_eval_story_condition(uuid,jsonb) from public,anon,authenticated,service_role;
+grant execute on function private.hustle_eval_story_condition(uuid,jsonb) to postgres;
 revoke all on function public.hustle_get_available_story_nodes(uuid) from public,anon,authenticated;
 grant execute on function public.hustle_get_available_story_nodes(uuid) to service_role;
