@@ -766,9 +766,9 @@ cross join (values
  ('diamond','Diamond',7),
  ('medical','Medical',8),
  ('after-hours','After Hours',9),
- ('financial','Financial',10),
+ ('information','Information',10),
  ('industrial','Industrial',11),
- ('police','Police',12)
+ ('twelve','TWELVE',12)
 ) as v(slug,name,sort_order)
 where c.slug='hustle-city'
 on conflict (city_id,slug) do update set name=excluded.name,district_order=excluded.district_order;
