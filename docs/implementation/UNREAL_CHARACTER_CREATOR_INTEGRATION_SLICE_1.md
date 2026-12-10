@@ -7,7 +7,16 @@
 
 ## Repository integration gate
 
-Before adding engine source, identify and verify the actual `.uproject`, its engine version, module name, existing character base class, UI framework (UMG/CommonUI), and asset conventions. Do not create a second Unreal project or a disconnected sample. The GitHub code-search index did not expose a project tree in this inspection, so the exact engine paths and module names remain unverified.
+The existing Unreal project scaffold has now been located on the open PR #11 branch `knowledge-library-foundation`:
+- Project: `ENGINE/unreal/HustleCity.uproject`
+- Runtime module: `HustleCity`
+- Module rules: `ENGINE/unreal/Source/HustleCity/HustleCity.Build.cs`
+- Existing character base: `AHCPlayerCharacter`
+- Existing game mode: `AHustleCityGameMode`
+
+This is a source-branch discovery, not proof that the project is already present on `main`: PR #11 is still blocked by conflicts and must be reconciled before this feature can build on the default branch. The `.uproject` currently has an empty `EngineAssociation`, so the exact UE5 minor version remains unpinned. The inspected scaffold does not yet establish a production UMG/CommonUI creator screen or verified character asset conventions.
+
+Do not create a second Unreal project or a disconnected sample. Once PR #11 is salvaged and the selected UE5 installation is available, integrate this feature into the existing `HustleCity` module and verify it with an Editor build.
 
 ## Runtime ownership
 
