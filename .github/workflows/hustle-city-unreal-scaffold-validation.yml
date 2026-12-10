@@ -1,0 +1,27 @@
+name: Hustle City Unreal Scaffold Validation
+
+on:
+  pull_request:
+    paths:
+      - "ENGINE/unreal/**"
+      - "tests/test_unreal_project_scaffold.py"
+      - ".github/workflows/hustle-city-unreal-scaffold-validation.yml"
+  push:
+    branches:
+      - main
+      - feature/unreal-project-scaffold-salvage
+    paths:
+      - "ENGINE/unreal/**"
+      - "tests/test_unreal_project_scaffold.py"
+      - ".github/workflows/hustle-city-unreal-scaffold-validation.yml"
+
+jobs:
+  scaffold-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate project files and input bindings
+        run: python -m unittest discover -s tests -p "test_unreal_project_scaffold.py"
