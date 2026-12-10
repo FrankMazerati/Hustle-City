@@ -14,7 +14,7 @@ Deno.serve(async(req:Request)=>{
  const player=ad.user.id, admin=createClient(url,secret,{auth:{persistSession:false,autoRefreshToken:false}});
  try{
   const pathname=new URL(req.url).pathname, marker="/game-api/";
-  const path=pathname.includes(marker)?pathname.split(marker)[1].replace(/\/+$/,""):"";
+  const path=pathname.includes(marker)?pathname.split(marker)[1].replace(/\\/+$/,""):"";
   if(req.method==="GET"&&path==="health") return reply({ok:true,service:"hustle-city-game-api",contract_version:"1.0.0"});
   if(req.method==="GET"&&path==="bootstrap"){
    const [profile,characters,wallets,city]=await Promise.all([
@@ -40,11 +40,12 @@ Deno.serve(async(req:Request)=>{
    const missionKey=decodeURIComponent(path.slice("missions/".length));
    if(!missionKey||missionKey.includes("/")) return fail("Mission key required");
    const [mission,options]=await Promise.all([
-    admin.from("mission_definitions").select("mission_key,title,city_id,district_id,definition_payload").eq("mission_key",missionKey).eq("is_available",true).maybeSingle(),
+    admin.from("mission_definitions").select("mission_key,title,city_id,district_id").eq("mission_key",missionKey).eq("is_available",true).maybeSingle(),
     admin.from("mission_card_options").select("card_number,option_key,option_payload").eq("mission_key",missionKey).eq("is_enabled",true).order("card_number")
    ]);
    if(mission.error||options.error||!mission.data) return fail("Mission content unavailable",404);
-   return reply({mission:mission.data,options:options.data??[],scoring:{right:100,middle:50,wrong:0},card_one_choices:2});
+   // Result bands and score values stay server-side; only authored player-facing option text is returned.
+   return reply({mission:mission.data,options:options.data??[]});
   }
   if(req.method==="GET"&&path.startsWith("npcs/")&&path.endsWith("/knowledge")){
    const npcId=path.split("/")[1]; if(!npcId) return fail("NPC id required");
