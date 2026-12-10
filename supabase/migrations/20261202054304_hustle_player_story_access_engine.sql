@@ -1,4 +1,3 @@
-
 create table public.player_story_node_access(id uuid primary key default gen_random_uuid(),player_id uuid not null references public.profiles(id) on delete cascade,story_node_id uuid not null references public.story_nodes(id) on delete cascade,access_snapshot jsonb not null default '{}'::jsonb,first_unlocked_at timestamptz not null default now(),last_evaluated_at timestamptz not null default now(),unique(player_id,story_node_id));
 create index player_story_node_access_player_time_idx on public.player_story_node_access(player_id,first_unlocked_at desc);
 alter table public.player_story_node_access enable row level security;
@@ -52,7 +51,7 @@ begin
  end loop;
  return result;
 end $$;
-revoke all on function private.hustle_eval_story_condition(uuid,jsonb) from public,anon,authenticated,service_role;
-grant execute on function private.hustle_eval_story_condition(uuid,jsonb) to postgres;
+revoke all on function private.hustle_eval_story_condition(uuid,jsonb) from public,anon,authenticated;
+grant execute on function private.hustle_eval_story_condition(uuid,jsonb) to service_role;
 revoke all on function public.hustle_get_available_story_nodes(uuid) from public,anon,authenticated;
 grant execute on function public.hustle_get_available_story_nodes(uuid) to service_role;
