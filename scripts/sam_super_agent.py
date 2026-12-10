@@ -1,4 +1,4 @@
-"""Local-first three-role Hustle City autonomous build pipeline.
+"""Local-first single-SAM staged Hustle City development pipeline.
 
 Requires Python 3.11+, git, and a reachable local Ollama server.
 The runner never reads secrets into model prompts and only accepts text patches
@@ -21,6 +21,7 @@ ALLOWED = ("SHARED_CORE/", "tools/shared_core/", "tests/", "ENGINE/unreal/Source
 PROTECTED = (".github/", "scripts/", "agents/runtime/", "AI/KNOWLEDGE/", "data/", ".git/")
 MODEL = os.getenv("SAM_OLLAMA_MODEL", "").strip()
 OLLAMA = os.getenv("OLLAMA_HOST", "http://127.0.0.1:11434").rstrip("/")
+MODEL_CALL_LOCK = threading.Lock()
 
 def utc():
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
@@ -41,7 +42,9 @@ def model_json(role, system, prompt, timeout=MAX_TASK_SECONDS):
         "messages": [{"role":"system","content":system},{"role":"user","content":prompt}]}).encode()
     req = urllib.request.Request(OLLAMA + "/api/chat", data=body, headers={"Content-Type":"application/json"})
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as r: data=json.loads(r.read().decode())
+        with MODEL_CALL_LOCK:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                data=json.loads(r.read().decode())
     except (urllib.error.URLError, TimeoutError) as e:
         raise PipelineError(f"Local Ollama unavailable or timed out: {type(e).__name__}") from None
     raw=(data.get("message") or {}).get("content","").strip()
@@ -98,10 +101,26 @@ def recover_interrupted():
         c.execute("UPDATE jobs SET status='qa_pending',updated=? WHERE status='qa_running'",(utc(),))
         c.execute("UPDATE jobs SET status='supervisor_pending',updated=? WHERE status='supervisor_running'",(utc(),))
 
-def read_context():
+def clear_stop_request():
+    STOP.unlink(missing_ok=True)
+
+def read_context(query=""):
     p=ROOT/"AI/KNOWLEDGE/HUSTLE_CITY_MASTER_CONTEXT.md"
     if not p.exists(): raise PipelineError("Master project context is missing.")
-    return p.read_text(encoding="utf-8")[:55000]
+    master=p.read_text(encoding="utf-8")[:55000]
+    # Refresh the local index and retrieve task-relevant approved knowledge.
+    # The knowledge service is an internal SAM subsystem, not another agent.
+    try:
+        from scripts import sam_knowledge_agent as knowledge
+        knowledge.index_docs()
+        retrieved=knowledge.search(
+            query or "Hustle City core architecture and implementation",
+            limit=10,
+            approved_only=True
+        )
+    except Exception as exc:
+        raise PipelineError(f"SAM knowledge retrieval failed: {type(exc).__name__}") from None
+    return master + "\\n\\nTASK-RELEVANT PROJECT KNOWLEDGE\\n" + json.dumps(retrieved,ensure_ascii=False)[:16000]
 
 def validate_patch(patch):
     if not isinstance(patch,str) or not patch.strip() or len(patch)>180000:
@@ -209,36 +228,15 @@ def qa_repair(job, folder, context):
 
 def supervisor_integrate(job, folder, branch, qa, context):
     diff=git("diff","origin/main...HEAD",cwd=folder).stdout
-    system=("You are the Hustle City SUPERVISOR / SUPER QA / INTEGRATION role. Independently review the complete patch and QA evidence. "
-      "Return JSON only: {\"decision\":\"integrate\"|\"hold\",\"risk\":\"low\"|\"high\",\"findings\":\"...\"}. "
-      "Hold if scope, compatibility, safety, QA evidence, or dependencies are inadequate. High-risk work must remain on its branch for creator review.")
-    verdict=model_json("Supervisor",system,f"TASK:\n{job['task']}\nPATCH:\n{diff[:45000]}\nQA REPORT:\n{json.dumps(qa)}\nCONTEXT:\n{context}")
+    system=("You are SAM in independent release-review mode. Inspect the complete patch and QA evidence. "
+      "Return JSON only with decision, risk, and findings. This stage never authorizes a push to main.")
+    verdict=model_json("SAM Release Review",system,f"TASK:\n{job['task']}\nPATCH:\n{diff[:45000]}\nQA REPORT:\n{json.dumps(qa)}\nCONTEXT:\n{context}")
     report={"decision":verdict.get("decision"),"risk":verdict.get("risk"),"findings":verdict.get("findings",""),"branch":branch}
     p=LOGS/f"{job['id']}-supervisor.json"; p.write_text(json.dumps(report,indent=2),encoding="utf-8")
-    if verdict.get("decision")!="integrate":
-        git("push","-u","origin",branch,cwd=folder)
-        update(job["id"],"creator_review",supervisor_report=str(p.relative_to(ROOT)))
-        return "creator_review"
-    # Always publish the reviewed branch. Only low-risk work may auto-integrate to main.
+    # Publish only the isolated review branch. Creator approval is required for every main integration.
     git("push","-u","origin",branch,cwd=folder)
-    if verdict.get("risk")!="low":
-        update(job["id"],"published_for_review",supervisor_report=str(p.relative_to(ROOT)))
-        return "published_for_review"
-    integration=STATE/"worktrees"/(job["id"]+"-integration")
-    if integration.exists(): raise PipelineError("Integration worktree already exists; inspect before retry.")
-    git("fetch","origin","main")
-    git("worktree","add","--detach",str(integration),"origin/main")
-    try:
-        git("merge","--no-ff",branch,"-m",f"integrate({job['id']}): {job['title'][:55]}",cwd=integration)
-        combined_tests=run_tests(integration)
-        if not combined_tests["passed"]:
-            raise PipelineError("Post-merge integration tests failed; main was not updated. "+combined_tests["output"][-1800:])
-        git("push","origin","HEAD:refs/heads/main",cwd=integration)
-    finally:
-        git("worktree","remove","--force",str(integration),check=False)
-    update(job["id"],"integrated",supervisor_report=str(p.relative_to(ROOT)))
-    git("worktree","remove","--force",str(folder),check=False)
-    return "integrated"
+    update(job["id"],"creator_review",supervisor_report=str(p.relative_to(ROOT)))
+    return "creator_review"
 
 def worker_loop(role, source_status, working_status, context, stop_event, deadline):
     while not stop_event.is_set() and time.monotonic()<deadline and not STOP.exists():
@@ -310,11 +308,12 @@ def start(hours, task, title):
     try: fd=os.open(LOCK,os.O_CREAT|os.O_EXCL|os.O_WRONLY)
     except FileExistsError: raise PipelineError("Super Agent is already running.")
     os.write(fd,f"{os.getpid()} {utc()}".encode()); os.close(fd)
+    clear_stop_request()
     deadline=time.monotonic()+max(0.1,min(hours,6))*3600
     stop_event=threading.Event()
     try:
         recover_interrupted()
-        context=read_context()
+        context=read_context(task or "Hustle City development assignment")
         if task:
             (STATE/"active_goal.json").write_text(json.dumps({"title":title,"task":task,"started":utc()},indent=2),encoding="utf-8")
         goal_file=STATE/"active_goal.json"
@@ -355,7 +354,7 @@ def start(hours, task, title):
         except FileNotFoundError: pass
 
 def main(argv=None):
-    p=argparse.ArgumentParser(description="Hustle City three-role Super Agent")
+    p=argparse.ArgumentParser(description="Hustle City single Super Agent staged development pipeline")
     sub=p.add_subparsers(dest="cmd",required=True)
     s=sub.add_parser("start"); s.add_argument("--hours",type=float,default=4); s.add_argument("--task",default=""); s.add_argument("--title",default="Creator-assigned Hustle City development")
     q=sub.add_parser("enqueue"); q.add_argument("--title",required=True); q.add_argument("--task",required=True); q.add_argument("--priority",type=int,default=100)
