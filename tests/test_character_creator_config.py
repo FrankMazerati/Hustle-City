@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import unittest
+from jsonschema import Draft202012Validator
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -15,9 +16,27 @@ class CharacterCreatorConfigTests(unittest.TestCase):
         cls.config = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
         cls.schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
 
-    def test_configuration_and_schema_are_valid_json(self):
-        self.assertEqual(self.schema["$schema"], "https://json-schema.org/draft/2020-12/schema")
+    def test_configuration_validates_against_complete_json_schema(self):
+        Draft202012Validator.check_schema(self.schema)
+        Draft202012Validator(self.schema).validate(self.config)
         self.assertEqual(self.config["schema_version"], "1.0.0")
+
+    def test_character_save_schema_is_valid_and_accepts_minimal_player_record(self):
+        save_schema = json.loads((ROOT / "SHARED_CORE" / "schemas" / "character-save.schema.json").read_text(encoding="utf-8"))
+        Draft202012Validator.check_schema(save_schema)
+        sample = {
+            "save_version": "1.0.0",
+            "character_id": "test-player-001",
+            "character_kind": "player",
+            "age": 21,
+            "presentation": "male",
+            "appearance": {"body": {}, "face": {}, "hair": {}},
+            "wardrobe": {"equipped_items": []},
+            "swagger_preview": {"style_id": "Street Swagger", "confidence": 50, "movement_intensity": 65}
+        }
+        Draft202012Validator(save_schema).validate(sample)
+        sample["age"] = 13
+        self.assertFalse(Draft202012Validator(save_schema).is_valid(sample))
 
     def test_age_floor_and_minor_profile(self):
         self.assertEqual(self.config["minimum_age"], 14)
