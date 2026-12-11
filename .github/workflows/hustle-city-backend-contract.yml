@@ -25,6 +25,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Set up Deno
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - name: Type-check and parse the Edge Function
+        run: deno check --config supabase/functions/game-api/deno.json supabase/functions/game-api/index.ts
       - name: Validate backend and Unreal client contract
         run: python -m unittest discover -s tests -p "test_hustle_backend_contract.py"
       - name: Validate local SAM Supabase bridge
