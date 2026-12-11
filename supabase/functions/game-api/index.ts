@@ -14,7 +14,7 @@ Deno.serve(async(req:Request)=>{
  const player=ad.user.id, admin=createClient(url,secret,{auth:{persistSession:false,autoRefreshToken:false}});
  try{
   const pathname=new URL(req.url).pathname, marker="/game-api/";
-  const path=pathname.includes(marker)?pathname.split(marker)[1].replace(/\\/+$/,""):"";
+  const path=pathname.includes(marker)?pathname.split(marker)[1].replace(/\/+$/,""):"";
   if(req.method==="GET"&&path==="health") return reply({ok:true,service:"hustle-city-game-api",contract_version:"1.0.0"});
   if(req.method==="GET"&&path==="bootstrap"){
    const [profile,characters,wallets,city]=await Promise.all([
