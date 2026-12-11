@@ -7,6 +7,7 @@ on:
       - "agents/runtime/hustle-city/**"
       - "docs/implementation/SAM_*PIPELINE*.md"
       - "tests/test_sam_*.py"
+      - "tests/test_hustle_backend_contract.py"
       - ".github/workflows/sam-pipeline-validation.yml"
       - ".github/workflows/sam-super-agent.yml"
   pull_request:
