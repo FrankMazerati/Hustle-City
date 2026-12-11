@@ -212,3 +212,8 @@ An unresolved protected name must not block unrelated production. Use a descript
 6. **Continuous production:** schedule safe background story-development cycles with quotas, monitoring, pause controls and audit logs.
 
 Do not describe the agent as independent or persistent until memory survives separate sessions, the runtime can retrieve the correct scopes, generated work is validated and saved, and an observable worker loop has passed tests.
+
+
+## Machine-readable architecture contracts
+
+The memory scopes, entity structures, knowledge provenance, NPC relationships, player decisions, system interfaces and continuity requirements are decomposed into the reusable World Intelligence Architecture at `docs/architecture/WORLD_INTELLIGENCE/README.md`, with machine-readable contracts under `schemas/`. Treat those schemas as design contracts, not database migrations. The implementation sequence and acceptance criteria in `docs/architecture/WORLD_INTELLIGENCE/ACCEPTANCE_AND_IMPLEMENTATION.md` govern the next technical phase. Runtime and database implementation remain unverified until separately built and tested.
