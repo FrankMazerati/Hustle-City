@@ -3,7 +3,7 @@
 **Live project:** Hustle City Shuffle Club (`jtkbtogtxfbtammdlewv`, `us-west-2`)  
 **Function:** `game-api`  
 **URL root:** `https://jtkbtogtxfbtammdlewv.supabase.co/functions/v1/game-api`  
-**Current deployed version:** 6  
+**Current deployed version:** 7  
 **Authentication:** Supabase user access token; JWT verification enabled.
 
 ## Client authentication
