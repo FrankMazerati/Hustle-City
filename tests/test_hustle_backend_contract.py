@@ -33,6 +33,13 @@ class HustleBackendContractTests(unittest.TestCase):
         ):
             self.assertIn(route, source)
 
+    def test_player_reads_omit_canonical_status_and_evidence_internals(self):
+        source = self.read("supabase/functions/game-api/index.ts")
+        discovery_route = source.split('if(req.method==="GET"&&path==="discoveries/library"){', 1)[1].split('if(req.method==="GET"&&path.startsWith("missions/")){', 1)[0]
+        npc_route = source.split('if(req.method==="GET"&&path.startsWith("npcs/")&&path.endsWith("/knowledge")){', 1)[1].split('if(req.method==="GET"&&path==="story/available"){', 1)[0]
+        self.assertNotIn("claim_status", discovery_route)
+        self.assertNotIn("source_evidence_id", npc_route)
+
     def test_mission_read_api_does_not_disclose_scoring_or_correctness(self):
         source = self.read("supabase/functions/game-api/index.ts")
         mission_route = source.split('if(req.method==="GET"&&path.startsWith("missions/")){', 1)[1].split('\n  }', 1)[0]
