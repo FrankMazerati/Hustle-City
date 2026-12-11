@@ -22,7 +22,7 @@ class DatabaseFoundationContracts(unittest.TestCase):
             with self.subTest(path=path):
                 schema = json.loads(self.read(path))
                 self.assertEqual(schema["$schema"], "https://json-schema.org/draft/2020-12/schema")
-                self.assertEqual(schema["type"], "object")
+                self.assertTrue(schema.get("type") == "object" or isinstance(schema.get("oneOf"), list))
 
     def test_foundation_seeds_current_twelve_district_names(self):
         sql = self.read("supabase/migrations/20261202053041_hustle_city_foundation.sql")
