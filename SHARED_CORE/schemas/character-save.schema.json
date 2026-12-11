@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hustle-city.invalid/schemas/character-save.schema.json",
+  "title": "Hustle City Saved Character",
+  "description": "Versioned player/NPC appearance and creator-preview state. Runtime asset IDs resolve through the game's approved asset registry.",
+  "type": "object",
+  "required": ["save_version", "character_id", "character_kind", "age", "presentation", "appearance", "wardrobe", "swagger_preview"],
+  "properties": {
+    "save_version": { "const": "1.0.0" },
+    "character_id": { "type": "string", "minLength": 1 },
+    "character_kind": { "enum": ["player", "npc", "contact"] },
+    "identity": {
+      "type": "object",
+      "properties": {
+        "first_name": { "type": "string" },
+        "last_name": { "type": "string" },
+        "nickname": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "age": { "type": "integer", "minimum": 14 },
+    "presentation": { "enum": ["male", "female"] },
+    "starter_preset_id": { "type": ["string", "null"] },
+    "heritage_descriptors": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+    "appearance": {
+      "type": "object",
+      "required": ["body", "face", "hair"],
+      "properties": {
+        "body": {
+          "type": "object",
+          "properties": {
+            "height": { "type": "number", "minimum": 0, "maximum": 1 },
+            "overall_build": { "type": "number", "minimum": 0, "maximum": 1 },
+            "shoulder_width": { "type": "number", "minimum": 0, "maximum": 1 },
+            "torso_proportions": { "type": "number", "minimum": 0, "maximum": 1 },
+            "waist_proportions": { "type": "number", "minimum": 0, "maximum": 1 },
+            "arm_proportions": { "type": "number", "minimum": 0, "maximum": 1 },
+            "leg_proportions": { "type": "number", "minimum": 0, "maximum": 1 }
+          },
+          "additionalProperties": false
+        },
+        "face": {
+          "type": "object",
+          "properties": {
+            "face_shape": { "type": ["string", "null"] },
+            "eyes": { "type": ["string", "null"] },
+            "nose": { "type": ["string", "null"] },
+            "mouth": { "type": ["string", "null"] },
+            "skin_tone_id": { "type": ["string", "null"] },
+            "skin_undertone_id": { "type": ["string", "null"] }
+          },
+          "additionalProperties": false
+        },
+        "hair": {
+          "type": "object",
+          "properties": {
+            "style_id": { "type": ["string", "null"] },
+            "texture_id": { "type": ["string", "null"] },
+            "color_id": { "type": ["string", "null"] },
+            "facial_hair_id": { "type": ["string", "null"] }
+          },
+          "additionalProperties": false
+        },
+        "tattoo_ids": { "type": "array", "items": { "type": "string" } },
+        "scar_ids": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    },
+    "wardrobe": {
+      "type": "object",
+      "required": ["equipped_items"],
+      "properties": {
+        "equipped_items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["slot", "item_id"],
+            "properties": {
+              "slot": { "type": "string" },
+              "item_id": { "type": "string" },
+              "model_id": { "type": ["string", "null"] },
+              "colorway_id": { "type": ["string", "null"] },
+              "material_variant_id": { "type": ["string", "null"] },
+              "attachment_socket": { "type": ["string", "null"] }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "swagger_preview": {
+      "type": "object",
+      "required": ["style_id", "confidence", "movement_intensity"],
+      "properties": {
+        "style_id": { "type": "string" },
+        "confidence": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "movement_intensity": { "type": "integer", "minimum": 0, "maximum": 100 }
+      },
+      "additionalProperties": false
+    },
+    "gameplay": {
+      "type": "object",
+      "description": "Gameplay progression is stored separately from creator preview controls.",
+      "properties": {
+        "swagger_score": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
