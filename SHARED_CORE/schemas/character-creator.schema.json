@@ -1,0 +1,348 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hustle-city.invalid/schemas/character-creator.schema.json",
+  "title": "Hustle City Character Creator Configuration",
+  "description": "Engine-neutral creator configuration and saved customization state. Actual 3D meshes, rigs, materials and animation assets are referenced by IDs and supplied by the game runtime.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "creator_id",
+    "minimum_age",
+    "interface_themes",
+    "starter_presets",
+    "swagger_styles"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "creator_id": {
+      "const": "hustle-city-character-creator"
+    },
+    "minimum_age": {
+      "const": 14
+    },
+    "interface_themes": {
+      "type": "object",
+      "required": [
+        "male",
+        "female"
+      ],
+      "properties": {
+        "male": {
+          "type": "object",
+          "required": [
+            "background",
+            "accents"
+          ],
+          "properties": {
+            "background": {
+              "const": [
+                "#071426",
+                "#090D16"
+              ]
+            },
+            "accents": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 3
+            },
+            "visual_direction": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false
+        },
+        "female": {
+          "type": "object",
+          "required": [
+            "background",
+            "accents"
+          ],
+          "properties": {
+            "background": {
+              "const": [
+                "#170D24",
+                "#09090F"
+              ]
+            },
+            "accents": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 3
+            },
+            "visual_direction": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false
+        },
+        "shared_layout": {
+          "type": "object",
+          "required": [
+            "layout",
+            "controls",
+            "reference_lock"
+          ],
+          "properties": {
+            "layout": {
+              "type": "string",
+              "minLength": 1
+            },
+            "controls": {
+              "type": "string",
+              "minLength": 1
+            },
+            "reference_lock": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "starter_presets": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "preset_id",
+          "gender_presentation",
+          "display_name",
+          "visual_reference_id",
+          "editable"
+        ],
+        "properties": {
+          "preset_id": {
+            "type": "string"
+          },
+          "gender_presentation": {
+            "enum": [
+              "male",
+              "female"
+            ]
+          },
+          "display_name": {
+            "type": "string"
+          },
+          "visual_reference_id": {
+            "type": "string"
+          },
+          "mesh_asset_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "rig_asset_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "editable": {
+            "const": true
+          },
+          "initial_audience_showcase": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "heritage_selector": {
+      "type": "object",
+      "required": [
+        "search_enabled",
+        "multi_select",
+        "custom_option",
+        "appearance_is_user_adjustable"
+      ],
+      "properties": {
+        "search_enabled": {
+          "const": true
+        },
+        "multi_select": {
+          "const": true
+        },
+        "custom_option": {
+          "const": true
+        },
+        "appearance_is_user_adjustable": {
+          "const": true
+        },
+        "suggested_categories": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "rule": {
+          "const": "Heritage selections may inform an optional starting preset only; never deterministically assign or restrict skin tone, facial features, hair texture, hairstyles, clothing or behavior."
+        },
+        "example_combinations": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "age_policy": {
+      "type": "object",
+      "required": [
+        "minimum_age",
+        "minor_age_maximum",
+        "minor_content_profile"
+      ],
+      "properties": {
+        "minimum_age": {
+          "const": 14
+        },
+        "minor_age_maximum": {
+          "const": 17
+        },
+        "minor_content_profile": {
+          "const": "age_appropriate_nonsexualized"
+        }
+      },
+      "additionalProperties": false
+    },
+    "swagger_styles": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "preview_controls": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "orbit_360",
+          "zoom",
+          "pan",
+          "front_view",
+          "side_view",
+          "back_view",
+          "idle",
+          "walk",
+          "run",
+          "swagger_walk",
+          "pose",
+          "dance"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "confidence": {
+      "type": "object",
+      "required": [
+        "minimum",
+        "maximum",
+        "default",
+        "separate_from_gameplay_swagger"
+      ],
+      "properties": {
+        "minimum": {
+          "const": 0
+        },
+        "maximum": {
+          "const": 100
+        },
+        "default": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "separate_from_gameplay_swagger": {
+          "const": true
+        },
+        "effects": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "movement_intensity": {
+      "type": "object",
+      "required": [
+        "minimum",
+        "maximum",
+        "default",
+        "separate_from_confidence"
+      ],
+      "properties": {
+        "minimum": {
+          "const": 0
+        },
+        "maximum": {
+          "const": 100
+        },
+        "default": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "separate_from_confidence": {
+          "const": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "wardrobe_catalog_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "save_format_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "creation_flow": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "body_customization": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "hair_categories": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    }
+  },
+  "additionalProperties": false
+}
