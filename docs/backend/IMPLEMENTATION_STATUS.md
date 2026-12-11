@@ -8,7 +8,7 @@ Updated: 2026-12-10
 - Ref: `jtkbtogtxfbtammdlewv`
 - Region: `us-west-2`
 - Database: PostgreSQL 17.12
-- Edge Function: `game-api`, active, version 6, JWT verification enabled.
+- Edge Function: `game-api`, active, version 7, JWT verification enabled.
 - Scheduled job: `hustle-city-npc-memory-ingestion`, every minute.
 
 ## Verified live deployment
@@ -34,6 +34,8 @@ The deployed version 6 mission read endpoint now:
 - Selects only `mission_key`, `title`, `city_id`, and `district_id` from the mission definition.
 - Returns player-facing `option_key` and `option_payload` only.
 - Does not return `definition_payload`, `result_band`, `points`, or a scoring map.
+- Discovery reads omit canonical `claim_status` and evidence internals.
+- Public NPC memory reads omit internal `source_evidence_id` values.
 - Leaves result bands and scoring resolution in the server-side mission-choice RPC.
 
 The Edge Function was bundled and deployed successfully on 2026-12-10 with JWT verification left enabled. The backend contract workflow also includes a Deno parse/type-check step so malformed TypeScript is caught before a later deployment.
