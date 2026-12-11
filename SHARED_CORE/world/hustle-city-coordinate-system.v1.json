@@ -1,0 +1,13 @@
+{
+  "schema_version":"1.0.0",
+  "coordinate_system_id":"hustle-city.world.v1",
+  "units":"meters",
+  "world_frame":{
+    "frame_id":"hustle-city-local","origin_policy":"pending",
+    "origin_description":"Creator has not yet selected the authoritative world origin.",
+    "handedness":"pending","horizontal_axes":["x","y"],"vertical_axis":"z",
+    "engine_mapping":{"target":"unreal_engine","status":"unassigned","conversion_notes":"Keep coordinates engine-neutral until Unreal project scale and axis mapping are verified. Do not assume map-screen directions equal Unreal X/Y directions."}
+  },
+  "map_orientation":{"top":"west","right":"north","bottom":"east","left":"south","status":"creator_confirmed","notes":"Established map presentation orientation. Kept separate from numeric world-axis mapping."},
+  "distance_rules":{"horizontal_distance":"euclidean_2d","3d_distance":"euclidean_3d","vertical_measurement":"z_delta","rounding_decimal_places":2}
+}

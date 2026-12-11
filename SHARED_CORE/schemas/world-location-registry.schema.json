@@ -1,0 +1,39 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"https://hustle-city.dev/schemas/world-location-registry.schema.json",
+  "title":"Hustle City World Location Registry",
+  "type":"object","additionalProperties":false,
+  "required":["schema_version","registry_id","city_id","coordinate_system_id","locations"],
+  "properties":{
+    "schema_version":{"const":"1.0.0"},
+    "registry_id":{"type":"string","pattern":"^[a-z0-9][a-z0-9._-]*$"},
+    "city_id":{"type":"string","pattern":"^[a-z0-9][a-z0-9._-]*$"},
+    "coordinate_system_id":{"type":"string","pattern":"^[a-z0-9][a-z0-9._-]*$"},
+    "locations":{"type":"array","items":{"$ref":"#/$defs/location"}}
+  },
+  "$defs":{
+    "vector3":{"type":"object","additionalProperties":false,"required":["x","y","z"],
+      "properties":{"x":{"type":"number"},"y":{"type":"number"},"z":{"type":"number"},"frame_id":{"type":"string"}}},
+    "location":{"type":"object","additionalProperties":false,
+      "required":["id","type","name","placement_status"],
+      "properties":{
+        "id":{"type":"string","pattern":"^[a-z0-9][a-z0-9._-]*$"},
+        "type":{"enum":["city","district","neighborhood","street","road_segment","intersection","parcel","building","interior","landmark","waterway","waterbody","island","bridge","marina","dock","rail_line","rail_station","bus_route","bus_stop","transit_hub","airport","public_space","other"]},
+        "name":{"type":"string","minLength":1},"parent_id":{"type":"string"},
+        "placement_status":{"enum":["unplaced","approximate","placed","verified"]},
+        "position":{"$ref":"#/$defs/vector3"},
+        "bounds":{"type":"object","additionalProperties":false,"required":["min","max"],"properties":{"min":{"$ref":"#/$defs/vector3"},"max":{"$ref":"#/$defs/vector3"}}},
+        "connections":{"type":"array","items":{"type":"object","additionalProperties":false,
+          "required":["target_id","connection_type"],
+          "properties":{
+            "target_id":{"type":"string"},
+            "connection_type":{"enum":["contains","adjacent_to","road","pedestrian","bridge","waterway","navigable_water","rail","bus","entrance","transfer","access"]},
+            "status":{"enum":["planned","built","verified"]},"notes":{"type":"string"}
+          }
+        }},
+        "tags":{"type":"array","items":{"type":"string"},"uniqueItems":true},"notes":{"type":"string"}
+      },
+      "allOf":[{"if":{"properties":{"placement_status":{"enum":["placed","verified"]}},"required":["placement_status"]},"then":{"required":["position"]}}]
+    }
+  }
+}
