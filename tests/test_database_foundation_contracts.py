@@ -27,8 +27,8 @@ class DatabaseFoundationContracts(unittest.TestCase):
     def test_foundation_seeds_current_twelve_district_names(self):
         sql = self.read("supabase/migrations/20261202053041_hustle_city_foundation.sql")
         for value in (
-            "('information','Information',10)",
-            "('industrial','Industrial',11)",
+            "('industrial','Industrial',10)",
+            "('information','Information',11)",
             "('twelve','TWELVE',12)",
         ):
             self.assertIn(value, sql)
