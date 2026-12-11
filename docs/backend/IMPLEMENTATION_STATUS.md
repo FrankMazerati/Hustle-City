@@ -1,6 +1,6 @@
 # Hustle City Backend Implementation Status
 
-Updated: 2026-12-02
+Updated: 2026-12-10
 
 ## Live Supabase project
 
@@ -8,27 +8,35 @@ Updated: 2026-12-02
 - Ref: `jtkbtogtxfbtammdlewv`
 - Region: `us-west-2`
 - Database: PostgreSQL 17.12
-- Edge Function: `game-api`, active, version 4, JWT verification enabled.
+- Edge Function: `game-api`, active, version 6, JWT verification enabled.
 - Scheduled job: `hustle-city-npc-memory-ingestion`, every minute.
 
-## Verified deployment
+## Verified live deployment
 
-- 69 public application tables.
-- RLS enabled on 69/69 tables.
-- No anon/authenticated INSERT or DELETE table grants.
-- Direct client writes are restricted to self-profile field updates; gameplay writes are server-authoritative.
-- Four wallet currencies are present: Hustle Money, Poker Chips, Wings and Diamonds.
-- Twelve approved Hustle City districts and the world/city/district scopes are seeded.
-- Private-schema conversation membership helper prevents recursive RLS membership checks.
+- 106 public application tables; RLS enabled on 106/106.
+- 23 migrations recorded in Supabase migration history.
+- Twelve canonical Hustle City districts: Entertainment, Downtown, Hustle, Trappa, Transportation, Swagger, Diamond, Medical, After Hours, Industrial, Information, and TWELVE.
+- All four wallet currencies are present: Hustle Money, Poker Chips, Wings and Diamonds.
 - Wallet, card, collection, mission, discovery, decision and player-specific story-access database functions are deployed.
-- Story-node access conditions support nested all/any/not, mission completion, discovery, decision choice, authored NPC trust thresholds, active world events and city unlocks; unknown rule types fail closed.
+- Story-node access supports nested all/any/not, mission completion, discovery, decision choice, authored NPC trust thresholds, active world events and city unlocks. Unknown rule types fail closed.
+- The private story-condition helper is executable by `service_role`; `anon` and `authenticated` cannot execute it.
 - Source-backed NPC memory ingestion queue and scheduled worker are deployed.
-- A trusted-workstation bridge now connects the existing single local SAM/Ollama queue to server-side proposal jobs; it returns results only after independent local QA approval. It can enqueue, pull and push approved proposals without exposing the service key to the game client.
-- Mission activation validates the six Card 1 options (two right, two middle, two wrong) and requires authored options for Cards 2–6.
-- Pack purchase rules cannot be enabled without an available pack and at least one enabled card; collection rules validate configured card counts and asset references.
-- Wallet idempotency keys are bound to the player, currency, transaction type and exact amount delta.
-- All sixteen Hustle City migrations are recorded in Supabase migration history (including the pre-existing RLS event-trigger migration).
-- Supabase security advisor no longer reports public execution of the auth profile trigger. RLS-without-policy INFO findings are expected for intentionally server-only tables. Performance advisor identifies no remaining unindexed foreign keys after adding the runtime-job scope index; unused-index notices are expected on a newly provisioned database with no real traffic.
+- A trusted-workstation bridge connects the single local SAM/Ollama queue to server-side proposal jobs. Results return only after independent local QA approval; the service key is never sent to the game client.
+- Mission activation validates six Card 1 options (two right, two middle, two wrong) and requires authored options for Cards 2–6.
+- Pack purchase rules require an available pack and at least one enabled card; collection rules validate configured card counts and asset references.
+- Wallet idempotency keys are bound to player, currency, transaction type and exact amount delta.
+- The Supabase security advisor currently reports 58 RLS-enabled tables without policies. These are intentionally server-only tables; do not add broad client policies to silence informational findings.
+- The performance advisor reports no unindexed foreign-key finding. Unused-index notices are expected before real game traffic.
+
+## Edge Function mission-read security correction
+
+The deployed version 6 mission read endpoint now:
+- Selects only `mission_key`, `title`, `city_id`, and `district_id` from the mission definition.
+- Returns player-facing `option_key` and `option_payload` only.
+- Does not return `definition_payload`, `result_band`, `points`, or a scoring map.
+- Leaves result bands and scoring resolution in the server-side mission-choice RPC.
+
+The Edge Function was bundled and deployed successfully on 2026-12-10 with JWT verification left enabled. The backend contract workflow also includes a Deno parse/type-check step so malformed TypeScript is caught before a later deployment.
 
 ## Implemented but not end-to-end tested with a real player session
 
@@ -38,10 +46,10 @@ Updated: 2026-12-02
 - Card-pack open and collection claim flows.
 - Mission start and choice flows.
 - Public NPC knowledge reads.
-- Story access evaluator under the service-role context, including the fail-closed unknown-condition test.
+- Story access evaluator under the service-role context, including fail-closed unknown-condition behavior.
 - Cron worker processing a populated memory job.
 
-The cron worker was tested against an empty queue and returned zero processed jobs; two scheduled cron executions were observed succeeding in the run history. No test player, NPC roster, mission content, card pack, or ownership rule was inserted just to simulate production data.
+The cron worker has been observed running successfully; the earlier empty-queue batch test returned zero processed jobs. No test player, NPC roster, mission content, card pack, or ownership rule was inserted just to simulate production data.
 
 ## Not yet complete
 
@@ -50,7 +58,7 @@ The cron worker was tested against an empty queue and returned zero processed jo
 3. Configure authored NPCs, evidence, knowledge claims, story arcs and mission/card options.
 4. Configure pack contents, prices, claim rules, consumption rules and ownership entitlements.
 5. Implement additional NPC runtime job handlers for event eligibility, relationship changes and authored story scheduling.
-6. Configure the trusted workstation's Supabase URL/service-role environment and local Ollama model, then run and verify the SAM bridge end-to-end. Mocked bridge unit tests are committed; real workstation credentials and live queue round-trip remain untested. No LLM or paid API was added to Supabase.
+6. Configure the trusted workstation's Supabase URL/service-role environment and local Ollama model, then run and verify the SAM bridge end-to-end. Mocked bridge unit tests exist; real workstation credentials and live queue round-trip remain untested.
 7. Compile the Unreal plugin in the selected UE5 installation, connect the game's Auth provider, and run packaged-device tests.
 8. Full concurrency, economy abuse, social privacy, moderation, recovery and load testing.
 
