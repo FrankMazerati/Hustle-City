@@ -21,9 +21,8 @@ permissions:
   contents: read
 
 jobs:
-  validate-sam:
+  compile:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -33,5 +32,26 @@ jobs:
           python-version: "3.12"
       - name: Compile SAM Python modules
         run: python -m compileall -q scripts
-      - name: Run SAM and shared-core tests
-        run: python -m unittest discover -s tests -v
+
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        test_file:
+          - test_hustle_backend_contract.py
+          - test_sam_knowledge_agent.py
+          - test_sam_manual_session.py
+          - test_sam_runtime.py
+          - test_sam_supabase_bridge.py
+          - test_sam_super_agent.py
+          - test_shared_core_validator.py
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run isolated test module
+        run: python -m unittest discover -s tests -p "${{ matrix.test_file }}" -v
