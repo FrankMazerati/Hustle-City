@@ -32,7 +32,7 @@ Deno.serve(async(req:Request)=>{
    return reply({profile:profile.data,characters:characters.data??[],wallets:(wallets.data??[]).map((w:any)=>({currency:w.currency_code,balance:(w.wallet_entries??[]).reduce((n:number,e:any)=>n+Number(e.amount_delta),0)})),world:{city:city.data,districts:districts.data??[],venues:venues.data??[]},contract_version:"1.0.0"});
   }
   if(req.method==="GET"&&path==="discoveries/library"){
-   const {data,error}=await admin.from("player_discoveries").select("id,discovery_status,player_confidence,discovery_context,first_discovered_at,last_updated_at,knowledge_claims(claim_key,subject_type,subject_key,claim_text,claim_status,scope_id)").eq("player_id",player).order("first_discovered_at",{ascending:false});
+   const {data,error}=await admin.from("player_discoveries").select("id,discovery_status,player_confidence,discovery_context,first_discovered_at,last_updated_at,knowledge_claims(claim_key,subject_type,subject_key,claim_text,scope_id)").eq("player_id",player).order("first_discovered_at",{ascending:false});
    if(error) return fail("Discovery library unavailable",500);
    return reply({discoveries:data??[]});
   }
@@ -51,7 +51,7 @@ Deno.serve(async(req:Request)=>{
    const npcId=path.split("/")[1]; if(!npcId) return fail("NPC id required");
    const [npc,memories,relationship]=await Promise.all([
     admin.from("npc_profiles").select("id,npc_key,display_name,public_profile").eq("id",npcId).maybeSingle(),
-    admin.from("npc_memory_records").select("id,memory_type,memory_content,source_evidence_id,confidence,learned_at").eq("npc_id",npcId).eq("memory_visibility","public").order("learned_at",{ascending:false}).limit(30),
+    admin.from("npc_memory_records").select("id,memory_type,memory_content,confidence,learned_at").eq("npc_id",npcId).eq("memory_visibility","public").order("learned_at",{ascending:false}).limit(30),
     admin.from("npc_relationships").select("trust_score,respect_score,familiarity_score,relationship_status").eq("source_npc_id",npcId).eq("target_player_id",player).maybeSingle()
    ]);
    if(npc.error||memories.error||relationship.error||!npc.data) return fail("NPC context unavailable",404);
