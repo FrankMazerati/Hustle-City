@@ -766,8 +766,8 @@ cross join (values
  ('diamond','Diamond',7),
  ('medical','Medical',8),
  ('after-hours','After Hours',9),
- ('information','Information',10),
- ('industrial','Industrial',11),
+ ('industrial','Industrial',10),
+ ('information','Information',11),
  ('twelve','TWELVE',12)
 ) as v(slug,name,sort_order)
 where c.slug='hustle-city'
