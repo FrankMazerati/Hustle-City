@@ -1,0 +1,31 @@
+name: Hustle City Database Foundation Validation
+
+on:
+  pull_request:
+    paths:
+      - "supabase/migrations/**"
+      - "schemas/**"
+      - "docs/database/DEPLOYMENT_STATUS.md"
+      - "tests/test_database_foundation_contracts.py"
+      - ".github/workflows/hustle-city-database-foundation-validation.yml"
+  push:
+    branches:
+      - main
+      - feature/hustle-city-database-foundation
+    paths:
+      - "supabase/migrations/**"
+      - "schemas/**"
+      - "docs/database/DEPLOYMENT_STATUS.md"
+      - "tests/test_database_foundation_contracts.py"
+      - ".github/workflows/hustle-city-database-foundation-validation.yml"
+
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate database and World Intelligence contracts
+        run: python -m unittest discover -s tests -p "test_database_foundation_contracts.py"
