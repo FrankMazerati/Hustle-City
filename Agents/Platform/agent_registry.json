@@ -1,34 +1,148 @@
 {
-  "schema_version": "1.0",
-  "master_agent": "sam",
-  "server": {
-    "service_name": "hustle-city-agent-server",
-    "bind_host": "127.0.0.1",
-    "port": 8765,
-    "database": "sqlite",
-    "default_model_profile": null,
-    "require_model_health_check": true
-  },
-  "model_profiles": {},
+  "schema_version": "1.1",
+  "project": "Hustle City",
+  "coordinator": "sam",
+  "specialist_count": 12,
+  "lifecycle": "configured_pending_runtime_activation",
   "agents": [
-    {"id":"sam","name":"Sam","role":"master_super_agent","definition":"../Sam/super_agent.md","model_profile":null,"enabled":true,"requires_owner_approval":true},
-    {"id":"world-architect","name":"World Architect","role":"specialist","definition":"../Specialists/world_architect.md","model_profile":null,"enabled":false},
-    {"id":"city-architect","name":"City Architect","role":"specialist","definition":"../Specialists/city_architect.md","model_profile":null,"enabled":false},
-    {"id":"environment-architect","name":"Environment Architect","role":"specialist","definition":"../Specialists/environment_architect.md","model_profile":null,"enabled":false},
-    {"id":"building-architect","name":"Building Architect","role":"specialist","definition":"../Specialists/building_architect.md","model_profile":null,"enabled":false},
-    {"id":"transportation-architect","name":"Transportation Architect","role":"specialist","definition":"../Specialists/transportation_architect.md","model_profile":null,"enabled":false},
-    {"id":"vehicle-architect","name":"Vehicle Architect","role":"specialist","definition":"../Specialists/vehicle_architect.md","model_profile":null,"enabled":false},
-    {"id":"npc-architect","name":"NPC Architect","role":"specialist","definition":"../Specialists/npc_architect.md","model_profile":null,"enabled":false},
-    {"id":"gameplay-architect","name":"Gameplay Architect","role":"specialist","definition":"../Specialists/gameplay_architect.md","model_profile":null,"enabled":false},
-    {"id":"asset-integration-architect","name":"Asset Integration Architect","role":"specialist","definition":"../Specialists/asset_integration_architect.md","model_profile":null,"enabled":false},
-    {"id":"animation-architect","name":"Animation Architect","role":"specialist","definition":"../Specialists/animation_architect.md","model_profile":null,"enabled":false},
-    {"id":"audio-architect","name":"Audio Architect","role":"specialist","definition":"../Specialists/audio_architect.md","model_profile":null,"enabled":false},
-    {"id":"ui-ux-architect","name":"UI/UX Architect","role":"specialist","definition":"../Specialists/ui_ux_architect.md","model_profile":null,"enabled":false},
-    {"id":"qa-architect","name":"Independent QA Architect","role":"quality_assurance","definition":"../QA/qa_architect.md","model_profile":null,"enabled":false}
+    {
+      "id": "sam",
+      "name": "Sam",
+      "title": "Master Super Agent",
+      "role": "master_coordinator",
+      "definition": "../Sam/super_agent.md",
+      "enabled": true,
+      "requires_owner_approval": true,
+      "model_profile": "fast-local",
+      "escalation_profile": "builder-local"
+    },
+    {
+      "id": "atlas",
+      "name": "Atlas",
+      "title": "World Architect",
+      "role": "specialist",
+      "definition": "../Specialists/atlas.md",
+      "enabled": false,
+      "model_profile": "builder-local",
+      "escalation_profile": "deep-review-local"
+    },
+    {
+      "id": "bricks",
+      "name": "Bricks",
+      "title": "City Builder",
+      "role": "specialist",
+      "definition": "../Specialists/bricks.md",
+      "enabled": false,
+      "model_profile": "builder-local",
+      "escalation_profile": "review-local"
+    },
+    {
+      "id": "blueprint",
+      "name": "Blueprint",
+      "title": "Building Architect",
+      "role": "specialist",
+      "definition": "../Specialists/blueprint.md",
+      "enabled": false,
+      "model_profile": "review-local",
+      "escalation_profile": "builder-local"
+    },
+    {
+      "id": "vibe",
+      "name": "Vibe",
+      "title": "Sims & NPC Creator",
+      "role": "specialist",
+      "definition": "../Specialists/vibe.md",
+      "enabled": false,
+      "model_profile": "review-local",
+      "escalation_profile": "builder-local"
+    },
+    {
+      "id": "stitch",
+      "name": "Stitch",
+      "title": "Fashion Director",
+      "role": "specialist",
+      "definition": "../Specialists/stitch.md",
+      "enabled": false,
+      "model_profile": "review-local",
+      "escalation_profile": "builder-local"
+    },
+    {
+      "id": "motion",
+      "name": "Motion",
+      "title": "Animation Director",
+      "role": "specialist",
+      "definition": "../Specialists/motion.md",
+      "enabled": false,
+      "model_profile": "builder-local",
+      "escalation_profile": "review-local"
+    },
+    {
+      "id": "torque",
+      "name": "Torque",
+      "title": "Vehicle Director",
+      "role": "specialist",
+      "definition": "../Specialists/torque.md",
+      "enabled": false,
+      "model_profile": "builder-local",
+      "escalation_profile": "review-local"
+    },
+    {
+      "id": "tracks",
+      "name": "Tracks",
+      "title": "Transportation Director",
+      "role": "specialist",
+      "definition": "../Specialists/tracks.md",
+      "enabled": false,
+      "model_profile": "builder-local",
+      "escalation_profile": "review-local"
+    },
+    {
+      "id": "route",
+      "name": "Route",
+      "title": "Traffic & Navigation Director",
+      "role": "specialist",
+      "definition": "../Specialists/route.md",
+      "enabled": false,
+      "model_profile": "fast-local",
+      "escalation_profile": "builder-local"
+    },
+    {
+      "id": "ace",
+      "name": "Ace",
+      "title": "Gameplay Director",
+      "role": "specialist",
+      "definition": "../Specialists/ace.md",
+      "enabled": false,
+      "model_profile": "builder-local",
+      "escalation_profile": "review-local"
+    },
+    {
+      "id": "spark",
+      "name": "Spark",
+      "title": "Events & Social Director",
+      "role": "specialist",
+      "definition": "../Specialists/spark.md",
+      "enabled": false,
+      "model_profile": "review-local",
+      "escalation_profile": "builder-local"
+    },
+    {
+      "id": "lockdown",
+      "name": "Lockdown",
+      "title": "QA & Integration Director",
+      "role": "quality_assurance",
+      "definition": "../Specialists/lockdown.md",
+      "enabled": false,
+      "model_profile": "review-local",
+      "escalation_profile": "deep-review-local"
+    }
   ],
   "notes": [
-    "Null model profiles are intentional until the actual local runtime and installed model IDs are inspected.",
-    "Specialists remain disabled until their definitions, permissions, and server runtime are tested.",
-    "This registry is a starting contract and must be reconciled with any existing repository registry before activation."
-  ]
+    "Sam is the only master coordinator and task provider.",
+    "The 12 specialists include Lockdown, who independently performs QA and integration review.",
+    "Agent definitions are not live workers; server runtime, model profiles, tool scopes and smoke tests are still required.",
+    "All specialists remain disabled until runtime readiness and permission checks are completed.",
+    "Model profiles are proposed from the last recorded local inventory and must be verified on the workstation before use."
+  ],
+  "model_routing_config": "agent-model-routing.json"
 }
