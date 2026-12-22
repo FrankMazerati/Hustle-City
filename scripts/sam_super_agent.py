@@ -19,8 +19,16 @@ MAX_TASK_SECONDS = 20 * 60
 MAX_REPAIRS = 2
 ALLOWED = ("SHARED_CORE/", "tools/shared_core/", "tests/", "ENGINE/unreal/Source/", "ENGINE/unreal/Config/")
 PROTECTED = (".github/", "scripts/", "agents/runtime/", "AI/KNOWLEDGE/", "data/", ".git/")
-MODEL = os.getenv("SAM_OLLAMA_MODEL", "").strip()
+MODEL_PROFILES = {
+    "builder": os.getenv("SAM_MODEL_PRIMARY", "qwen3.8:27b"),
+    "qa": os.getenv("SAM_MODEL_REVIEW", "gemma4:12b"),
+    "supervisor": os.getenv("SAM_MODEL_FAST", "qwen3.5:4b"),
+    "planner": os.getenv("SAM_MODEL_PRIMARY", "qwen3.8:27b"),
+}
 OLLAMA = os.getenv("OLLAMA_HOST", "http://127.0.0.1:11434").rstrip("/")
+LMSTUDIO = os.getenv("SAM_LMSTUDIO_HOST", "http://127.0.0.1:1235").rstrip("/")
+LMSTUDIO_QA_MODEL = os.getenv("SAM_LMSTUDIO_QA_MODEL", "google/gemma-4-26b-a4b-qat")
+QA_PROVIDER = os.getenv("SAM_MODEL_REVIEW_PROVIDER", "lmstudio").lower()
 
 def utc():
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
@@ -33,21 +41,65 @@ def git(*args, cwd=ROOT, check=True):
         raise PipelineError(f"git {' '.join(args[:3])} failed: {p.stderr[-1600:]}")
     return p
 
+def _decode_model_json(raw, role):
+    try:
+        return json.loads(raw)
+    except (json.JSONDecodeError, TypeError):
+        # Some local instruct models wrap their JSON in a short preamble or fences.
+        # Parse the first complete JSON object without accepting incomplete output.
+        try:
+            start = raw.index("{")
+            value, _ = json.JSONDecoder().raw_decode(raw[start:])
+            if isinstance(value, dict):
+                return value
+        except (ValueError, json.JSONDecodeError, TypeError):
+            pass
+        raise PipelineError(f"{role} returned invalid JSON; package held.") from None
+
+def _lmstudio_json(system, prompt, timeout):
+    # Native LM Studio API exposes an explicit reasoning="off" control.
+    # This prevents Gemma from spending the entire output budget on hidden reasoning.
+    body = json.dumps({
+        "model": LMSTUDIO_QA_MODEL,
+        "input": prompt,
+        "system_prompt": system,
+        "stream": False,
+        "temperature": 0.1,
+        "max_output_tokens": 4096,
+        "reasoning": "off",
+        "context_length": 8192,
+        "store": False
+    }).encode()
+    req = urllib.request.Request(LMSTUDIO + "/api/v1/chat", data=body,
+        headers={"Content-Type": "application/json"}, method="POST")
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        data = json.loads(r.read().decode())
+    messages = [item.get("content", "") for item in data.get("output", []) if item.get("type") == "message"]
+    raw = "\n".join(x for x in messages if x).strip()
+    if not raw:
+        raise PipelineError("LM Studio QA model returned no final message.")
+    return _decode_model_json(raw, "LM Studio QA")
 def model_json(role, system, prompt, timeout=MAX_TASK_SECONDS):
-    if not MODEL:
-        raise PipelineError("SAM_OLLAMA_MODEL is not set. No model/provider was contacted.")
-    body = json.dumps({"model": MODEL, "stream": False,
-        "format": "json", "options": {"temperature": 0.1},
-        "messages": [{"role":"system","content":system},{"role":"user","content":prompt}]}).encode()
-    req = urllib.request.Request(OLLAMA + "/api/chat", data=body, headers={"Content-Type":"application/json"})
+    if role.lower() == "qa" and QA_PROVIDER == "lmstudio":
+        try:
+            return _lmstudio_json(system, prompt, timeout)
+        except (urllib.error.URLError, TimeoutError, PipelineError) as e:
+            print(f"QA model fallback: LM Studio unavailable ({type(e).__name__}); using Ollama review model.", file=sys.stderr)
+    model = MODEL_PROFILES.get(role.lower(), MODEL_PROFILES["planner"])
+    token_budgets = {"builder": 8192, "qa": 4096, "supervisor": 2048, "planner": 2048}
+    body = json.dumps({
+        "model": model, "stream": False, "format": "json", "think": False,
+        "options": {"temperature": 0.1, "num_predict": token_budgets.get(role.lower(), 2048), "num_ctx": 16384},
+        "messages": [{"role":"system","content":system},{"role":"user","content":prompt}]
+    }).encode()
+    req = urllib.request.Request(OLLAMA + "/api/chat", data=body, headers={"Content-Type": "application/json"})
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r: data=json.loads(r.read().decode())
     except (urllib.error.URLError, TimeoutError) as e:
         raise PipelineError(f"Local Ollama unavailable or timed out: {type(e).__name__}") from None
     raw=(data.get("message") or {}).get("content","").strip()
-    try: return json.loads(raw)
-    except json.JSONDecodeError: raise PipelineError(f"{role} returned invalid JSON; package held.") from None
-
+    if not raw: raise PipelineError(f"{role} model returned an empty response.")
+    return _decode_model_json(raw, role)
 def ensure_state():
     STATE.mkdir(parents=True, exist_ok=True); LOGS.mkdir(parents=True, exist_ok=True)
     with sqlite3.connect(DB) as c:
@@ -170,7 +222,7 @@ def build(job, context):
       "Do not edit scripts, workflows, agent prompts, secrets, generated/binary assets, or canon. "
       "Preserve existing interfaces and decisions. If task cannot be safely implemented, return an empty patch and explain in summary.")
     prompt=f"TASK {job['title']}\n{job['task']}\n\nPROJECT CONTEXT\n{context}\n\nCURRENT TREE\n{git('status','--short',cwd=folder).stdout}\nReturn a minimal testable patch."
-    result=model_json("Builder",system,prompt)
+    result=model_json("builder",system,prompt)
     patch=result.get("patch","")
     if not patch: raise PipelineError("Builder did not provide an implementation patch: "+str(result.get("summary",""))[:1000])
     apply_patch(folder,patch)
@@ -190,7 +242,7 @@ def qa_repair(job, folder, context):
           "Approve only when implementation is correct, in scope, compatible, and tests pass. If fixable, supply a minimal patch using only the allowed source paths. "
           "Never waive failing tests or invent test evidence.")
         prompt=f"TASK:\n{job['task']}\nPATCH:\n{diff[:45000]}\nAUTOMATED TESTS:\n{json.dumps(tests)}\nPROJECT CONTEXT:\n{context}"
-        verdict=model_json("QA",system,prompt)
+        verdict=model_json("qa",system,prompt)
         if verdict.get("decision")=="pass" and tests["passed"]:
             report={"decision":"pass","attempts":attempt,"findings":verdict.get("findings",""),"tests":tests}
             p=LOGS/f"{job['id']}-qa.json"; p.write_text(json.dumps(report,indent=2),encoding="utf-8")
@@ -212,7 +264,7 @@ def supervisor_integrate(job, folder, branch, qa, context):
     system=("You are the Hustle City SUPERVISOR / SUPER QA / INTEGRATION role. Independently review the complete patch and QA evidence. "
       "Return JSON only: {\"decision\":\"integrate\"|\"hold\",\"risk\":\"low\"|\"high\",\"findings\":\"...\"}. "
       "Hold if scope, compatibility, safety, QA evidence, or dependencies are inadequate. High-risk work must remain on its branch for creator review.")
-    verdict=model_json("Supervisor",system,f"TASK:\n{job['task']}\nPATCH:\n{diff[:45000]}\nQA REPORT:\n{json.dumps(qa)}\nCONTEXT:\n{context}")
+    verdict=model_json("supervisor",system,f"TASK:\n{job['task']}\nPATCH:\n{diff[:45000]}\nQA REPORT:\n{json.dumps(qa)}\nCONTEXT:\n{context}")
     report={"decision":verdict.get("decision"),"risk":verdict.get("risk"),"findings":verdict.get("findings",""),"branch":branch}
     p=LOGS/f"{job['id']}-supervisor.json"; p.write_text(json.dumps(report,indent=2),encoding="utf-8")
     if verdict.get("decision")!="integrate":
@@ -285,7 +337,7 @@ def plan_batch(goal, context, round_number):
       "Each task must produce a real code change and tests, be narrow enough for one bounded build cycle, and use only SHARED_CORE/, tools/shared_core/, tests/, ENGINE/unreal/Source/, or ENGINE/unreal/Config/. "
       "Do not assign Unreal compilation until an actual .uproject and toolchain exist. Do not modify canon, secrets, workflows, or this runtime. Avoid duplicating completed or queued work.")
     prompt=f"CREATOR'S OVERALL ASSIGNMENT:\n{goal}\n\nPLANNING ROUND: {round_number}\nPREVIOUSLY COMPLETED OR BLOCKED TASKS:\n{json.dumps(done)}\n\nALREADY QUEUED TASKS:\n{json.dumps(queued)}\n\nPROJECT CONTEXT:\n{context}\n\nPlan the next batch only."
-    result=model_json("Supervisor Planner",system,prompt)
+    result=model_json("planner",system,prompt)
     tasks=result.get("tasks",[])
     if not isinstance(tasks,list): raise PipelineError("Supervisor planner returned invalid task list.")
     created=[]
@@ -336,7 +388,7 @@ def start(hours, task, title):
         while time.monotonic()<deadline and not STOP.exists():
             with sqlite3.connect(DB) as c:
                 counts={r[0]:r[1] for r in c.execute("SELECT status,COUNT(*) FROM jobs GROUP BY status")}
-            hb={"pid":os.getpid(),"state":"active","heartbeat":utc(),"counts":counts,"planning_round":planning_round,"model":MODEL or None}
+            hb={"pid":os.getpid(),"state":"active","heartbeat":utc(),"counts":counts,"planning_round":planning_round,"models":MODEL_PROFILES}
             (STATE/"heartbeat.json").write_text(json.dumps(hb,indent=2),encoding="utf-8")
             active=sum(counts.get(x,0) for x in ("queued","building","qa_pending","qa_running","supervisor_pending","supervisor_running"))
             if active==0:
