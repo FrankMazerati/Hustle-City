@@ -26,6 +26,9 @@ MODEL_PROFILES = {
     "planner": os.getenv("SAM_MODEL_PRIMARY", "qwen3.8:27b"),
 }
 OLLAMA = os.getenv("OLLAMA_HOST", "http://127.0.0.1:11434").rstrip("/")
+LMSTUDIO = os.getenv("SAM_LMSTUDIO_HOST", "http://127.0.0.1:1235").rstrip("/")
+LMSTUDIO_QA_MODEL = os.getenv("SAM_LMSTUDIO_QA_MODEL", "google/gemma-4-26b-a4b-qat")
+QA_PROVIDER = os.getenv("SAM_MODEL_REVIEW_PROVIDER", "lmstudio").lower()
 
 def utc():
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
@@ -38,20 +41,65 @@ def git(*args, cwd=ROOT, check=True):
         raise PipelineError(f"git {' '.join(args[:3])} failed: {p.stderr[-1600:]}")
     return p
 
+def _decode_model_json(raw, role):
+    try:
+        return json.loads(raw)
+    except (json.JSONDecodeError, TypeError):
+        # Some local instruct models wrap their JSON in a short preamble or fences.
+        # Parse the first complete JSON object without accepting incomplete output.
+        try:
+            start = raw.index("{")
+            value, _ = json.JSONDecoder().raw_decode(raw[start:])
+            if isinstance(value, dict):
+                return value
+        except (ValueError, json.JSONDecodeError, TypeError):
+            pass
+        raise PipelineError(f"{role} returned invalid JSON; package held.") from None
+
+def _lmstudio_json(system, prompt, timeout):
+    # Native LM Studio API exposes an explicit reasoning="off" control.
+    # This prevents Gemma from spending the entire output budget on hidden reasoning.
+    body = json.dumps({
+        "model": LMSTUDIO_QA_MODEL,
+        "input": prompt,
+        "system_prompt": system,
+        "stream": False,
+        "temperature": 0.1,
+        "max_output_tokens": 4096,
+        "reasoning": "off",
+        "context_length": 8192,
+        "store": False
+    }).encode()
+    req = urllib.request.Request(LMSTUDIO + "/api/v1/chat", data=body,
+        headers={"Content-Type": "application/json"}, method="POST")
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        data = json.loads(r.read().decode())
+    messages = [item.get("content", "") for item in data.get("output", []) if item.get("type") == "message"]
+    raw = "\n".join(x for x in messages if x).strip()
+    if not raw:
+        raise PipelineError("LM Studio QA model returned no final message.")
+    return _decode_model_json(raw, "LM Studio QA")
 def model_json(role, system, prompt, timeout=MAX_TASK_SECONDS):
+    if role.lower() == "qa" and QA_PROVIDER == "lmstudio":
+        try:
+            return _lmstudio_json(system, prompt, timeout)
+        except (urllib.error.URLError, TimeoutError, PipelineError) as e:
+            print(f"QA model fallback: LM Studio unavailable ({type(e).__name__}); using Ollama review model.", file=sys.stderr)
     model = MODEL_PROFILES.get(role.lower(), MODEL_PROFILES["planner"])
-    body = json.dumps({"model": model, "stream": False,
-        "format": "json", "options": {"temperature": 0.1},
-        "messages": [{"role":"system","content":system},{"role":"user","content":prompt}]}).encode()
-    req = urllib.request.Request(OLLAMA + "/api/chat", data=body, headers={"Content-Type":"application/json"})
+    token_budgets = {"builder": 8192, "qa": 4096, "supervisor": 2048, "planner": 2048}
+    body = json.dumps({
+        "model": model, "stream": False, "format": "json", "think": False,
+        "options": {"temperature": 0.1, "num_predict": token_budgets.get(role.lower(), 2048), "num_ctx": 16384},
+        "messages": [{"role":"system","content":system},{"role":"user","content":prompt}]
+    }).encode()
+    req = urllib.request.Request(OLLAMA + "/api/chat", data=body, headers={"Content-Type": "application/json"})
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r: data=json.loads(r.read().decode())
     except (urllib.error.URLError, TimeoutError) as e:
         raise PipelineError(f"Local Ollama unavailable or timed out: {type(e).__name__}") from None
     raw=(data.get("message") or {}).get("content","").strip()
-    try: return json.loads(raw)
-    except json.JSONDecodeError: raise PipelineError(f"{role} returned invalid JSON; package held.") from None
-
+    if not raw: raise PipelineError(f"{role} model returned an empty response.")
+    return _decode_model_json(raw, role)
 def ensure_state():
     STATE.mkdir(parents=True, exist_ok=True); LOGS.mkdir(parents=True, exist_ok=True)
     with sqlite3.connect(DB) as c:
