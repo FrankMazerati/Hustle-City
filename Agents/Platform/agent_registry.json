@@ -3,7 +3,7 @@
   "project": "Hustle City",
   "coordinator": "sam",
   "specialist_count": 12,
-  "lifecycle": "defined_not_activated",
+  "lifecycle": "configured_pending_runtime_activation",
   "agents": [
     {
       "id": "sam",
@@ -12,7 +12,9 @@
       "role": "master_coordinator",
       "definition": "../Sam/super_agent.md",
       "enabled": true,
-      "requires_owner_approval": true
+      "requires_owner_approval": true,
+      "model_profile": "fast-local",
+      "escalation_profile": "builder-local"
     },
     {
       "id": "atlas",
@@ -20,7 +22,9 @@
       "title": "World Architect",
       "role": "specialist",
       "definition": "../Specialists/atlas.md",
-      "enabled": false
+      "enabled": false,
+      "model_profile": "builder-local",
+      "escalation_profile": "deep-review-local"
     },
     {
       "id": "bricks",
@@ -28,7 +32,9 @@
       "title": "City Builder",
       "role": "specialist",
       "definition": "../Specialists/bricks.md",
-      "enabled": false
+      "enabled": false,
+      "model_profile": "builder-local",
+      "escalation_profile": "review-local"
     },
     {
       "id": "blueprint",
@@ -36,7 +42,9 @@
       "title": "Building Architect",
       "role": "specialist",
       "definition": "../Specialists/blueprint.md",
-      "enabled": false
+      "enabled": false,
+      "model_profile": "review-local",
+      "escalation_profile": "builder-local"
     },
     {
       "id": "vibe",
@@ -44,7 +52,9 @@
       "title": "Sims & NPC Creator",
       "role": "specialist",
       "definition": "../Specialists/vibe.md",
-      "enabled": false
+      "enabled": false,
+      "model_profile": "review-local",
+      "escalation_profile": "builder-local"
     },
     {
       "id": "stitch",
@@ -52,7 +62,9 @@
       "title": "Fashion Director",
       "role": "specialist",
       "definition": "../Specialists/stitch.md",
-      "enabled": false
+      "enabled": false,
+      "model_profile": "review-local",
+      "escalation_profile": "builder-local"
     },
     {
       "id": "motion",
@@ -60,7 +72,9 @@
       "title": "Animation Director",
       "role": "specialist",
       "definition": "../Specialists/motion.md",
-      "enabled": false
+      "enabled": false,
+      "model_profile": "builder-local",
+      "escalation_profile": "review-local"
     },
     {
       "id": "torque",
@@ -68,7 +82,9 @@
       "title": "Vehicle Director",
       "role": "specialist",
       "definition": "../Specialists/torque.md",
-      "enabled": false
+      "enabled": false,
+      "model_profile": "builder-local",
+      "escalation_profile": "review-local"
     },
     {
       "id": "tracks",
@@ -76,7 +92,9 @@
       "title": "Transportation Director",
       "role": "specialist",
       "definition": "../Specialists/tracks.md",
-      "enabled": false
+      "enabled": false,
+      "model_profile": "builder-local",
+      "escalation_profile": "review-local"
     },
     {
       "id": "route",
@@ -84,7 +102,9 @@
       "title": "Traffic & Navigation Director",
       "role": "specialist",
       "definition": "../Specialists/route.md",
-      "enabled": false
+      "enabled": false,
+      "model_profile": "fast-local",
+      "escalation_profile": "builder-local"
     },
     {
       "id": "ace",
@@ -92,7 +112,9 @@
       "title": "Gameplay Director",
       "role": "specialist",
       "definition": "../Specialists/ace.md",
-      "enabled": false
+      "enabled": false,
+      "model_profile": "builder-local",
+      "escalation_profile": "review-local"
     },
     {
       "id": "spark",
@@ -100,7 +122,9 @@
       "title": "Events & Social Director",
       "role": "specialist",
       "definition": "../Specialists/spark.md",
-      "enabled": false
+      "enabled": false,
+      "model_profile": "review-local",
+      "escalation_profile": "builder-local"
     },
     {
       "id": "lockdown",
@@ -108,13 +132,17 @@
       "title": "QA & Integration Director",
       "role": "quality_assurance",
       "definition": "../Specialists/lockdown.md",
-      "enabled": false
+      "enabled": false,
+      "model_profile": "review-local",
+      "escalation_profile": "deep-review-local"
     }
   ],
   "notes": [
     "Sam is the only master coordinator and task provider.",
     "The 12 specialists include Lockdown, who independently performs QA and integration review.",
     "Agent definitions are not live workers; server runtime, model profiles, tool scopes and smoke tests are still required.",
-    "All specialists remain disabled until runtime readiness and permission checks are completed."
-  ]
+    "All specialists remain disabled until runtime readiness and permission checks are completed.",
+    "Model profiles are proposed from the last recorded local inventory and must be verified on the workstation before use."
+  ],
+  "model_routing_config": "agent-model-routing.json"
 }
