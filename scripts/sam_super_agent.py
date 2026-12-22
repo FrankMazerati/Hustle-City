@@ -19,7 +19,12 @@ MAX_TASK_SECONDS = 20 * 60
 MAX_REPAIRS = 2
 ALLOWED = ("SHARED_CORE/", "tools/shared_core/", "tests/", "ENGINE/unreal/Source/", "ENGINE/unreal/Config/")
 PROTECTED = (".github/", "scripts/", "agents/runtime/", "AI/KNOWLEDGE/", "data/", ".git/")
-MODEL = os.getenv("SAM_OLLAMA_MODEL", "").strip()
+MODEL_PROFILES = {
+    "builder": os.getenv("SAM_MODEL_PRIMARY", "qwen3.8:27b"),
+    "qa": os.getenv("SAM_MODEL_REVIEW", "gemma4:12b"),
+    "supervisor": os.getenv("SAM_MODEL_FAST", "qwen3.5:4b"),
+    "planner": os.getenv("SAM_MODEL_PRIMARY", "qwen3.8:27b"),
+}
 OLLAMA = os.getenv("OLLAMA_HOST", "http://127.0.0.1:11434").rstrip("/")
 
 def utc():
@@ -34,9 +39,8 @@ def git(*args, cwd=ROOT, check=True):
     return p
 
 def model_json(role, system, prompt, timeout=MAX_TASK_SECONDS):
-    if not MODEL:
-        raise PipelineError("SAM_OLLAMA_MODEL is not set. No model/provider was contacted.")
-    body = json.dumps({"model": MODEL, "stream": False,
+    model = MODEL_PROFILES.get(role.lower(), MODEL_PROFILES["planner"])
+    body = json.dumps({"model": model, "stream": False,
         "format": "json", "options": {"temperature": 0.1},
         "messages": [{"role":"system","content":system},{"role":"user","content":prompt}]}).encode()
     req = urllib.request.Request(OLLAMA + "/api/chat", data=body, headers={"Content-Type":"application/json"})
@@ -170,7 +174,7 @@ def build(job, context):
       "Do not edit scripts, workflows, agent prompts, secrets, generated/binary assets, or canon. "
       "Preserve existing interfaces and decisions. If task cannot be safely implemented, return an empty patch and explain in summary.")
     prompt=f"TASK {job['title']}\n{job['task']}\n\nPROJECT CONTEXT\n{context}\n\nCURRENT TREE\n{git('status','--short',cwd=folder).stdout}\nReturn a minimal testable patch."
-    result=model_json("Builder",system,prompt)
+    result=model_json("builder",system,prompt)
     patch=result.get("patch","")
     if not patch: raise PipelineError("Builder did not provide an implementation patch: "+str(result.get("summary",""))[:1000])
     apply_patch(folder,patch)
@@ -190,7 +194,7 @@ def qa_repair(job, folder, context):
           "Approve only when implementation is correct, in scope, compatible, and tests pass. If fixable, supply a minimal patch using only the allowed source paths. "
           "Never waive failing tests or invent test evidence.")
         prompt=f"TASK:\n{job['task']}\nPATCH:\n{diff[:45000]}\nAUTOMATED TESTS:\n{json.dumps(tests)}\nPROJECT CONTEXT:\n{context}"
-        verdict=model_json("QA",system,prompt)
+        verdict=model_json("qa",system,prompt)
         if verdict.get("decision")=="pass" and tests["passed"]:
             report={"decision":"pass","attempts":attempt,"findings":verdict.get("findings",""),"tests":tests}
             p=LOGS/f"{job['id']}-qa.json"; p.write_text(json.dumps(report,indent=2),encoding="utf-8")
@@ -212,7 +216,7 @@ def supervisor_integrate(job, folder, branch, qa, context):
     system=("You are the Hustle City SUPERVISOR / SUPER QA / INTEGRATION role. Independently review the complete patch and QA evidence. "
       "Return JSON only: {\"decision\":\"integrate\"|\"hold\",\"risk\":\"low\"|\"high\",\"findings\":\"...\"}. "
       "Hold if scope, compatibility, safety, QA evidence, or dependencies are inadequate. High-risk work must remain on its branch for creator review.")
-    verdict=model_json("Supervisor",system,f"TASK:\n{job['task']}\nPATCH:\n{diff[:45000]}\nQA REPORT:\n{json.dumps(qa)}\nCONTEXT:\n{context}")
+    verdict=model_json("supervisor",system,f"TASK:\n{job['task']}\nPATCH:\n{diff[:45000]}\nQA REPORT:\n{json.dumps(qa)}\nCONTEXT:\n{context}")
     report={"decision":verdict.get("decision"),"risk":verdict.get("risk"),"findings":verdict.get("findings",""),"branch":branch}
     p=LOGS/f"{job['id']}-supervisor.json"; p.write_text(json.dumps(report,indent=2),encoding="utf-8")
     if verdict.get("decision")!="integrate":
@@ -285,7 +289,7 @@ def plan_batch(goal, context, round_number):
       "Each task must produce a real code change and tests, be narrow enough for one bounded build cycle, and use only SHARED_CORE/, tools/shared_core/, tests/, ENGINE/unreal/Source/, or ENGINE/unreal/Config/. "
       "Do not assign Unreal compilation until an actual .uproject and toolchain exist. Do not modify canon, secrets, workflows, or this runtime. Avoid duplicating completed or queued work.")
     prompt=f"CREATOR'S OVERALL ASSIGNMENT:\n{goal}\n\nPLANNING ROUND: {round_number}\nPREVIOUSLY COMPLETED OR BLOCKED TASKS:\n{json.dumps(done)}\n\nALREADY QUEUED TASKS:\n{json.dumps(queued)}\n\nPROJECT CONTEXT:\n{context}\n\nPlan the next batch only."
-    result=model_json("Supervisor Planner",system,prompt)
+    result=model_json("planner",system,prompt)
     tasks=result.get("tasks",[])
     if not isinstance(tasks,list): raise PipelineError("Supervisor planner returned invalid task list.")
     created=[]
@@ -336,7 +340,7 @@ def start(hours, task, title):
         while time.monotonic()<deadline and not STOP.exists():
             with sqlite3.connect(DB) as c:
                 counts={r[0]:r[1] for r in c.execute("SELECT status,COUNT(*) FROM jobs GROUP BY status")}
-            hb={"pid":os.getpid(),"state":"active","heartbeat":utc(),"counts":counts,"planning_round":planning_round,"model":MODEL or None}
+            hb={"pid":os.getpid(),"state":"active","heartbeat":utc(),"counts":counts,"planning_round":planning_round,"models":MODEL_PROFILES}
             (STATE/"heartbeat.json").write_text(json.dumps(hb,indent=2),encoding="utf-8")
             active=sum(counts.get(x,0) for x in ("queued","building","qa_pending","qa_running","supervisor_pending","supervisor_running"))
             if active==0:

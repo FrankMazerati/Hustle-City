@@ -1,6 +1,6 @@
 import unittest
 
-from scripts.sam_super_agent import PipelineError, validate_patch
+from Scripts.sam_super_agent import PipelineError, validate_patch
 
 
 class PatchSafetyTests(unittest.TestCase):
