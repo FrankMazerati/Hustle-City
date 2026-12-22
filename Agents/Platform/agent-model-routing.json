@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0",
+  "policy": {
+    "local_only": true,
+    "paid_fallback": false,
+    "initial_concurrency_per_model": 1,
+    "global_heavy_model_concurrency": 1,
+    "queue_when_unavailable": true
+  },
+  "providers": {
+    "ollama": {
+      "kind": "local",
+      "base_url": "http://127.0.0.1:11434",
+      "protocol": "ollama_chat"
+    },
+    "lmstudio": {
+      "kind": "local",
+      "base_url": "http://127.0.0.1:1235",
+      "protocol": "lmstudio_native_api"
+    }
+  },
+  "profiles": [
+    {
+      "id": "fast-local",
+      "provider": "ollama",
+      "model": "qwen3.5:4b",
+      "purpose": "fast coordination and routine routing",
+      "verified_on_device": false
+    },
+    {
+      "id": "builder-local",
+      "provider": "ollama",
+      "model": "qwen3.8:27b",
+      "purpose": "complex engineering and implementation",
+      "verified_on_device": false
+    },
+    {
+      "id": "review-local",
+      "provider": "ollama",
+      "model": "gemma4:12b",
+      "purpose": "routine QA and creative specialist work",
+      "verified_on_device": false
+    },
+    {
+      "id": "deep-review-local",
+      "provider": "lmstudio",
+      "model": "google/gemma-4-26b-a4b-qat",
+      "purpose": "escalated independent QA and deep review",
+      "verified_on_device": false
+    },
+    {
+      "id": "fast-lmstudio",
+      "provider": "lmstudio",
+      "model": "qwen3.5-4b",
+      "purpose": "optional small-model backup/compatibility",
+      "verified_on_device": false
+    }
+  ],
+  "assignments": {
+    "sam": {
+      "default": "fast-local",
+      "escalate": "builder-local"
+    },
+    "atlas": {
+      "default": "builder-local",
+      "escalate": "deep-review-local"
+    },
+    "bricks": {
+      "default": "builder-local",
+      "escalate": "review-local"
+    },
+    "blueprint": {
+      "default": "review-local",
+      "escalate": "builder-local"
+    },
+    "vibe": {
+      "default": "review-local",
+      "escalate": "builder-local"
+    },
+    "stitch": {
+      "default": "review-local",
+      "escalate": "builder-local"
+    },
+    "motion": {
+      "default": "builder-local",
+      "escalate": "review-local"
+    },
+    "torque": {
+      "default": "builder-local",
+      "escalate": "review-local"
+    },
+    "tracks": {
+      "default": "builder-local",
+      "escalate": "review-local"
+    },
+    "route": {
+      "default": "fast-local",
+      "escalate": "builder-local"
+    },
+    "ace": {
+      "default": "builder-local",
+      "escalate": "review-local"
+    },
+    "spark": {
+      "default": "review-local",
+      "escalate": "builder-local"
+    },
+    "lockdown": {
+      "default": "review-local",
+      "escalate": "deep-review-local"
+    }
+  }
+}
