@@ -1,0 +1,180 @@
+{
+  "schema_version": "1.0.0",
+  "creator_id": "hustle-city-character-creator",
+  "minimum_age": 14,
+  "interface_themes": {
+    "male": {
+      "background": ["#071426", "#090D16"],
+      "accents": ["#38BDF8", "#75CFFF", "#DCE5EF", "#FFFFFF"],
+      "visual_direction": "Premium dark navy and black studio, electric and sky blue light, silver and white metallic details, dimensional neon controls."
+    },
+    "female": {
+      "background": ["#170D24", "#09090F"],
+      "accents": ["#9333EA", "#C084FC", "#C9A0DC", "#B76E79"],
+      "visual_direction": "Premium deep purple and black studio, violet and lavender light, metallic accents, dimensional neon controls."
+    },
+    "shared_layout": {
+      "layout": "large central full-body character viewport with left customization navigation and right live settings and animation controls",
+      "controls": "glowing dimensional beveled controls; no plain default buttons or generic flat color boxes",
+      "reference_lock": "Reproduce the creator-approved original side-by-side male and female character creator concept. Do not substitute new starter designs or reinterpret the interface."
+    }
+  },
+  "starter_presets": [
+    {
+      "preset_id": "hc-starter-male-001",
+      "gender_presentation": "male",
+      "display_name": "Hustle City Starter Guy",
+      "visual_reference_id": "approved-character-creator-concept-male-avatar",
+      "mesh_asset_id": null,
+      "rig_asset_id": null,
+      "editable": true,
+      "initial_audience_showcase": true
+    },
+    {
+      "preset_id": "hc-starter-female-001",
+      "gender_presentation": "female",
+      "display_name": "Hustle City Starter Girl",
+      "visual_reference_id": "approved-character-creator-concept-female-avatar",
+      "mesh_asset_id": null,
+      "rig_asset_id": null,
+      "editable": true,
+      "initial_audience_showcase": true
+    }
+  ],
+  "heritage_selector": {
+    "search_enabled": true,
+    "multi_select": true,
+    "custom_option": true,
+    "appearance_is_user_adjustable": true,
+    "suggested_categories": [
+      "African and African diaspora",
+      "African American",
+      "European",
+      "East Asian",
+      "South Asian",
+      "Southeast Asian",
+      "Central Asian",
+      "Middle Eastern and North African",
+      "Hispanic",
+      "Latino",
+      "Caribbean",
+      "Indigenous peoples",
+      "Native American",
+      "Pacific Islander",
+      "Mixed or multiracial",
+      "Other or self-described"
+    ],
+    "example_combinations": [
+      ["Black", "Dominican"],
+      ["Black", "Puerto Rican"],
+      ["Black", "Asian"],
+      ["White", "Hispanic"],
+      ["Asian", "Latino"]
+    ],
+    "rule": "Heritage selections may inform an optional starting preset only; never deterministically assign or restrict skin tone, facial features, hair texture, hairstyles, clothing or behavior."
+  },
+  "age_policy": {
+    "minimum_age": 14,
+    "minor_age_maximum": 17,
+    "minor_content_profile": "age_appropriate_nonsexualized"
+  },
+  "creation_flow": [
+    "gender_presentation",
+    "heritage_search_and_multi_select",
+    "age",
+    "starter_preset_or_generated_base",
+    "body_and_proportions",
+    "face_and_skin",
+    "hair_and_facial_hair",
+    "wardrobe_and_accessories",
+    "swagger_and_confidence",
+    "3d_preview_and_save"
+  ],
+  "body_customization": [
+    "height",
+    "overall_build",
+    "shoulder_width",
+    "torso_proportions",
+    "waist_proportions",
+    "arm_proportions",
+    "leg_proportions",
+    "face_shape",
+    "eyes",
+    "nose",
+    "mouth",
+    "skin_tone",
+    "skin_undertone"
+  ],
+  "hair_categories": [
+    "locs",
+    "dreadlocks",
+    "box_braids",
+    "cornrows",
+    "twists",
+    "short_afro",
+    "natural_curls",
+    "waves",
+    "low_fade",
+    "mid_fade",
+    "high_fade",
+    "taper",
+    "buzz_cut",
+    "shaved",
+    "straight_long",
+    "straight_short",
+    "layers",
+    "bob",
+    "ponytail",
+    "bun",
+    "protective_styles",
+    "custom"
+  ],
+  "swagger_styles": [
+    "Street Swagger",
+    "High Stepper",
+    "Low Stepper",
+    "Cool Player",
+    "Aggressive Gangster",
+    "Chill Vibes",
+    "Boss Swagger",
+    "Cool Crowd",
+    "In Crowd",
+    "Skateboard",
+    "Athletic",
+    "Alternative",
+    "Classic",
+    "Nightlife",
+    "Hip-Hop Crowd",
+    "Anime Crowd",
+    "Working Crowd"
+  ],
+  "confidence": {
+    "minimum": 0,
+    "maximum": 100,
+    "default": 50,
+    "separate_from_gameplay_swagger": true,
+    "effects": ["posture", "gaze", "gesture_intensity", "idle_presence", "walk_body_language"]
+  },
+  "movement_intensity": {
+    "minimum": 0,
+    "maximum": 100,
+    "default": 65,
+    "separate_from_confidence": true
+  },
+  "preview_controls": [
+    "orbit_360",
+    "zoom",
+    "pan",
+    "front_view",
+    "side_view",
+    "back_view",
+    "idle",
+    "walk",
+    "run",
+    "swagger_walk",
+    "pose",
+    "dance"
+  ],
+  "wardrobe_catalog_id": "hustle-city-branded-wardrobe-v1",
+  "save_format_version": "1.0.0"
+}

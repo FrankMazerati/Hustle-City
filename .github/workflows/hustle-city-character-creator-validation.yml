@@ -1,0 +1,35 @@
+name: Hustle City Character Creator Validation
+
+on:
+  pull_request:
+    paths:
+      - "SHARED_CORE/content/character_creator_v1.json"
+      - "SHARED_CORE/schemas/character-creator.schema.json"
+      - "SHARED_CORE/schemas/character-save.schema.json"
+      - "tests/test_character_creator_config.py"
+      - "tests/test_character_save_schema.py"
+      - ".github/workflows/hustle-city-character-creator-validation.yml"
+  push:
+    branches:
+      - main
+      - feature/character-creator-studio-v1
+    paths:
+      - "SHARED_CORE/content/character_creator_v1.json"
+      - "SHARED_CORE/schemas/character-creator.schema.json"
+      - "SHARED_CORE/schemas/character-save.schema.json"
+      - "tests/test_character_creator_config.py"
+      - "tests/test_character_save_schema.py"
+      - ".github/workflows/hustle-city-character-creator-validation.yml"
+
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned JSON Schema validator
+        run: python -m pip install jsonschema==4.23.0
+      - name: Validate character creator and save contracts
+        run: python -m unittest discover -s tests -p "test_character_creator_config.py"
