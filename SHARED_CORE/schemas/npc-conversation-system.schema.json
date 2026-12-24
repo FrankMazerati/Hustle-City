@@ -1,0 +1,266 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hustle-city.invalid/schemas/npc-conversation-system.schema.json",
+  "title": "Hustle City NPC Relationship and Conversation System",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "system_id",
+    "dialogue_runtime_mode",
+    "generative_ai_dialogue_enabled",
+    "variation_target",
+    "relationship_dimensions",
+    "relationship_stages",
+    "growth_tracks",
+    "dialogue_context_dimensions",
+    "authored_dialogue_categories",
+    "obstruction_behavior",
+    "implementation_status"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "system_id": {
+      "type": "string",
+      "const": "hustle_city_npc_relationship_dialogue_v1"
+    },
+    "dialogue_runtime_mode": {
+      "type": "string",
+      "const": "authored_deterministic_only"
+    },
+    "generative_ai_dialogue_enabled": {
+      "type": "boolean",
+      "const": false
+    },
+    "variation_target": {
+      "type": "object",
+      "required": [
+        "minimum_distinguishable_combinations",
+        "target_type",
+        "counts_unique_handwritten_scripts"
+      ],
+      "properties": {
+        "minimum_distinguishable_combinations": {
+          "type": "integer",
+          "minimum": 100000
+        },
+        "target_type": {
+          "type": "string",
+          "const": "eligible_combinations"
+        },
+        "counts_unique_handwritten_scripts": {
+          "type": "boolean",
+          "const": false
+        },
+        "must_report_authored_lines": {
+          "type": "boolean"
+        },
+        "must_report_branch_count": {
+          "type": "boolean"
+        },
+        "must_report_tested_combinations": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "relationship_dimensions": {
+      "type": "array",
+      "minItems": 6,
+      "items": {
+        "type": "object",
+        "required": [
+          "key",
+          "min",
+          "max"
+        ],
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "min": {
+            "type": "integer",
+            "const": 0
+          },
+          "max": {
+            "type": "integer",
+            "const": 100
+          },
+          "description": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "relationship_stages": {
+      "type": "array",
+      "minItems": 6,
+      "items": {
+        "type": "object",
+        "required": [
+          "key",
+          "label",
+          "min_friendship",
+          "min_familiarity"
+        ],
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "min_friendship": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "min_familiarity": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "short_lived_state_keys": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "growth_tracks": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "relationship_event_rules": {
+      "type": "object"
+    },
+    "dialogue_context_dimensions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "authored_dialogue_categories": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "variation_methods": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "voice_input": {
+      "type": "object"
+    },
+    "social_circles": {
+      "type": "object"
+    },
+    "obstruction_behavior": {
+      "type": "object",
+      "required": [
+        "player_hit_button_required",
+        "ordinary_conflict_uses_combat",
+        "states",
+        "response_options",
+        "rules"
+      ],
+      "properties": {
+        "player_hit_button_required": {
+          "type": "boolean",
+          "const": false
+        },
+        "ordinary_conflict_uses_combat": {
+          "type": "boolean",
+          "const": false
+        },
+        "states": {
+          "type": "array",
+          "minItems": 5,
+          "items": {
+            "type": "string"
+          }
+        },
+        "response_options": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "rules": {
+          "type": "object"
+        },
+        "example_lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "memory_rules": {
+      "type": "object"
+    },
+    "performance": {
+      "type": "object"
+    },
+    "implementation_status": {
+      "type": "object",
+      "required": [
+        "design_contract",
+        "config_and_schema",
+        "structural_tests",
+        "unreal_runtime",
+        "dialogue_selector",
+        "relationship_resolver",
+        "obstruction_navigation",
+        "100k_coverage_verified"
+      ],
+      "properties": {
+        "design_contract": {
+          "type": "boolean"
+        },
+        "config_and_schema": {
+          "type": "boolean"
+        },
+        "structural_tests": {
+          "type": "boolean"
+        },
+        "unreal_runtime": {
+          "type": "boolean"
+        },
+        "dialogue_selector": {
+          "type": "boolean"
+        },
+        "relationship_resolver": {
+          "type": "boolean"
+        },
+        "obstruction_navigation": {
+          "type": "boolean"
+        },
+        "100k_coverage_verified": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

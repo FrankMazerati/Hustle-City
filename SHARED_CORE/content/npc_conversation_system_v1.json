@@ -1,0 +1,252 @@
+{
+  "schema_version": "1.0.0",
+  "system_id": "hustle_city_npc_relationship_dialogue_v1",
+  "dialogue_runtime_mode": "authored_deterministic_only",
+  "generative_ai_dialogue_enabled": false,
+  "variation_target": {
+    "minimum_distinguishable_combinations": 100000,
+    "target_type": "eligible_combinations",
+    "counts_unique_handwritten_scripts": false,
+    "must_report_authored_lines": true,
+    "must_report_branch_count": true,
+    "must_report_tested_combinations": true
+  },
+  "relationship_dimensions": [
+    {
+      "key": "familiarity",
+      "min": 0,
+      "max": 100,
+      "description": "Recognition and shared encounters."
+    },
+    {
+      "key": "trust",
+      "min": 0,
+      "max": 100,
+      "description": "Reliability, honesty, discretion and safety."
+    },
+    {
+      "key": "respect",
+      "min": 0,
+      "max": 100,
+      "description": "Regard earned through conduct and boundaries; not fear."
+    },
+    {
+      "key": "comfort",
+      "min": 0,
+      "max": 100,
+      "description": "Ease and safety felt around the other person."
+    },
+    {
+      "key": "friendship",
+      "min": 0,
+      "max": 100,
+      "description": "Voluntary social bond and shared history."
+    },
+    {
+      "key": "affection",
+      "min": 0,
+      "max": 100,
+      "description": "Separate optional dimension; age- and consent-gated."
+    }
+  ],
+  "relationship_stages": [
+    {
+      "key": "stranger",
+      "label": "Stranger",
+      "min_friendship": 0,
+      "min_familiarity": 0
+    },
+    {
+      "key": "recognized",
+      "label": "Recognized",
+      "min_friendship": 0,
+      "min_familiarity": 15
+    },
+    {
+      "key": "acquaintance",
+      "label": "Acquaintance",
+      "min_friendship": 0,
+      "min_familiarity": 30
+    },
+    {
+      "key": "friendly",
+      "label": "Friendly",
+      "min_friendship": 20,
+      "min_familiarity": 40
+    },
+    {
+      "key": "friend",
+      "label": "Friend",
+      "min_friendship": 45,
+      "min_familiarity": 55
+    },
+    {
+      "key": "close_friend",
+      "label": "Close Friend",
+      "min_friendship": 75,
+      "min_familiarity": 70
+    }
+  ],
+  "short_lived_state_keys": [
+    "mood",
+    "stress",
+    "irritation",
+    "embarrassment",
+    "fear",
+    "interest",
+    "availability",
+    "conversation_willingness"
+  ],
+  "growth_tracks": [
+    "communication_confidence",
+    "conflict_management",
+    "professional_competence",
+    "independence",
+    "social_confidence",
+    "resilience"
+  ],
+  "relationship_event_rules": {
+    "use_event_provenance": true,
+    "require_witness_or_valid_information_path": true,
+    "repeated_low_value_action_diminishing_returns": true,
+    "repeated_action_cooldowns": true,
+    "serious_betrayal_requires_repair_over_time": true,
+    "relationship_dimensions_update_independently": true,
+    "examples": {
+      "kept_promise": {
+        "trust": 5,
+        "friendship": 2
+      },
+      "broken_promise": {
+        "trust": -10,
+        "friendship": -3
+      },
+      "respected_refusal": {
+        "comfort": 3,
+        "respect": 2
+      },
+      "unwanted_repeated_interruption": {
+        "comfort": -5,
+        "trust": -2
+      },
+      "meaningful_help": {
+        "trust": 4,
+        "friendship": 3
+      }
+    }
+  },
+  "dialogue_context_dimensions": [
+    "intent",
+    "personality",
+    "communication_style",
+    "conflict_style",
+    "relationship",
+    "mood",
+    "stress",
+    "availability",
+    "activity",
+    "location",
+    "time_of_day",
+    "memory",
+    "recent_history",
+    "audience",
+    "world_event",
+    "age_and_content_rules"
+  ],
+  "authored_dialogue_categories": [
+    "greeting",
+    "introduction",
+    "small_talk",
+    "question",
+    "follow_up",
+    "joke",
+    "help",
+    "invitation",
+    "apology",
+    "disagreement",
+    "refusal",
+    "boundary",
+    "exit",
+    "clarification",
+    "ambient_comment"
+  ],
+  "variation_methods": [
+    "authored_line_pools",
+    "conditional_dialogue_graphs",
+    "approved_context_slots",
+    "personality_variants",
+    "relationship_variants",
+    "mood_variants",
+    "activity_and_location_variants",
+    "memory_follow_ups",
+    "animation_and_body_language_variants",
+    "cooldowns_and_recent_line_exclusion"
+  ],
+  "voice_input": {
+    "enabled_by_default": false,
+    "future_mode": "speech_to_supported_intent",
+    "npc_responses_remain_authored": true,
+    "unknown_intent_fallback": "clarify_or_disengage"
+  },
+  "social_circles": {
+    "enabled": true,
+    "automatic_friendship_transfer": false,
+    "preserve_information_source_and_confidence": true
+  },
+  "obstruction_behavior": {
+    "player_hit_button_required": false,
+    "ordinary_conflict_uses_combat": false,
+    "states": [
+      "unaware",
+      "noticed_obstruction",
+      "brief_boundary",
+      "attempt_reroute",
+      "disengage",
+      "seek_assistance"
+    ],
+    "response_options": [
+      "ignore_and_continue",
+      "brief_verbal_boundary",
+      "slow_and_side_step",
+      "attempt_alternate_path",
+      "end_interaction",
+      "move_to_populated_safe_location",
+      "request_assistance"
+    ],
+    "rules": {
+      "use_navigation_and_collision_avoidance": true,
+      "maintain_personal_space": true,
+      "bounded_retry_count": true,
+      "no_endless_dialogue_loop": true,
+      "no_ordinary_insult_or_blocking_attack": true,
+      "distinguish_accidental_from_deliberate_repeated_obstruction": true,
+      "avoid_teleport_as_first_response": true,
+      "safe_recovery_if_no_path": true
+    },
+    "example_lines": [
+      "Man, what's your problem?",
+      "I'm not doing this with you. Move."
+    ]
+  },
+  "memory_rules": {
+    "only_store_meaningful_candidates": true,
+    "preserve_provenance": true,
+    "participant_memories_are_independent": true,
+    "no_omniscient_memory": true
+  },
+  "performance": {
+    "full_simulation_for_nearby_or_active_interactions": true,
+    "background_dialogue_per_frame": false,
+    "bounded_context": true
+  },
+  "implementation_status": {
+    "design_contract": true,
+    "config_and_schema": true,
+    "structural_tests": true,
+    "unreal_runtime": false,
+    "dialogue_selector": false,
+    "relationship_resolver": false,
+    "obstruction_navigation": false,
+    "100k_coverage_verified": false
+  }
+}
