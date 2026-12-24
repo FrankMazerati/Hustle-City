@@ -1,0 +1,45 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"https://hustle-city.dev/schemas/world-coordinate-system.schema.json",
+  "title":"Hustle City World Coordinate System",
+  "type":"object","additionalProperties":false,
+  "required":["schema_version","coordinate_system_id","units","world_frame","map_orientation"],
+  "properties":{
+    "schema_version":{"const":"1.0.0"},
+    "coordinate_system_id":{"type":"string","pattern":"^[a-z0-9][a-z0-9._-]*$"},
+    "units":{"const":"meters"},
+    "world_frame":{"type":"object","additionalProperties":false,
+      "required":["frame_id","origin_policy","handedness","horizontal_axes","vertical_axis","engine_mapping"],
+      "properties":{
+        "frame_id":{"type":"string","minLength":1},
+        "origin_policy":{"enum":["city_center","city_datum","surveyed_anchor","pending"]},
+        "origin_description":{"type":"string"},
+        "handedness":{"enum":["right","left","pending"]},
+        "horizontal_axes":{"type":"array","prefixItems":[{"const":"x"},{"const":"y"}],"minItems":2,"maxItems":2},
+        "vertical_axis":{"const":"z"},
+        "engine_mapping":{"type":"object","additionalProperties":false,
+          "required":["target","status"],
+          "properties":{
+            "target":{"enum":["unreal_engine","unity","engine_neutral"]},
+            "status":{"enum":["unassigned","proposed","verified"]},
+            "x_axis_meaning":{"type":"string"},"y_axis_meaning":{"type":"string"},
+            "z_axis_meaning":{"type":"string"},"conversion_notes":{"type":"string"}
+          }
+        }
+      }
+    },
+    "map_orientation":{"type":"object","additionalProperties":false,
+      "required":["top","right","bottom","left","status"],
+      "properties":{
+        "top":{"const":"west"},"right":{"const":"north"},"bottom":{"const":"east"},"left":{"const":"south"},
+        "status":{"enum":["creator_confirmed","provisional"]},"notes":{"type":"string"}
+      }
+    },
+    "distance_rules":{"type":"object","additionalProperties":false,
+      "properties":{
+        "horizontal_distance":{"const":"euclidean_2d"},"3d_distance":{"const":"euclidean_3d"},
+        "vertical_measurement":{"const":"z_delta"},"rounding_decimal_places":{"type":"integer","minimum":0,"maximum":4}
+      }
+    }
+  }
+}
