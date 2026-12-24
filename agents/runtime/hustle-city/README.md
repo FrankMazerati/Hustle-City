@@ -1,55 +1,36 @@
-# Hustle City runtime — SAM single-agent direction
+# Hustle City runtime — Maximus-coordinated parallel workforce
 
-**Current target:** one persistent Hustle City Super Agent named **SAM**. This directory contains historical pilot and relay material; it is not evidence that SAM is running.
+**Current architecture target:** one persistent coordinator named **Maximus**, with a rolling production pipeline of up to three builders and three independent QA workers. Worker identities are reusable role profiles; models are routed execution backends, not separate sources of authority.
 
 ## Authoritative documents
 
-- [SAM single-agent runtime and memory specification](../../../docs/implementation/SAM_SINGLE_AGENT_RUNTIME_AND_MEMORY_SPEC.md)
-- [SAM master coordinator instructions](SUPER_AGENT_COORDINATOR.md)
+- [Maximus workforce, parallel production and memory standard](../../../docs/architecture/MAXIMUS_HUSTLE_CITY_WORKFORCE_STANDARD.md)
+- [Legacy SAM runtime and memory specification](../../../docs/implementation/SAM_SINGLE_AGENT_RUNTIME_AND_MEMORY_SPEC.md) — retained for domain-memory requirements and historical context; not the active runtime design.
 - [Hustle City master context](../../../AI/KNOWLEDGE/HUSTLE_CITY_MASTER_CONTEXT.md)
 
-## Current status
+## Current implementation status
 
-- A **manual, one-task SAM hosted runner** is implemented at `.github/workflows/sam-manual-session.yml`. It runs one Gemini Flash-Lite session on a GitHub-hosted runner, reads selected project context, writes a session report, and stops.
-- The runner is read-only against game source files. It does not yet edit code, autonomously operate a queue, or run continuously.
-- It requires the `GEMINI_API_KEY` repository secret and an explicit confirmation that the Google AI Studio project is using the Free tier. It has no OpenRouter or paid-provider fallback.
-- The first real run must be manually started from the repository's Actions tab after this workflow reaches `main`. A successful workflow run, not the presence of these files, is proof that this first hosted session worked.
+- Existing SQLite-backed IntelliSync package/event components are candidates for reuse, subject to audit and tests.
+- Historical 17-role, six-role and two-provider relay implementations are not the active architecture.
+- The former manual SAM GitHub Actions workflow is a legacy one-task hosted experiment, not the Maximus production workforce.
+- The three-builder / three-QA pipeline and STM/MTM/LTM memory lifecycle are target capabilities, not yet verified as running.
+- No autonomous parallel worker pool is currently verified as active.
+- The canonical workforce configuration is `intellisync/config/maximus_workforce.json`; its scheduler remains disabled until activation gates pass.
 
-- The single-SAM direction is approved.
-- The SAM memory/runtime architecture is specified.
-- The SQLite-backed IntelliSync package/event runtime and older Ollama worker code exist, but require audit and refactoring before they can serve as SAM's runtime.
-- The old 17-role workforce, six-role pilot, and Gemini Worker A / OpenRouter Worker B relay are legacy designs. Do not activate them as the Hustle City production architecture.
-- No autonomous SAM process is currently verified as running.
+## Operating principles
 
-## Provider credentials
+- Maximus plans, assigns, routes, monitors and integrates.
+- Up to three builders work in isolated package scopes; up to three independent QA workers inspect separate deliverables.
+- The scheduler starts at one concurrent model call and scales only after measured resource tests.
+- Each role has short-term, mid-term and long-term memory, with controlled shared access to approved project canon.
+- No worker writes the same file as another worker concurrently.
+- Workers do not push to `main`, merge, release, deploy, incur paid usage or change major canon without creator approval.
+- Supabase is optional shared persistence. Do not connect or mutate a project until its identity and active status are verified.
 
-GitHub Actions workflows can receive repository secrets only when a workflow explicitly maps them into environment variables. The local laptop runtime will need its own secure environment configuration. Keep `GEMINI_API_KEY` and `OPENROUTER_API_KEY` out of Git, prompts, logs, generated memory, and chat messages. Never print or commit secret values.
+## Legacy material
 
-Gemini and OpenRouter are optional provider backends for the single SAM process—not separate agents. Local Ollama remains the preferred default when the target device has a verified capable model. Paid usage requires explicit creator approval.
-
-## Legacy workflows
-
-The following workflow files and package instructions are historical prototypes and must not be dispatched as a substitute for SAM:
-
-- `.github/workflows/hustle-city-agent-pilot.yml`
-- `.github/workflows/hustle-city-package-relay.yml`
-- `PACKAGE_PIPELINE_README.md`
-- `WORKER_A_GEMINI.md`
-- `WORKER_B_OPENROUTER.md`
-
-They should be reviewed and disabled or archived during the runtime consolidation phase. Do not assume their presence means credentials are configured, provider calls succeed, or autonomous execution is active.
-
-## Start SAM from a tablet
-
-1. Open the repository on GitHub and select **Actions**.
-2. Choose **SAM — manual single-agent session**.
-3. Select **Run workflow**.
-4. Enter one focused task.
-5. Confirm the Gemini project is on the Free tier. If you cannot confirm this, cancel the run.
-6. Start the workflow and open its run to see the result. The workflow saves a session report to the repository when the token is allowed to push; it also uploads a downloadable artifact.
-
-The free-tier Gemini Developer API terms currently state that submitted content may be used to improve Google's products. Do not include secrets, passwords, private user data or confidential material in a task. See Google's current [Gemini API pricing and data-use terms](https://ai.google.dev/gemini-api/docs/pricing).
+Older prompts, role catalogs, Ollama assignments, pilots and relay workflows are retained for audit/history. Their presence does not mean those agents are active or that their settings are valid for the current local model gateway. Do not activate them as a competing scheduler.
 
 ## Activation rule
 
-SAM must remain in manual/task-driven development mode until the runtime, memory read/write paths, provider adapters, single-instance lock, checkpoints, stop/status controls, tests, secret redaction, and target-laptop smoke test pass. Continuous autonomous operation requires a separate explicit creator approval.
+Keep the scheduler disabled until runtime reconciliation, provider verification, resource brokering, STM/MTM/LTM persistence, isolated package workspaces, independent QA, recovery, secret redaction, automated tests and a target-laptop end-to-end load test pass. Continuous unattended execution requires explicit creator approval.
