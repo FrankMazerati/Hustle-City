@@ -5,7 +5,7 @@ This file contains a **legacy capability catalog** of reusable specialist role d
 
 A role is a reusable agent specification (mission, system instructions, tools, knowledge scope, permissions and outputs); it is not proof that a live worker has been instantiated. Multiple roles may share the same underlying AI model. Start with least-privilege permissions and structured communication.
 
-ChatGPT is the external overall coordinator and audits the work of the three QA supervisors. Each QA supervisor owns review for its assigned four production specialists. QA ownership does not restrict communication: every production specialist, QA supervisor, and ChatGPT participates as the external coordinator in the shared IntelliSync network and may communicate directly across departments as described in agents/COMMUNICATION_PROTOCOL.md. The creator retains final product, creative-direction, and major scope approval.
+ChatGPT is the external overall coordinator and audits the work of the three QA supervisors. All three QA supervisors independently review every production package; no permanent groups of four. QA ownership does not restrict communication: every production specialist, QA supervisor, and ChatGPT participates as the external coordinator in the shared IntelliSync network and may communicate directly across departments as described in agents/COMMUNICATION_PROTOCOL.md. The creator retains final product, creative-direction, and major scope approval.
 
 ## Executive orchestration
 1. **Legacy coordinator capability (not staffed; ChatGPT is the external coordinator)** — decomposes creator goals, assigns work, tracks dependencies, resolves conflicts, reports status; coordinates every department.
