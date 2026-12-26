@@ -17,7 +17,7 @@ SCRIBE and LENS are local creative leads. Their deliverables require independent
 |---|---|---|
 | P01-GEOGRAPHY — World Geography & Environment Foundation | QA-1 / QA-2 / QA-3 | Rainy rail corridor, city approach geography, skyline sightlines, weather/environment profile |
 | P02-CITY-PLAN — City Masterplanning & District Layout | QA-1 / QA-2 / QA-3 | Station-to-city placement, skyline composition, route from station to Hustle Towers |
-| P03-DISTRICTS — District & Neighborhood Design | QA-1 / QA-2 / QA-3 | Arrival district identity, Hustle District context and contrast with Trapper District |
+| P03-DISTRICTS — District & Neighborhood Design | QA-1 / QA-2 / QA-3 | Arrival district identity, Hustle District context and contrast with Trappa District |
 | P04-ARCHITECTURE — Architecture & Building Systems | QA-1 / QA-2 / QA-3 | Station exterior, Hustle Towers exterior, building scale, entrances and courtyard envelope |
 | P05-INTERIORS — Interiors, Venues & Environment Dressing | QA-1 / QA-2 / QA-3 | Concierge hall, Towers lobby, courtyard dressing, Bella's room and player room |
 | P06-TRANSIT — Rail, Transit & Transportation Infrastructure | QA-1 / QA-2 / QA-3 | Passenger train, track, platform, train stop, disembarking and station passenger flow |
@@ -33,13 +33,13 @@ SCRIBE and LENS are local creative leads. Their deliverables require independent
 - QA-1, QA-2 and QA-3 each independently review every package, regardless of specialist level.
 - All three decisions must PASS on the same exact revision; any failure returns the package to its owner.
 - SCRIBE and LENS deliverables also require independent review by the shared QA team.
-- Creative-lead deliverables from SCRIBE and LENS require independent review, coordinated by ChatGPT; neither lead may self-approve.
+- Creative-lead deliverables from SCRIBE and LENS require independent review, coordinated by Maximus and ChatGPT; neither lead may self-approve.
 - QA checks actual artifacts, requirements, source/license metadata, tests and evidence. No approval based only on a completion claim.
 
 ## First production package order
 
 1. **Opening world/arrival foundation:** P01 + P02 define the rail approach, skyline, station location and arrival route. P01/P02 outputs pass all three shared QA reviews.
-2. **Rail arrival:** P06 defines train, tracks, platform, stopping and disembark flow. all three shared QA reviewers review.
+2. **Rail arrival:** P06 defines train, tracks, platform, stopping and disembark flow. all three shared QA reviewers independently review.
 3. **Station and Towers shell:** P04 creates exterior/building requirements; P05 creates interior/courtyard requirements. Each receives all three shared QA reviews.
 4. **Bella and guided movement:** P08 specifies character/animation needs; P09 defines crowd and guided path behavior.
 5. **Narrative/camera integration:** SCRIBE and LENS deliver story/dialogue and shot plans; integrate with environment and character outputs.
