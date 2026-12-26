@@ -1,0 +1,159 @@
+{
+  "schema_version": "2.0.0",
+  "project": "Hustle City",
+  "coordinator": {
+    "local": "Maximus",
+    "external": "ChatGPT",
+    "creator_authority": "final"
+  },
+  "workforce": {
+    "target_local_agents": 17,
+    "production_levels": [
+      {
+        "level_id": "ALPHA",
+        "specialists": [
+          "P01-GEOGRAPHY",
+          "P02-CITY-PLAN",
+          "P03-DISTRICTS"
+        ]
+      },
+      {
+        "level_id": "BETA",
+        "specialists": [
+          "P04-ARCHITECTURE",
+          "P05-INTERIORS",
+          "P06-TRANSIT"
+        ]
+      },
+      {
+        "level_id": "CHARLIE",
+        "specialists": [
+          "P07-VEHICLES",
+          "P08-CHARACTERS",
+          "P09-NPC-NAV"
+        ]
+      },
+      {
+        "level_id": "DELTA",
+        "specialists": [
+          "P10-GAMEPLAY",
+          "P11-ONBOARDING",
+          "P12-UNREAL-INTEGRATION"
+        ]
+      }
+    ],
+    "creative_specialists": [
+      "SCRIBE",
+      "LENS"
+    ],
+    "shared_qa": [
+      "QA-1",
+      "QA-2",
+      "QA-3"
+    ]
+  },
+  "build_cycle": {
+    "passes": [
+      1,
+      2,
+      3
+    ],
+    "packages_per_level_per_pass": 3,
+    "qa_policy": "all_three_shared_reviewers_must_independently_pass_same_revision",
+    "rework": "return_to_original_owner_increment_revision_reset_all_qa",
+    "progression": "next_pass_or_level_unlocks_only_after_all_packages_pass_qa_github_publication_and_required_unreal_validation"
+  },
+  "package_schema": {
+    "required": [
+      "schema_version",
+      "project",
+      "package_id",
+      "task_id",
+      "level_id",
+      "pass_number",
+      "revision",
+      "agent_id",
+      "agent_role",
+      "qa_reviewers",
+      "source_base_commit",
+      "branch",
+      "artifact_type",
+      "status",
+      "approval_status",
+      "goal",
+      "summary",
+      "context_refs",
+      "inputs",
+      "dependencies",
+      "constraints",
+      "changed_files",
+      "deliverables",
+      "evidence",
+      "acceptance_criteria",
+      "assumptions",
+      "unresolved_questions",
+      "risks",
+      "license_provenance",
+      "handoff_to",
+      "created_at"
+    ],
+    "qa_reviewers": [
+      "QA-1",
+      "QA-2",
+      "QA-3"
+    ]
+  },
+  "gates": {
+    "qa": {
+      "required": [
+        "QA-1",
+        "QA-2",
+        "QA-3"
+      ],
+      "same_revision": true,
+      "all_must_pass": true
+    },
+    "github": {
+      "feature_branch_required": true,
+      "main_merge": false,
+      "record": [
+        "repository",
+        "branch",
+        "commit_sha",
+        "file_list",
+        "readback_evidence"
+      ]
+    },
+    "unreal": {
+      "engine": "Unreal Engine 5.9",
+      "project_path": "C:\\\\Users\\\\Frank Mazerati\\\\Documents\\\\Unreal Projects\\\\HustleCity\\\\HustleCity.uproject",
+      "checks": [
+        "import",
+        "compile",
+        "map_load",
+        "automation",
+        "visual"
+      ],
+      "unavailable_state": "PENDING_NOT_SIMULATED"
+    }
+  },
+  "runtime": {
+    "dispatch_enabled": false,
+    "model_assignment_policy": "verified_role_specific_assignment_required",
+    "silent_substitution": false,
+    "max_concurrent_model_requests": 1,
+    "model_switching": "serial_only",
+    "qa_contexts": "independent"
+  },
+  "approval_boundaries": {
+    "creator_approval_required": [
+      "canon_or_major_scope_changes",
+      "main_merge",
+      "release",
+      "deployment",
+      "credentials_or_permissions",
+      "destructive_or_irreversible_operations"
+    ],
+    "feature_branch_publication": "allowed_after_all_three_qa_pass"
+  }
+}
