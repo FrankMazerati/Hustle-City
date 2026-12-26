@@ -5,17 +5,17 @@ This file contains a **legacy capability catalog** of reusable specialist role d
 
 A role is a reusable agent specification (mission, system instructions, tools, knowledge scope, permissions and outputs); it is not proof that a live worker has been instantiated. Multiple roles may share the same underlying AI model. Start with least-privilege permissions and structured communication.
 
-ChatGPT is the external overall coordinator and audits the work of the three QA supervisors. All three QA supervisors independently review every production package; no permanent groups of four. QA ownership does not restrict communication: every production specialist, QA supervisor, and ChatGPT participates as the external coordinator in the shared IntelliSync network and may communicate directly across departments as described in agents/COMMUNICATION_PROTOCOL.md. The creator retains final product, creative-direction, and major scope approval.
+Maximus is the local coordinator/orchestrator; ChatGPT is the external coordinator. All three shared QA supervisors independently review every production package. All three QA supervisors independently review every production package; no permanent groups of four. QA ownership does not restrict communication: every production specialist, QA supervisor, and ChatGPT participates as the external coordinator in the shared IntelliSync network and may communicate directly across departments as described in agents/COMMUNICATION_PROTOCOL.md. The creator retains final product, creative-direction, and major scope approval.
 
 ## Executive orchestration
 1. **Legacy coordinator capability (not staffed; ChatGPT is the external coordinator)** — decomposes creator goals, assigns work, tracks dependencies, resolves conflicts, reports status; coordinates every department.
-2. **Project Planning Agent** — milestones, backlog, estimates, workload, blockers and risk register; supports the external coordinator and department leads.
+2. **Project Planning Agent** — milestones, backlog, estimates, workload, blockers and risk register; supports Maximus and department leads.
 3. **Project Canon & Documentation Agent** — maintains source of truth, decision log, glossary, provenance and traceability; reviews all changes.
 4. **Systems Architecture Agent** — defines system boundaries, interfaces, data ownership, technical standards and architecture decisions.
 5. **Integration & Compatibility Agent** — verifies asset, API, schema, coordinate, scale, file-format and version compatibility across departments.
 
 ## Quality and governance
-6. **QA Director** — owns test strategy, quality gates and defect triage; reports to ChatGPT.
+6. **QA Director** — owns test strategy, quality gates and defect triage; reports to Maximus.
 7. **Gameplay & Scenario QA Agent** — tests player journeys, interactions, multiplayer and edge cases.
 8. **Visual Asset QA Agent** — inspects scale, clipping, materials, lighting, readability and visual continuity.
 9. **Performance QA Agent** — profiles frame time, memory, draw calls, streaming, network load and scale.
