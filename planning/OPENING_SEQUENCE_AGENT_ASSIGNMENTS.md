@@ -38,9 +38,9 @@ SCRIBE and LENS are local creative leads. Their deliverables require independent
 
 ## First production package order
 
-1. **Opening world/arrival foundation:** P01 + P02 define the rail approach, skyline, station location and arrival route. P01/P02 outputs pass QA-1.
-2. **Rail arrival:** P06 defines train, tracks, platform, stopping and disembark flow. QA-2 reviews.
-3. **Station and Towers shell:** P04 creates exterior/building requirements; P05 creates interior/courtyard requirements. Each receives its assigned QA review.
+1. **Opening world/arrival foundation:** P01 + P02 define the rail approach, skyline, station location and arrival route. P01/P02 outputs pass all three shared QA reviews.
+2. **Rail arrival:** P06 defines train, tracks, platform, stopping and disembark flow. all three shared QA reviewers review.
+3. **Station and Towers shell:** P04 creates exterior/building requirements; P05 creates interior/courtyard requirements. Each receives all three shared QA reviews.
 4. **Bella and guided movement:** P08 specifies character/animation needs; P09 defines crowd and guided path behavior.
 5. **Narrative/camera integration:** SCRIBE and LENS deliver story/dialogue and shot plans; integrate with environment and character outputs.
 6. **Booking and tour logic:** P10 and P11 define room booking, tour state, persistent visit flags, no-control gating and return-home behavior.
