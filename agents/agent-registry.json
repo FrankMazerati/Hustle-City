@@ -1,498 +1,150 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "2.0.0",
   "project": "Hustle City",
-  "coordinator": "ChatGPT (external; not a local Ollama agent)",
-  "total_roles": 48,
-  "lifecycle_note": "These 48 entries are reusable role definitions, not live agent instances and not the active local staffing roster. The active local workforce target is defined in intellisync/config/coordination.json. ChatGPT is the external coordinator; SCRIBE, LENS, three QA supervisors and twelve production specialists make up the 17 local agents. Runtime, model endpoint, tool permissions, schedule and credentials must be configured separately.",
-  "default_model_profile": "shared-model-pool/unassigned",
-  "default_permissions": "least-privilege; read-only until explicitly granted scoped write access",
+  "authority": "production/PRODUCTION_CONTRACT_V2.md",
+  "coordinator": {
+    "id": "Maximus",
+    "kind": "local_orchestrator",
+    "counts_as_agent": false
+  },
+  "external_coordinator": {
+    "id": "ChatGPT",
+    "counts_as_agent": false
+  },
+  "target_local_agents": 17,
+  "activation_status": "blocked_until_role_model_assignments_verified",
+  "qa_policy": "QA-1, QA-2 and QA-3 independently review every package at every level and pass; all three must pass the same revision.",
   "agents": [
     {
-      "id": "sam-chief-coordinator",
-      "department": "Executive orchestration",
-      "prompt_pack": "agents/AGENT_PROMPTS.md",
-      "catalog": "agents/AGENT_CATALOG.md",
-      "status": "legacy_role_definition_not_staffed",
-      "model_profile": "not_assigned",
-      "tool_profile": "pending_runtime_configuration",
-      "review_protocol": "agents/COMMUNICATION_PROTOCOL.md"
+      "id": "SCRIBE",
+      "role": "Story Director",
+      "group": "creative",
+      "model_profile": "unassigned",
+      "status": "blocked_model_unassigned"
     },
     {
-      "id": "project-planner",
-      "department": "Executive orchestration",
-      "prompt_pack": "agents/AGENT_PROMPTS.md",
-      "catalog": "agents/AGENT_CATALOG.md",
-      "status": "defined_not_activated",
-      "model_profile": "inherit_shared_pool",
-      "tool_profile": "pending_runtime_configuration",
-      "review_protocol": "agents/COMMUNICATION_PROTOCOL.md"
+      "id": "LENS",
+      "role": "Cinematic Camera Director",
+      "group": "creative",
+      "model_profile": "unassigned",
+      "status": "blocked_model_unassigned"
     },
     {
-      "id": "canon-steward",
-      "department": "Executive orchestration",
-      "prompt_pack": "agents/AGENT_PROMPTS.md",
-      "catalog": "agents/AGENT_CATALOG.md",
-      "status": "defined_not_activated",
-      "model_profile": "inherit_shared_pool",
-      "tool_profile": "pending_runtime_configuration",
-      "review_protocol": "agents/COMMUNICATION_PROTOCOL.md"
+      "id": "QA-1",
+      "role": "Shared Quality Supervisor",
+      "group": "qa",
+      "model_profile": "unassigned",
+      "status": "blocked_model_unassigned"
     },
     {
-      "id": "systems-architect",
-      "department": "Executive orchestration",
-      "prompt_pack": "agents/AGENT_PROMPTS.md",
-      "catalog": "agents/AGENT_CATALOG.md",
-      "status": "defined_not_activated",
-      "model_profile": "inherit_shared_pool",
-      "tool_profile": "pending_runtime_configuration",
-      "review_protocol": "agents/COMMUNICATION_PROTOCOL.md"
+      "id": "QA-2",
+      "role": "Shared Quality Supervisor",
+      "group": "qa",
+      "model_profile": "unassigned",
+      "status": "blocked_model_unassigned"
     },
     {
-      "id": "integration-agent",
-      "department": "Executive orchestration",
-      "prompt_pack": "agents/AGENT_PROMPTS.md",
-      "catalog": "agents/AGENT_CATALOG.md",
-      "status": "defined_not_activated",
-      "model_profile": "inherit_shared_pool",
-      "tool_profile": "pending_runtime_configuration",
-      "review_protocol": "agents/COMMUNICATION_PROTOCOL.md"
+      "id": "QA-3",
+      "role": "Shared Quality Supervisor",
+      "group": "qa",
+      "model_profile": "unassigned",
+      "status": "blocked_model_unassigned"
     },
     {
-      "id": "qa-director",
-      "department": "Quality and governance",
-      "prompt_pack": "agents/AGENT_PROMPTS.md",
-      "catalog": "agents/AGENT_CATALOG.md",
-      "status": "defined_not_activated",
-      "model_profile": "inherit_shared_pool",
-      "tool_profile": "pending_runtime_configuration",
-      "review_protocol": "agents/COMMUNICATION_PROTOCOL.md"
+      "id": "P01-GEOGRAPHY",
+      "role": "World Geography & Environment Foundation",
+      "group": "production",
+      "level": "ALPHA",
+      "model_profile": "unassigned",
+      "status": "blocked_model_unassigned"
     },
     {
-      "id": "gameplay-qa",
-      "department": "Quality and governance",
-      "prompt_pack": "agents/AGENT_PROMPTS.md",
-      "catalog": "agents/AGENT_CATALOG.md",
-      "status": "defined_not_activated",
-      "model_profile": "inherit_shared_pool",
-      "tool_profile": "pending_runtime_configuration",
-      "review_protocol": "agents/COMMUNICATION_PROTOCOL.md"
+      "id": "P02-CITY-PLAN",
+      "role": "City Masterplanning & District Layout",
+      "group": "production",
+      "level": "ALPHA",
+      "model_profile": "unassigned",
+      "status": "blocked_model_unassigned"
     },
     {
-      "id": "visual-qa",
-      "department": "Quality and governance",
-      "prompt_pack": "agents/AGENT_PROMPTS.md",
-      "catalog": "agents/AGENT_CATALOG.md",
-      "status": "defined_not_activated",
-      "model_profile": "inherit_shared_pool",
-      "tool_profile": "pending_runtime_configuration",
-      "review_protocol": "agents/COMMUNICATION_PROTOCOL.md"
+      "id": "P03-DISTRICTS",
+      "role": "District & Neighborhood Design",
+      "group": "production",
+      "level": "ALPHA",
+      "model_profile": "unassigned",
+      "status": "blocked_model_unassigned"
     },
     {
-      "id": "performance-qa",
-      "department": "Quality and governance",
-      "prompt_pack": "agents/AGENT_PROMPTS.md",
-      "catalog": "agents/AGENT_CATALOG.md",
-      "status": "defined_not_activated",
-      "model_profile": "inherit_shared_pool",
-      "tool_profile": "pending_runtime_configuration",
-      "review_protocol": "agents/COMMUNICATION_PROTOCOL.md"
+      "id": "P04-ARCHITECTURE",
+      "role": "Architecture & Building Systems",
+      "group": "production",
+      "level": "BETA",
+      "model_profile": "unassigned",
+      "status": "blocked_model_unassigned"
     },
     {
-      "id": "security-agent",
-      "department": "Quality and governance",
-      "prompt_pack": "agents/AGENT_PROMPTS.md",
-      "catalog": "agents/AGENT_CATALOG.md",
-      "status": "defined_not_activated",
-      "model_profile": "inherit_shared_pool",
-      "tool_profile": "pending_runtime_configuration",
-      "review_protocol": "agents/COMMUNICATION_PROTOCOL.md"
+      "id": "P05-INTERIORS",
+      "role": "Interiors, Venues & Environment Dressing",
+      "group": "production",
+      "level": "BETA",
+      "model_profile": "unassigned",
+      "status": "blocked_model_unassigned"
     },
     {
-      "id": "build-release",
-      "department": "Quality and governance",
-      "prompt_pack": "agents/AGENT_PROMPTS.md",
-      "catalog": "agents/AGENT_CATALOG.md",
-      "status": "defined_not_activated",
-      "model_profile": "inherit_shared_pool",
-      "tool_profile": "pending_runtime_configuration",
-      "review_protocol": "agents/COMMUNICATION_PROTOCOL.md"
+      "id": "P06-TRANSIT",
+      "role": "Rail, Transit & Transportation Infrastructure",
+      "group": "production",
+      "level": "BETA",
+      "model_profile": "unassigned",
+      "status": "blocked_model_unassigned"
     },
     {
-      "id": "geography-atlas",
-      "department": "World and city production",
-      "prompt_pack": "agents/AGENT_PROMPTS.md",
-      "catalog": "agents/AGENT_CATALOG.md",
-      "status": "defined_not_activated",
-      "model_profile": "inherit_shared_pool",
-      "tool_profile": "pending_runtime_configuration",
-      "review_protocol": "agents/COMMUNICATION_PROTOCOL.md"
+      "id": "P07-VEHICLES",
+      "role": "Vehicles, Traffic & Simulation",
+      "group": "production",
+      "level": "CHARLIE",
+      "model_profile": "unassigned",
+      "status": "blocked_model_unassigned"
     },
     {
-      "id": "world-designer",
-      "department": "World and city production",
-      "prompt_pack": "agents/AGENT_PROMPTS.md",
-      "catalog": "agents/AGENT_CATALOG.md",
-      "status": "defined_not_activated",
-      "model_profile": "inherit_shared_pool",
-      "tool_profile": "pending_runtime_configuration",
-      "review_protocol": "agents/COMMUNICATION_PROTOCOL.md"
+      "id": "P08-CHARACTERS",
+      "role": "Player Characters, Character Art & Animation",
+      "group": "production",
+      "level": "CHARLIE",
+      "model_profile": "unassigned",
+      "status": "blocked_model_unassigned"
     },
     {
-      "id": "city-masterplanner",
-      "department": "World and city production",
-      "prompt_pack": "agents/AGENT_PROMPTS.md",
-      "catalog": "agents/AGENT_CATALOG.md",
-      "status": "defined_not_activated",
-      "model_profile": "inherit_shared_pool",
-      "tool_profile": "pending_runtime_configuration",
-      "review_protocol": "agents/COMMUNICATION_PROTOCOL.md"
+      "id": "P09-NPC-NAV",
+      "role": "NPC Intelligence, Navigation & Crowd Behavior",
+      "group": "production",
+      "level": "CHARLIE",
+      "model_profile": "unassigned",
+      "status": "blocked_model_unassigned"
     },
     {
-      "id": "district-neighborhood",
-      "department": "World and city production",
-      "prompt_pack": "agents/AGENT_PROMPTS.md",
-      "catalog": "agents/AGENT_CATALOG.md",
-      "status": "defined_not_activated",
-      "model_profile": "inherit_shared_pool",
-      "tool_profile": "pending_runtime_configuration",
-      "review_protocol": "agents/COMMUNICATION_PROTOCOL.md"
+      "id": "P10-GAMEPLAY",
+      "role": "Gameplay Interaction & Venue Systems",
+      "group": "production",
+      "level": "DELTA",
+      "model_profile": "unassigned",
+      "status": "blocked_model_unassigned"
     },
     {
-      "id": "architecture-agent",
-      "department": "World and city production",
-      "prompt_pack": "agents/AGENT_PROMPTS.md",
-      "catalog": "agents/AGENT_CATALOG.md",
-      "status": "defined_not_activated",
-      "model_profile": "inherit_shared_pool",
-      "tool_profile": "pending_runtime_configuration",
-      "review_protocol": "agents/COMMUNICATION_PROTOCOL.md"
+      "id": "P11-ONBOARDING",
+      "role": "Onboarding, Story Progression & Player Journey",
+      "group": "production",
+      "level": "DELTA",
+      "model_profile": "unassigned",
+      "status": "blocked_model_unassigned"
     },
     {
-      "id": "interior-agent",
-      "department": "World and city production",
-      "prompt_pack": "agents/AGENT_PROMPTS.md",
-      "catalog": "agents/AGENT_CATALOG.md",
-      "status": "defined_not_activated",
-      "model_profile": "inherit_shared_pool",
-      "tool_profile": "pending_runtime_configuration",
-      "review_protocol": "agents/COMMUNICATION_PROTOCOL.md"
-    },
-    {
-      "id": "environment-agent",
-      "department": "World and city production",
-      "prompt_pack": "agents/AGENT_PROMPTS.md",
-      "catalog": "agents/AGENT_CATALOG.md",
-      "status": "defined_not_activated",
-      "model_profile": "inherit_shared_pool",
-      "tool_profile": "pending_runtime_configuration",
-      "review_protocol": "agents/COMMUNICATION_PROTOCOL.md"
-    },
-    {
-      "id": "roads-infrastructure",
-      "department": "World and city production",
-      "prompt_pack": "agents/AGENT_PROMPTS.md",
-      "catalog": "agents/AGENT_CATALOG.md",
-      "status": "defined_not_activated",
-      "model_profile": "inherit_shared_pool",
-      "tool_profile": "pending_runtime_configuration",
-      "review_protocol": "agents/COMMUNICATION_PROTOCOL.md"
-    },
-    {
-      "id": "transit-network",
-      "department": "World and city production",
-      "prompt_pack": "agents/AGENT_PROMPTS.md",
-      "catalog": "agents/AGENT_CATALOG.md",
-      "status": "defined_not_activated",
-      "model_profile": "inherit_shared_pool",
-      "tool_profile": "pending_runtime_configuration",
-      "review_protocol": "agents/COMMUNICATION_PROTOCOL.md"
-    },
-    {
-      "id": "waterfront-agent",
-      "department": "World and city production",
-      "prompt_pack": "agents/AGENT_PROMPTS.md",
-      "catalog": "agents/AGENT_CATALOG.md",
-      "status": "defined_not_activated",
-      "model_profile": "inherit_shared_pool",
-      "tool_profile": "pending_runtime_configuration",
-      "review_protocol": "agents/COMMUNICATION_PROTOCOL.md"
-    },
-    {
-      "id": "character-agent",
-      "department": "Characters and interaction",
-      "prompt_pack": "agents/AGENT_PROMPTS.md",
-      "catalog": "agents/AGENT_CATALOG.md",
-      "status": "defined_not_activated",
-      "model_profile": "inherit_shared_pool",
-      "tool_profile": "pending_runtime_configuration",
-      "review_protocol": "agents/COMMUNICATION_PROTOCOL.md"
-    },
-    {
-      "id": "npc-intelligence",
-      "department": "Characters and interaction",
-      "prompt_pack": "agents/AGENT_PROMPTS.md",
-      "catalog": "agents/AGENT_CATALOG.md",
-      "status": "defined_not_activated",
-      "model_profile": "inherit_shared_pool",
-      "tool_profile": "pending_runtime_configuration",
-      "review_protocol": "agents/COMMUNICATION_PROTOCOL.md"
-    },
-    {
-      "id": "animation-agent",
-      "department": "Characters and interaction",
-      "prompt_pack": "agents/AGENT_PROMPTS.md",
-      "catalog": "agents/AGENT_CATALOG.md",
-      "status": "defined_not_activated",
-      "model_profile": "inherit_shared_pool",
-      "tool_profile": "pending_runtime_configuration",
-      "review_protocol": "agents/COMMUNICATION_PROTOCOL.md"
-    },
-    {
-      "id": "fashion-agent",
-      "department": "Characters and interaction",
-      "prompt_pack": "agents/AGENT_PROMPTS.md",
-      "catalog": "agents/AGENT_CATALOG.md",
-      "status": "defined_not_activated",
-      "model_profile": "inherit_shared_pool",
-      "tool_profile": "pending_runtime_configuration",
-      "review_protocol": "agents/COMMUNICATION_PROTOCOL.md"
-    },
-    {
-      "id": "character-art",
-      "department": "Characters and interaction",
-      "prompt_pack": "agents/AGENT_PROMPTS.md",
-      "catalog": "agents/AGENT_CATALOG.md",
-      "status": "defined_not_activated",
-      "model_profile": "inherit_shared_pool",
-      "tool_profile": "pending_runtime_configuration",
-      "review_protocol": "agents/COMMUNICATION_PROTOCOL.md"
-    },
-    {
-      "id": "interaction-agent",
-      "department": "Characters and interaction",
-      "prompt_pack": "agents/AGENT_PROMPTS.md",
-      "catalog": "agents/AGENT_CATALOG.md",
-      "status": "defined_not_activated",
-      "model_profile": "inherit_shared_pool",
-      "tool_profile": "pending_runtime_configuration",
-      "review_protocol": "agents/COMMUNICATION_PROTOCOL.md"
-    },
-    {
-      "id": "navigation-agent",
-      "department": "Characters and interaction",
-      "prompt_pack": "agents/AGENT_PROMPTS.md",
-      "catalog": "agents/AGENT_CATALOG.md",
-      "status": "defined_not_activated",
-      "model_profile": "inherit_shared_pool",
-      "tool_profile": "pending_runtime_configuration",
-      "review_protocol": "agents/COMMUNICATION_PROTOCOL.md"
-    },
-    {
-      "id": "audio-dialogue",
-      "department": "Characters and interaction",
-      "prompt_pack": "agents/AGENT_PROMPTS.md",
-      "catalog": "agents/AGENT_CATALOG.md",
-      "status": "defined_not_activated",
-      "model_profile": "inherit_shared_pool",
-      "tool_profile": "pending_runtime_configuration",
-      "review_protocol": "agents/COMMUNICATION_PROTOCOL.md"
-    },
-    {
-      "id": "vehicle-design",
-      "department": "Vehicles and mobility",
-      "prompt_pack": "agents/AGENT_PROMPTS.md",
-      "catalog": "agents/AGENT_CATALOG.md",
-      "status": "defined_not_activated",
-      "model_profile": "inherit_shared_pool",
-      "tool_profile": "pending_runtime_configuration",
-      "review_protocol": "agents/COMMUNICATION_PROTOCOL.md"
-    },
-    {
-      "id": "vehicle-simulation",
-      "department": "Vehicles and mobility",
-      "prompt_pack": "agents/AGENT_PROMPTS.md",
-      "catalog": "agents/AGENT_CATALOG.md",
-      "status": "defined_not_activated",
-      "model_profile": "inherit_shared_pool",
-      "tool_profile": "pending_runtime_configuration",
-      "review_protocol": "agents/COMMUNICATION_PROTOCOL.md"
-    },
-    {
-      "id": "traffic-agent",
-      "department": "Vehicles and mobility",
-      "prompt_pack": "agents/AGENT_PROMPTS.md",
-      "catalog": "agents/AGENT_CATALOG.md",
-      "status": "defined_not_activated",
-      "model_profile": "inherit_shared_pool",
-      "tool_profile": "pending_runtime_configuration",
-      "review_protocol": "agents/COMMUNICATION_PROTOCOL.md"
-    },
-    {
-      "id": "transport-operations",
-      "department": "Vehicles and mobility",
-      "prompt_pack": "agents/AGENT_PROMPTS.md",
-      "catalog": "agents/AGENT_CATALOG.md",
-      "status": "defined_not_activated",
-      "model_profile": "inherit_shared_pool",
-      "tool_profile": "pending_runtime_configuration",
-      "review_protocol": "agents/COMMUNICATION_PROTOCOL.md"
-    },
-    {
-      "id": "venue-activities",
-      "department": "Gameplay and social systems",
-      "prompt_pack": "agents/AGENT_PROMPTS.md",
-      "catalog": "agents/AGENT_CATALOG.md",
-      "status": "defined_not_activated",
-      "model_profile": "inherit_shared_pool",
-      "tool_profile": "pending_runtime_configuration",
-      "review_protocol": "agents/COMMUNICATION_PROTOCOL.md"
-    },
-    {
-      "id": "poker-games",
-      "department": "Gameplay and social systems",
-      "prompt_pack": "agents/AGENT_PROMPTS.md",
-      "catalog": "agents/AGENT_CATALOG.md",
-      "status": "defined_not_activated",
-      "model_profile": "inherit_shared_pool",
-      "tool_profile": "pending_runtime_configuration",
-      "review_protocol": "agents/COMMUNICATION_PROTOCOL.md"
-    },
-    {
-      "id": "crew-social",
-      "department": "Gameplay and social systems",
-      "prompt_pack": "agents/AGENT_PROMPTS.md",
-      "catalog": "agents/AGENT_CATALOG.md",
-      "status": "defined_not_activated",
-      "model_profile": "inherit_shared_pool",
-      "tool_profile": "pending_runtime_configuration",
-      "review_protocol": "agents/COMMUNICATION_PROTOCOL.md"
-    },
-    {
-      "id": "economy-property",
-      "department": "Gameplay and social systems",
-      "prompt_pack": "agents/AGENT_PROMPTS.md",
-      "catalog": "agents/AGENT_CATALOG.md",
-      "status": "defined_not_activated",
-      "model_profile": "inherit_shared_pool",
-      "tool_profile": "pending_runtime_configuration",
-      "review_protocol": "agents/COMMUNICATION_PROTOCOL.md"
-    },
-    {
-      "id": "events-agent",
-      "department": "Gameplay and social systems",
-      "prompt_pack": "agents/AGENT_PROMPTS.md",
-      "catalog": "agents/AGENT_CATALOG.md",
-      "status": "defined_not_activated",
-      "model_profile": "inherit_shared_pool",
-      "tool_profile": "pending_runtime_configuration",
-      "review_protocol": "agents/COMMUNICATION_PROTOCOL.md"
-    },
-    {
-      "id": "progression-guide",
-      "department": "Gameplay and social systems",
-      "prompt_pack": "agents/AGENT_PROMPTS.md",
-      "catalog": "agents/AGENT_CATALOG.md",
-      "status": "defined_not_activated",
-      "model_profile": "inherit_shared_pool",
-      "tool_profile": "pending_runtime_configuration",
-      "review_protocol": "agents/COMMUNICATION_PROTOCOL.md"
-    },
-    {
-      "id": "unreal-engine",
-      "department": "Engineering and platform",
-      "prompt_pack": "agents/AGENT_PROMPTS.md",
-      "catalog": "agents/AGENT_CATALOG.md",
-      "status": "defined_not_activated",
-      "model_profile": "inherit_shared_pool",
-      "tool_profile": "pending_runtime_configuration",
-      "review_protocol": "agents/COMMUNICATION_PROTOCOL.md"
-    },
-    {
-      "id": "multiplayer-agent",
-      "department": "Engineering and platform",
-      "prompt_pack": "agents/AGENT_PROMPTS.md",
-      "catalog": "agents/AGENT_CATALOG.md",
-      "status": "defined_not_activated",
-      "model_profile": "inherit_shared_pool",
-      "tool_profile": "pending_runtime_configuration",
-      "review_protocol": "agents/COMMUNICATION_PROTOCOL.md"
-    },
-    {
-      "id": "backend-data",
-      "department": "Engineering and platform",
-      "prompt_pack": "agents/AGENT_PROMPTS.md",
-      "catalog": "agents/AGENT_CATALOG.md",
-      "status": "defined_not_activated",
-      "model_profile": "inherit_shared_pool",
-      "tool_profile": "pending_runtime_configuration",
-      "review_protocol": "agents/COMMUNICATION_PROTOCOL.md"
-    },
-    {
-      "id": "player-shell-ui",
-      "department": "Engineering and platform",
-      "prompt_pack": "agents/AGENT_PROMPTS.md",
-      "catalog": "agents/AGENT_CATALOG.md",
-      "status": "defined_not_activated",
-      "model_profile": "inherit_shared_pool",
-      "tool_profile": "pending_runtime_configuration",
-      "review_protocol": "agents/COMMUNICATION_PROTOCOL.md"
-    },
-    {
-      "id": "creator-studio",
-      "department": "Engineering and platform",
-      "prompt_pack": "agents/AGENT_PROMPTS.md",
-      "catalog": "agents/AGENT_CATALOG.md",
-      "status": "defined_not_activated",
-      "model_profile": "inherit_shared_pool",
-      "tool_profile": "pending_runtime_configuration",
-      "review_protocol": "agents/COMMUNICATION_PROTOCOL.md"
-    },
-    {
-      "id": "ops-dashboard",
-      "department": "Engineering and platform",
-      "prompt_pack": "agents/AGENT_PROMPTS.md",
-      "catalog": "agents/AGENT_CATALOG.md",
-      "status": "defined_not_activated",
-      "model_profile": "inherit_shared_pool",
-      "tool_profile": "pending_runtime_configuration",
-      "review_protocol": "agents/COMMUNICATION_PROTOCOL.md"
-    },
-    {
-      "id": "ai-orchestration",
-      "department": "Engineering and platform",
-      "prompt_pack": "agents/AGENT_PROMPTS.md",
-      "catalog": "agents/AGENT_CATALOG.md",
-      "status": "defined_not_activated",
-      "model_profile": "inherit_shared_pool",
-      "tool_profile": "pending_runtime_configuration",
-      "review_protocol": "agents/COMMUNICATION_PROTOCOL.md"
-    },
-    {
-      "id": "accessibility-localization",
-      "department": "Engineering and platform",
-      "prompt_pack": "agents/AGENT_PROMPTS.md",
-      "catalog": "agents/AGENT_CATALOG.md",
-      "status": "defined_not_activated",
-      "model_profile": "inherit_shared_pool",
-      "tool_profile": "pending_runtime_configuration",
-      "review_protocol": "agents/COMMUNICATION_PROTOCOL.md"
-    },
-    {
-      "id": "analytics-ops",
-      "department": "Engineering and platform",
-      "prompt_pack": "agents/AGENT_PROMPTS.md",
-      "catalog": "agents/AGENT_CATALOG.md",
-      "status": "defined_not_activated",
-      "model_profile": "inherit_shared_pool",
-      "tool_profile": "pending_runtime_configuration",
-      "review_protocol": "agents/COMMUNICATION_PROTOCOL.md"
+      "id": "P12-UNREAL-INTEGRATION",
+      "role": "Unreal Integration, Asset Pipeline & Performance",
+      "group": "production",
+      "level": "DELTA",
+      "model_profile": "unassigned",
+      "status": "blocked_model_unassigned"
     }
-  ],
-  "primary_engine": "Unreal Engine 5",
-  "secondary_engine": "Unity 6",
-  "retired_engine": "Godot",
-  "world_identity": "world/WORLD_IDENTITY_BIBLE.md",
-  "portable_environment_profiles": "SHARED_CORE/content/environment_profiles/",
-  "world_identity_summary": "Original fictional Hustle City flagship blends Chicago-inspired urban character with Florida-inspired tropical/coastal atmosphere; reusable profiles support other distinct U.S. scenery.",
-  "registry_scope": "Legacy 48-role capability catalog, not the active 17-agent local workforce roster."
+  ]
 }

@@ -1,234 +1,86 @@
-# Hustle City IntelliSync — Rolling Assembly-Line Production Standard
+# Hustle City Production Assembly Line — Maximus / 17-Agent Model
 
-**Status:** Operating model approved in principle by the creator; exact specialist station order beyond the confirmed foundation stages must follow the approved 12-specialist roster.  
-**Applies to:** Trinity, all three QA supervisors, and all 12 production specialists.  
-**Primary objective:** Keep production moving continuously through small, versioned, quality-checked packages instead of waiting for one agent or department to finish an entire project.
+**Authority:** Creator-approved production structure. This document supersedes prior Trinity, SAM three-role, four-role, and grouped-QA assembly-line instructions for active Hustle City production.
 
-## 1. The factory-floor principle
+## 1. Workforce and command
 
-Hustle City is produced like a coordinated factory assembly line:
+Maximus is the local Hustle City coordinator/orchestrator. ChatGPT is the external coordinator and works with the creator; it is not counted as a local worker. The local workforce is exactly 17 agents:
 
-- Every production specialist owns a defined station: a specific responsibility and transformation they perform on an incoming package.
-- A package moves from station to station in the configured production order.
-- Each station adds its contribution, publishes a new package version, and submits that version to its assigned QA supervisor.
-- Only a QA-approved version is released to the next dependent station.
-- As soon as a station has safely handed off Package 1, it may begin Package 2 while Package 1 continues downstream.
-- The line therefore contains several packages at different stations at the same time.
+- **12 production specialists**, arranged in four sequential levels of three: Alpha, Beta, Charlie, Delta.
+- **SCRIBE**, Story Director, and **LENS**, Cinematic Camera Director. They are cross-cutting creative specialists and are not counted among the 12 production stations.
+- **QA-1, QA-2, QA-3**, three shared independent quality supervisors. All three review every production package at every level and every build pass. They are not divided into permanent groups of four.
 
-The goal is **one continuous flow of work**, not twelve agents starting simultaneously without dependencies and not one agent completing the whole city before anyone else can begin.
+### Production levels
 
-## 2. Team structure and authority
-
-### Trinity — overall production coordinator
-
-Trinity coordinates the entire line and:
-- maintains the production plan, station order, package queue, dependencies, and workload;
-- makes sure each package has a clear owner, next station, QA owner, and acceptance criteria;
-- coordinates handoffs and prevents packages from being lost, duplicated, or sent to the wrong station;
-- monitors bottlenecks, blocked work, review queues, cross-team dependencies, and schedule coverage;
-- resolves operational conflicts and escalates product-direction or major-scope decisions to the creator;
-- audits QA decisions and ensures consistent quality standards across the three QA supervisors.
-
-Trinity coordinates the QA supervisors; QA supervisors report to Trinity. Trinity does not replace the creator's final authority over product vision, approved creative direction, and major scope changes.
-
-### Three QA supervisors
-
-- QA-1 reviews the four production specialists assigned to QA-1.
-- QA-2 reviews the four production specialists assigned to QA-2.
-- QA-3 reviews the four production specialists assigned to QA-3.
-
-The exact worker-to-QA mapping must come from the canonical roster/registry. QA ownership determines who is accountable for review; it does not create communication silos. QA supervisors may coordinate and assist one another, while the designated QA owner remains accountable for the recorded review.
-
-### Twelve production specialists
-
-Each specialist:
-- owns its assigned station and does not silently take over another station's work;
-- transforms the incoming package according to its role;
-- communicates with upstream, downstream, peer, QA, and coordinator agents as needed;
-- publishes versioned outputs with evidence and explicit handoff notes;
-- begins the next package when the current package has been safely handed off and capacity permits.
-
-The exact 12-role roster and names must be taken from the creator-approved roster. Do not promote legacy catalog entries or proposed names into approved assignments without confirmation.
-
-## 3. Package flow: the moving assembly line
-
-A package is a bounded, identifiable piece of the world or game that can be worked on, reviewed, and handed forward without waiting for the entire project to be complete. Examples include a terrain sector, district block, road corridor, station site, building group, venue, character set, or gameplay feature slice.
-
-### Confirmed opening sequence for world construction
-
-1. **World Builder — geographical foundation**
-   - Defines the relevant terrain, geography, elevation, water/coastline where applicable, boundaries, coordinate reference, scale, and development-ready area.
-   - Publishes a package with clear boundaries, dimensions/units, coordinate conventions, constraints, and known unfinished areas.
-2. **Assigned QA supervisor — world package review**
-   - Checks the actual package against its acceptance criteria and shared world standards.
-   - Returns defects to the World Builder or approves the exact version.
-3. **City Builder — city layout**
-   - Receives only the approved World Builder package.
-   - Establishes the city footprint, districts, neighborhoods, blocks, land use, and development zones within that package.
-   - Publishes its transformed package for QA.
-4. **Assigned QA supervisor — city package review**
-   - Checks that the city layout fits the approved geography, scale, boundaries, and project canon.
-5. **Roads and Infrastructure station**
-   - Receives the approved city package and develops the streets, intersections, expressways, bridges, access routes, sidewalks, and infrastructure assigned to that package.
-   - Coordinates with City Builder before changing block access or city layout.
-6. **Assigned QA supervisor — infrastructure package review**
-   - Checks connectivity, dimensions, access, safety logic, and compatibility with the approved city package.
-7. **Building / Architecture station**
-   - Receives the approved package and places/builds structures within approved development blocks.
-   - Respects roads, access, building footprints, scale, entrances, and shared interface contracts.
-8. **Assigned QA supervisor — building package review**
-   - Checks fit, scale, placement, access, visual standards, and technical evidence.
-9. **Remaining specialist stations**
-   - Receive the package in the configured order and perform their defined contribution: for example environment dressing, transit, vehicles/traffic, NPC navigation and behavior, animation, audio, gameplay interactions, integration, or performance validation.
-   - The exact station sequence depends on the package type and approved role roster. Not every station must modify every package; a station may record “not applicable” with a reason and route it onward.
-10. **Final integration and package closure**
-    - The final required station submits the integrated package and its QA evidence.
-    - Trinity verifies that all required stations have completed or recorded an approved not-applicable disposition, dependencies are satisfied, and the package is indexed as integrated.
-    - The package is not considered fully integrated merely because it passed one station's QA.
-
-This sequence is the default for geography-to-city construction. Other workstreams (story, cinematics, characters, vehicles, gameplay, backend, audio, and live operations) use their own configured station sequence and dependency graph while following the same package and QA rules. SCRIBE (Story Director) and LENS (Cinematic Camera Director) are distinct peer creative leads under Trinity; their work should be packaged and routed to the specialists who consume narrative and cinematic direction, not forced into an unrelated terrain-only sequence.
-
-## 4. The trickle-down / overlap rule
-
-Stations do not wait for the upstream agent's entire assignment to finish.
-
-Example:
-- World Builder publishes World Package 001.
-- QA reviews and approves World Package 001.
-- City Builder starts City Package 001 using that approved input.
-- World Builder continues producing World Package 002.
-- Once City Builder has completed and passed QA for City Package 001, it hands that package downstream and may start City Package 002 as soon as World Package 002 is approved and available.
-- Roads receives City Package 001 when it is approved, while City Builder works on Package 002.
-- Building receives Package 001 after the roads contribution and QA are complete, while Roads works on the next eligible package.
-
-At steady state, the line may look like this:
-
-| Station | Package 001 | Package 002 | Package 003 |
+| Level | Agent 1 | Agent 2 | Agent 3 |
 |---|---|---|---|
-| World Builder | Handed off | In production | Queued |
-| World QA | Approved | Awaiting submission | Queued |
-| City Builder | Handed off | In production | Queued |
-| City QA | Approved | Awaiting submission | Queued |
-| Roads | In production | Waiting for approved input | Queued |
-| Building | Waiting for Roads approval | Queued | Queued |
+| Alpha | P01-GEOGRAPHY | P02-CITY-PLAN | P03-DISTRICTS |
+| Beta | P04-ARCHITECTURE | P05-INTERIORS | P06-TRANSIT |
+| Charlie | P07-VEHICLES | P08-CHARACTERS | P09-NPC-NAV |
+| Delta | P10-GAMEPLAY | P11-ONBOARDING | P12-UNREAL-INTEGRATION |
 
-This is an illustrative snapshot, not a fixed clock schedule. Real package states are determined by actual completion, QA, and dependencies.
+SCRIBE and LENS contribute narrative and cinematic packages across all applicable levels. Their work receives independent review by QA supervisors coordinated by Maximus/ChatGPT; neither creative lead may approve their own work.
 
-## 5. QA is a gate at every station
+## 2. Build cadence and gates
 
-Every production handoff follows this sequence:
+Each level completes three sequential build passes: Build 1, Build 2, Build 3. Each pass contains one bounded package from each of that level's three specialists.
 
-1. **Submit:** The owner publishes an immutable/versioned deliverable and marks it ready for QA.
-2. **Review:** The assigned QA supervisor reviews the exact version against measurable acceptance criteria, canon, relevant contracts, and applicable tests.
-3. **Return or approve:**
-   - If it fails, QA records actionable findings, evidence, severity, and the required correction. The package returns to its owner for repair and retest.
-   - If it passes, QA records approval against that exact version.
-4. **Release:** The approved version becomes available to the next dependent station. The runtime notifies the next owner and Trinity.
-5. **Continue:** The prior station may start its next eligible package without waiting for the package to finish the entire line.
+For each package:
 
-QA must never approve work solely from an agent's statement that it is complete. QA must inspect the actual artifact and evidence. No QA supervisor may approve their own deliverable; QA-supervisor outputs require independent review coordinated by Trinity. Trinity audits QA consistency and resolves escalations; it does not silently waive evidence requirements.
+1. Maximus assigns the package to its named owner with stable task/package ID, revision, source context, dependencies, exact output paths, acceptance criteria, and QA checklist.
+2. The owner produces a versioned package using the canonical package envelope and publishes the artifact for review.
+3. **QA-1, QA-2, and QA-3 each independently inspect the same exact revision.** All three decisions and evidence are required. No shared/group shortcut and no self-approval.
+4. If any QA reviewer rejects or blocks the package, it returns to its original owner for correction. The owner increments the revision and resubmits. All three QA reviewers inspect the new exact revision. Prior approvals do not carry over.
+5. Only after all three QA approvals does the package become eligible for publication to its dedicated GitHub feature branch. A feature-branch push is not a merge to main.
+6. The published commit is checked against the approved manifest and exact QA-reviewed revision. Publication evidence records repository, branch, commit SHA, file list, and read-back.
+7. The exact published revision is staged into the existing Unreal 5.9 project using the allowlisted staging process. Engine validation requires actual host evidence for import, compile, map load, automation, and visual checks. When the external drive/engine is unavailable, this gate remains PENDING; never simulate a real pass.
+8. A package is complete only when QA-1/2/3 pass, GitHub publication/read-back pass, and Unreal validation passes or an explicitly authorized non-engine artifact is marked not-applicable with reason and approval.
 
-A failure in Package 002 must not invalidate an already approved Package 001 unless the failure reveals a shared defect or changed contract that materially affects Package 001. If that happens, Trinity coordinates impact analysis and targeted re-review.
+A package failing GitHub publication or Unreal validation returns to its owner for correction and repeats all required downstream gates against the new revision.
 
-## 6. Package identity, versions, and handoff contract
+## 3. Pass and level progression
 
-Every package must have:
-- a stable package ID and workstream/area identifier;
-- a package sequence or revision number;
-- a defined scope and geographic/system boundaries;
-- an owner station and assigned QA supervisor;
-- input artifact IDs and exact versions;
-- upstream dependencies and downstream consumers;
-- shared scale, coordinate, naming, file-format, and interface conventions where relevant;
-- deliverable paths or artifact references;
-- measurable acceptance criteria and test/evidence requirements;
-- status, timestamps, review findings, approvals, and handoff history.
+- Build 2 for a level unlocks only after all three Build 1 packages in that level have passed all three QA reviews, feature-branch publication/read-back, and required Unreal validation.
+- Build 3 unlocks only after all three Build 2 packages pass those same gates.
+- The next level unlocks only after all three Build 3 packages pass those same gates.
+- A package failure blocks its dependent progression, not unrelated safe work. Maximus may continue independent work that does not consume unapproved outputs.
+- No next-level work may silently use a failed, stale, simulated, or unapproved upstream artifact.
 
-A handoff must state:
-- what was completed;
-- what changed from the incoming version;
-- what remains incomplete or intentionally out of scope;
-- which constraints and interfaces downstream agents must preserve;
-- known risks, assumptions, and open questions;
-- the exact approved artifact version to consume;
-- the next station and requested action.
+This is a three-across, four-down production matrix. It is not the retired three-worker Builder → QA → Supervisor pipeline, nor a three-role wave.
 
-Never overwrite an approved package in place. Publish a new version and identify affected downstream consumers. If an upstream revision changes a contract or geometry already used downstream, Trinity coordinates an impact assessment and targeted rework rather than silently replacing downstream work.
+## 4. Canonical package envelope
 
-## 7. Scheduling, staggered starts, and 24-hour continuity
+Every agent submission must include:
 
-- Staggered starts are encouraged. Agents do not need to start at the same clock time.
-- Start an agent's dependent work when its required input package is approved and available.
-- A station may prepare tools, research, templates, reusable assets, tests, and non-dependent work before its first package arrives, but must not fabricate or finalize work that depends on missing upstream decisions.
-- The creator-approved operating cadence is 20 minutes production / 5 minutes independent QA / 5 minutes correction for each agent/package cycle, with an optional 10-minute extension when required. These are rolling per-agent/package windows, not global phases; unrelated production, QA, and correction work must overlap. See intellisync/OVERLAPPING_WORKFORCE_SPEC.md.
-- Completion events should trigger QA immediately; do not wait for a 20- or 30-minute polling cycle.
-- Checkpoints report throughput, package state, review backlog, blockers, workload, and next handoffs. They do not force agents to stop, submit unfinished work, or auto-approve.
-- 24-hour continuity means the queue and handoff state persist across shifts and restarts. If an agent is unavailable, Trinity may route work to an approved backup or mark the station blocked; it must not silently skip a required station.
-- Respect compute limits, model availability, and concurrency limits. Parallelism is allowed where dependencies and runtime capacity permit; do not assume every agent can execute simultaneously on one local device.
+- schema_version, project, package_id, task_id, level_id, pass_number, revision;
+- agent_id, agent_role, qa_reviewers (QA-1/QA-2/QA-3), source/base commit;
+- branch, artifact_type, status, approval_status;
+- goal, summary, context_refs, inputs, dependencies, constraints;
+- changed_files with exact repository-relative paths and purpose;
+- deliverables and evidence (commands, outputs, screenshots/log references where relevant);
+- acceptance_criteria and per-criterion result;
+- assumptions, unresolved_questions, risks, license/provenance;
+- handoff_to, correction_of (when rework), and created_at.
 
-## 8. Communication rules for the whole line
+Use the machine-readable contract in `production/production_pipeline_v2.json` as the schema authority. Never label a package QA_APPROVED until all three independent decisions are recorded for the same revision.
 
-All agents are members of one open communication network:
-- department feeds support local coordination;
-- cross-department feeds support direct collaboration across all specialists;
-- the command feed connects Trinity and the three QA supervisors;
-- every specialist can contact any other specialist, any QA supervisor, and Trinity when relevant.
+## 5. GitHub and release rules
 
-Upstream and downstream stations should communicate directly about specifications, missing inputs, changes, and compatibility. QA may ask the producing agent for clarification and may consult affected downstream agents. Ordinary questions, progress sharing, coordination, and review requests do not require creator permission. Changes to approved canon, product scope, major priorities, permissions, or shared contracts follow the approval process.
+- Work on a task-specific feature branch. Never push directly to main as part of ordinary package publication.
+- A package's publication manifest must identify the exact QA-approved revision and exact commit SHA.
+- GitHub publication is not QA, integration, Unreal validation, or release approval.
+- Do not merge to main, publish a release, deploy, change credentials/permissions, spend money, or perform destructive operations without the required creator approval.
+- Never commit secrets, local databases, credentials, generated caches, or unapproved binary assets.
+- Preserve existing repository history; obsolete workflow instructions may be archived or removed from active paths, but historical evidence is not rewritten.
 
-Record durable decisions in canonical repository documents or the decision log; chat is not the sole source of truth. See [COMMUNICATION_PROTOCOL.md](COMMUNICATION_PROTOCOL.md).
+## 6. Model execution and activation
 
-## 9. Bottlenecks, blocked packages, and recovery
+All 17 role IDs must have verified role-specific model routes before dispatch. Do not infer assignments from old Ollama model maps, old aliases, or the existence of a downloaded model. A model route is usable only after its exact model identifier, server, context capability, output quality, and role smoke test are verified.
 
-- Trinity monitors queue depth, time in station, QA turnaround, rework rate, blocked dependencies, and downstream idle time.
-- Prioritize blocked packages that prevent several downstream stations from progressing.
-- A station may continue independent work while one package is blocked.
-- Never send an unapproved package downstream as if it were approved. If downstream preparation is useful, label it explicitly as provisional and prevent integration until approval.
-- If QA is overloaded, another QA supervisor may assist; preserve the assigned QA owner's accountability and record the assisting reviewer.
-- If a station repeatedly misses acceptance criteria, Trinity coordinates a corrective plan, clarification, or workload adjustment.
-- If two agents modify overlapping artifacts, stop conflicting writes, establish one owner for the integration, reconcile changes, and record the result.
-- On restart, recover the last durable package state and resume from the last verified handoff. Do not infer that an in-progress or unrecorded package passed QA.
+Current runtime constraint: model requests are serialized behind one global model lock unless a later measured resource test authorizes more concurrency. Three QA reviewers are three distinct review roles and must use independent agent contexts; they do not imply three simultaneous model inferences. No agent dispatch is permitted while its model assignment is unverified.
 
-## 10. Minimum runtime capabilities required
+## 7. Authority and reporting
 
-The runtime must support:
-- persistent package/task registry and dependency graph;
-- per-station queues and next-station routing;
-- versioned artifact references and immutable QA decisions;
-- event-driven QA notifications and handoff events;
-- review findings, resubmission, retest, and approval records;
-- team directory, direct messages, department feeds, cross-team feed, and command feed;
-- workload, blocker, and queue monitoring for Trinity;
-- audit trail, timestamps, notifications, and restart recovery;
-- role-based tool/write permissions and secret protection.
+The creator retains final authority over canon, creative direction, major scope, irreversible actions, main-branch merges, releases, deployments, secrets and permissions. Maximus coordinates local execution, assignments, state, handoffs and status. ChatGPT coordinates externally, audits evidence and escalates decisions to the creator.
 
-These are requirements, not claims that the current runtime already implements them. Repository documentation alone does not activate agents, connect models, start a server, or prove that messages and handoffs work.
-
-## 11. Daily production report
-
-At each agreed checkpoint, Trinity publishes:
-- packages completed, in production, in QA, rejected, blocked, and released;
-- current station occupancy and next eligible package per specialist;
-- QA backlog and oldest waiting review;
-- downstream stations waiting for inputs;
-- rework and recurring defect patterns;
-- dependency changes and affected package versions;
-- compute/runtime health and agent availability;
-- decisions or creator approvals required.
-
-The report should be concise, factual, and linked to package IDs and evidence.
-
-## 12. Definition of success
-
-The assembly line is operating correctly when:
-- every package has a traceable route and accountable owner;
-- every required station contributes or records a justified not-applicable result;
-- each station's output passes its assigned QA gate before release;
-- packages flow forward without unnecessary full-project waiting;
-- multiple packages can occupy different stations at once without version conflicts;
-- downstream work uses known, approved inputs;
-- failures trigger targeted correction and retest, not silent bypass;
-- Trinity can see and explain the state of the entire line;
-- the creator retains authority over vision and major scope decisions.
-
-**Operating motto:** One team. Defined stations. Small approved packages. Continuous handoffs. Quality at every station. Keep the line moving.
+Report states precisely: SPECIFIED, IMPLEMENTED_UNTESTED, TESTED, ACTIVE, BLOCKED. A prompt, config entry, downloaded model, GitHub commit, or simulated test does not prove a live agent or production run.

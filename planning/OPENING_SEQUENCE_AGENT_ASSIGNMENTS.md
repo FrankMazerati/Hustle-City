@@ -15,32 +15,32 @@ SCRIBE and LENS are local creative leads. Their deliverables require independent
 
 | Specialist | QA owner | Opening-sequence responsibility |
 |---|---|---|
-| P01-GEOGRAPHY — World Geography & Environment Foundation | QA-1 | Rainy rail corridor, city approach geography, skyline sightlines, weather/environment profile |
-| P02-CITY-PLAN — City Masterplanning & District Layout | QA-1 | Station-to-city placement, skyline composition, route from station to Hustle Towers |
-| P03-DISTRICTS — District & Neighborhood Design | QA-1 | Arrival district identity, Hustle District context and contrast with Trapper District |
-| P04-ARCHITECTURE — Architecture & Building Systems | QA-1 | Station exterior, Hustle Towers exterior, building scale, entrances and courtyard envelope |
-| P05-INTERIORS — Interiors, Venues & Environment Dressing | QA-2 | Concierge hall, Towers lobby, courtyard dressing, Bella's room and player room |
-| P06-TRANSIT — Rail, Transit & Transportation Infrastructure | QA-2 | Passenger train, track, platform, train stop, disembarking and station passenger flow |
-| P07-VEHICLES — Vehicles, Traffic & Simulation | QA-2 | Station access traffic, vehicle/roadside ambience and future transport-system compatibility |
-| P08-CHARACTERS — Player Characters, Character Art & Animation | QA-2 | Bella Rose character presentation, rig/animation requirements, player arrival group |
-| P09-NPC-NAV — NPC Intelligence, Navigation & Crowd Behavior | QA-3 | Crowd movement, Bella's guided route, passenger navigation and escort behavior |
-| P10-GAMEPLAY — Gameplay Interaction & Venue Systems | QA-3 | Room booking, dialogue interactions, tour controls, doors and amenity interactions |
-| P11-ONBOARDING — Onboarding, Story Progression & Player Journey | QA-3 | Short/full tour, mandatory Towers stop, skip/revisit, persistence, start-location and control-lock rules |
-| P12-UNREAL-INTEGRATION — Unreal Integration, Asset Pipeline & Performance | QA-3 | UE project structure, asset intake, Sequencer/Blueprint integration, test map, performance and packaging |
+| P01-GEOGRAPHY — World Geography & Environment Foundation | QA-1 / QA-2 / QA-3 | Rainy rail corridor, city approach geography, skyline sightlines, weather/environment profile |
+| P02-CITY-PLAN — City Masterplanning & District Layout | QA-1 / QA-2 / QA-3 | Station-to-city placement, skyline composition, route from station to Hustle Towers |
+| P03-DISTRICTS — District & Neighborhood Design | QA-1 / QA-2 / QA-3 | Arrival district identity, Hustle District context and contrast with Trappa District |
+| P04-ARCHITECTURE — Architecture & Building Systems | QA-1 / QA-2 / QA-3 | Station exterior, Hustle Towers exterior, building scale, entrances and courtyard envelope |
+| P05-INTERIORS — Interiors, Venues & Environment Dressing | QA-1 / QA-2 / QA-3 | Concierge hall, Towers lobby, courtyard dressing, Bella's room and player room |
+| P06-TRANSIT — Rail, Transit & Transportation Infrastructure | QA-1 / QA-2 / QA-3 | Passenger train, track, platform, train stop, disembarking and station passenger flow |
+| P07-VEHICLES — Vehicles, Traffic & Simulation | QA-1 / QA-2 / QA-3 | Station access traffic, vehicle/roadside ambience and future transport-system compatibility |
+| P08-CHARACTERS — Player Characters, Character Art & Animation | QA-1 / QA-2 / QA-3 | Bella Rose character presentation, rig/animation requirements, player arrival group |
+| P09-NPC-NAV — NPC Intelligence, Navigation & Crowd Behavior | QA-1 / QA-2 / QA-3 | Crowd movement, Bella's guided route, passenger navigation and escort behavior |
+| P10-GAMEPLAY — Gameplay Interaction & Venue Systems | QA-1 / QA-2 / QA-3 | Room booking, dialogue interactions, tour controls, doors and amenity interactions |
+| P11-ONBOARDING — Onboarding, Story Progression & Player Journey | QA-1 / QA-2 / QA-3 | Short/full tour, mandatory Towers stop, skip/revisit, persistence, start-location and control-lock rules |
+| P12-UNREAL-INTEGRATION — Unreal Integration, Asset Pipeline & Performance | QA-1 / QA-2 / QA-3 | UE project structure, asset intake, Sequencer/Blueprint integration, test map, performance and packaging |
 
 ## QA responsibilities
 
-- QA-1 independently reviews P01–P04.
-- QA-2 independently reviews P05–P08.
-- QA-3 independently reviews P09–P12.
-- Creative-lead deliverables from SCRIBE and LENS require independent review, coordinated by ChatGPT; neither lead may self-approve.
+- QA-1, QA-2 and QA-3 each independently review every package, regardless of specialist level.
+- All three decisions must PASS on the same exact revision; any failure returns the package to its owner.
+- SCRIBE and LENS deliverables also require independent review by the shared QA team.
+- Creative-lead deliverables from SCRIBE and LENS require independent review, coordinated by Maximus and ChatGPT; neither lead may self-approve.
 - QA checks actual artifacts, requirements, source/license metadata, tests and evidence. No approval based only on a completion claim.
 
 ## First production package order
 
-1. **Opening world/arrival foundation:** P01 + P02 define the rail approach, skyline, station location and arrival route. P01/P02 outputs pass QA-1.
-2. **Rail arrival:** P06 defines train, tracks, platform, stopping and disembark flow. QA-2 reviews.
-3. **Station and Towers shell:** P04 creates exterior/building requirements; P05 creates interior/courtyard requirements. Each receives its assigned QA review.
+1. **Opening world/arrival foundation:** P01 + P02 define the rail approach, skyline, station location and arrival route. P01/P02 outputs pass all three shared QA reviews.
+2. **Rail arrival:** P06 defines train, tracks, platform, stopping and disembark flow. all three shared QA reviewers independently review.
+3. **Station and Towers shell:** P04 creates exterior/building requirements; P05 creates interior/courtyard requirements. Each receives all three shared QA reviews.
 4. **Bella and guided movement:** P08 specifies character/animation needs; P09 defines crowd and guided path behavior.
 5. **Narrative/camera integration:** SCRIBE and LENS deliver story/dialogue and shot plans; integrate with environment and character outputs.
 6. **Booking and tour logic:** P10 and P11 define room booking, tour state, persistent visit flags, no-control gating and return-home behavior.
